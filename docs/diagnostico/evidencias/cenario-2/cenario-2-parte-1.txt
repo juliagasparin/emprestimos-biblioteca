@@ -1,0 +1,3105 @@
+﻿**********************
+Início da transcrição do Windows PowerShell
+Hora de início: 20261109095237
+Nome de Usuário: DESKTOP-G6SH7L9\julia
+Executar como Usuário: DESKTOP-G6SH7L9\julia
+Nome da Configuração: 
+Computador: DESKTOP-G6SH7L9 (Microsoft Windows NT 10.0.26300.0)
+Aplicativo Host: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+ID do Processo: 8064
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcrição iniciada, o arquivo de saída é docs\diagnostico\evidencias\cenario-2\cenario-2-parte-1.txt
+PS C:\Git\emprestimos-biblioteca> # Bloco 1 - Preparação
+PS C:\Git\emprestimos-biblioteca> # Data/hora, branch, commit e estado da árvore
+PS C:\Git\emprestimos-biblioteca> Get-Date | Out-Host
+
+segunda-feira, 9 de novembro de 2026 09:53:31
+
+
+PS C:\Git\emprestimos-biblioteca> git branch --show-current 2>&1 | Out-Host
+docs/diagnostico
+PS C:\Git\emprestimos-biblioteca> git rev-parse HEAD 2>&1 | Out-Host
+70d358dd328b2370fe8463538625282cbd573706
+PS C:\Git\emprestimos-biblioteca> git rev-parse --short HEAD 2>&1 | Out-Host
+70d358d
+PS C:\Git\emprestimos-biblioteca> git status --short 2>&1 | Out-Host
+ M arquitetura/aplicacao/__pycache__/devolver_exemplar.cpython-314.pyc
+ M docs/diagnostico/evidencias/cenario-3/cenario-3-diagnostico.md
+?? docs/diagnostico/evidencias/cenario-2/
+PS C:\Git\emprestimos-biblioteca> git log -1 --format="%h %ad %an %s" --date=iso 2>&1 | Out-Host
+70d358d 2026-11-03 19:25:52 -0300 Julia Gasparin : Diagnóstico - Cenário 3
+PS C:\Git\emprestimos-biblioteca> # Ferramentas disponíveis
+PS C:\Git\emprestimos-biblioteca> python --version 2>&1 | Out-Host
+Python 3.14.7
+PS C:\Git\emprestimos-biblioteca> git --version 2>&1 | Out-Host
+git version 2.55.0.windows.3
+PS C:\Git\emprestimos-biblioteca> gh --version 2>&1 | Out-Host
+gh version 2.103.3 (2026-10-26)
+https://github.com/cli/cli/releases/tag/v2.103.3
+PS C:\Git\emprestimos-biblioteca> gh auth status 2>&1 | Out-Host
+gh : You are not logged into any GitHub hosts. To log
+in, run: gh auth login
+No linha:1 caractere:1
++ gh auth status 2>&1 | Out-Host
++ ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (You are
+   not log...: gh auth login:String) [], RemoteExcep
+  tion
+    + FullyQualifiedErrorId : NativeCommandError
+
+PS C:\Git\emprestimos-biblioteca> "bash:" | Out-Host
+bash:
+PS C:\Git\emprestimos-biblioteca> Get-Command bash -ErrorAction SilentlyContinue | Select-Object Source | Out-Host
+PS C:\Git\emprestimos-biblioteca> "wsl:" | Out-Host
+wsl:
+PS C:\Git\emprestimos-biblioteca> Get-Command wsl -ErrorAction SilentlyContinue | Select-Object Source | Out-Host
+
+Source
+------
+C:\WINDOWS\system32\wsl.exe
+
+
+PS C:\Git\emprestimos-biblioteca> "Git Bash padrão existe: $(Test-Path 'C:\Program Files\Git\bin\bash.exe')" | Out-Host
+Git Bash padrão existe: True
+PS C:\Git\emprestimos-biblioteca> # Porta do servico-prazo livre antes de começar
+PS C:\Git\emprestimos-biblioteca> "porta 8001 escutando: $([bool](Get-NetTCPConnection -LocalPort 8001 -State Listen -ErrorAction SilentlyContinue))" | Out-Host
+porta 8001 escutando: False
+PS C:\Git\emprestimos-biblioteca> # Onde estão os workflows e o remoto (só listagem)
+PS C:\Git\emprestimos-biblioteca> Get-ChildItem .github\workflows -File -ErrorAction SilentlyContinue | Select-Object Name, Length | Out-Host
+
+Name    Length
+----    ------
+ci.yaml   4620
+
+
+PS C:\Git\emprestimos-biblioteca> git remote -v 2>&1 | Out-Host
+origin	https://github.com/juliagasparin/emprestimos-biblioteca.git (fetch)
+origin	https://github.com/juliagasparin/emprestimos-biblioteca.git (push)
+PS C:\Git\emprestimos-biblioteca> Stop-Transcript
+**********************
+Fim da transcrição do Windows PowerShell
+Hora de término: 20261109100315
+**********************
+**********************
+Início da transcrição do Windows PowerShell
+Hora de início: 20261109100949
+Nome de Usuário: DESKTOP-G6SH7L9\julia
+Executar como Usuário: DESKTOP-G6SH7L9\julia
+Nome da Configuração: 
+Computador: DESKTOP-G6SH7L9 (Microsoft Windows NT 10.0.26300.0)
+Aplicativo Host: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+ID do Processo: 8064
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcrição iniciada, o arquivo de saída é docs\diagnostico\evidencias\cenario-2\cenario-2-parte-1.txt
+PS C:\Git\emprestimos-biblioteca> # Bloco 1b - Registro da árvore + autenticação do gh
+PS C:\Git\emprestimos-biblioteca> Set-Location C:\Git\emprestimos-biblioteca
+PS C:\Git\emprestimos-biblioteca> [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+PS C:\Git\emprestimos-biblioteca> $OutputEncoding = [System.Text.Encoding]::UTF8
+PS C:\Git\emprestimos-biblioteca> # Evita regravar .pyc a partir de agora (registrado na preparação)
+PS C:\Git\emprestimos-biblioteca> $env:PYTHONDONTWRITEBYTECODE = "1"
+PS C:\Git\emprestimos-biblioteca> "PYTHONDONTWRITEBYTECODE=[$env:PYTHONDONTWRITEBYTECODE]" | Out-Host
+PYTHONDONTWRITEBYTECODE=[1]
+PS C:\Git\emprestimos-biblioteca> # HEAD e estado da árvore
+PS C:\Git\emprestimos-biblioteca> git rev-parse --short HEAD 2>&1 | Out-Host
+70d358d
+PS C:\Git\emprestimos-biblioteca> git status --short 2>&1 | Out-Host
+ M arquitetura/aplicacao/__pycache__/devolver_exemplar.cpython-314.pyc
+ M docs/diagnostico/evidencias/cenario-3/cenario-3-diagnostico.md
+?? docs/diagnostico/evidencias/cenario-2/
+PS C:\Git\emprestimos-biblioteca> # .pyc: está versionado? quando entrou e quando mudou?
+PS C:\Git\emprestimos-biblioteca> git ls-files "*.pyc" 2>&1 | Measure-Object | Select-Object Count | Out-Host
+
+Count
+-----
+   27
+
+
+PS C:\Git\emprestimos-biblioteca> git ls-files arquitetura/aplicacao/__pycache__/devolver_exemplar.cpython-314.pyc 2>&1 | Out-Host
+arquitetura/aplicacao/__pycache__/devolver_exemplar.cpython-314.pyc
+PS C:\Git\emprestimos-biblioteca> git log --format="%h %ad %an %s" --date=iso -- arquitetura/aplicacao/__pycache__/devolver_exemplar.cpython-314.pyc 2>&1 | Out-Host
+089c5b9 2026-09-23 10:41:05 -0300 Julia Gasparin Etapa 7 - Processamento Assíncrono
+PS C:\Git\emprestimos-biblioteca> Get-Item arquitetura\aplicacao\__pycache__\devolver_exemplar.cpython-314.pyc | Select-Object Name, LastWriteTime, Length | Out-Host
+
+Name                              LastWriteTime
+----                              -------------
+devolver_exemplar.cpython-314.pyc 28/10/2026 16:54:25
+
+
+PS C:\Git\emprestimos-biblioteca> Get-Content .gitignore -ErrorAction SilentlyContinue | Select-String -Pattern "pycache|\.pyc" | Out-Host
+
+__pycache__/
+*.pyc
+
+
+PS C:\Git\emprestimos-biblioteca> # .md do Cenário 3: o que está sem commit
+PS C:\Git\emprestimos-biblioteca> git diff --stat -- docs/diagnostico/evidencias/cenario-3/cenario-3-diagnostico.md 2>&1 | Out-Host
+git : warning: in the working copy of 'docs/diagnostic
+o/evidencias/cenario-3/cenario-3-diagnostico.md', LF
+will be replaced by CRLF the next time Git touches it
+No linha:1 caractere:1
++ git diff --stat --
+docs/diagnostico/evidencias/cenario-3/cenario-3-di ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning:
+    in the... Git touches it:String) [], RemoteExcep
+  tion
+    + FullyQualifiedErrorId : NativeCommandError
+
+ docs/diagnostico/evidencias/cenario-3/cenario-3-diagnostico.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+PS C:\Git\emprestimos-biblioteca> git diff -- docs/diagnostico/evidencias/cenario-3/cenario-3-diagnostico.md 2>&1 | Select-Object -First 60 | Out-Host
+git : warning: in the working copy of 'docs/diagnostic
+o/evidencias/cenario-3/cenario-3-diagnostico.md', LF
+will be replaced by CRLF the next time Git touches it
+No linha:1 caractere:1
++ git diff -- docs/diagnostico/evidencias/cenario-3/ce
+nario-3-diagnosti ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning:
+    in the... Git touches it:String) [], RemoteExcep
+  tion
+    + FullyQualifiedErrorId : NativeCommandError
+
+diff --git a/docs/diagnostico/evidencias/cenario-3/cenario-3-diagnostico.md b/docs/diagnostico/evidencias/cenario-3/cenario-3-diagnostico.md
+index 7421d13..5367e66 100644
+--- a/docs/diagnostico/evidencias/cenario-3/cenario-3-diagnostico.md
++++ b/docs/diagnostico/evidencias/cenario-3/cenario-3-diagnostico.md
+@@ -22,7 +22,7 @@ Evidências: `evidencias/cenario-3/cenario-3-parte-1.txt` - preparação, leitur
+ **O que aconteceu.** Aceito, prazo de 14 dias. A reserva 1 continuou `PENDENTE` (Bloco 6, "apos (a)"; Bloco 7).
+ **Está certo?** Não. O esperado era `ATENDIDA`.
+ **Por quê.** `executar` só lê a reserva (linhas 51–54) e `salvar` só faz INSERT em `emprestimos` (linhas 202–223). Nenhuma linha do projeto escreve `ATENDIDA` (Bloco 4) e não há triggers (Bloco 3).
+-**Histórico.** As linhas 39–54 de `criar_emprestimo.py` vêm de `223dfc5` (12/08/2026) (`git blame`, Parte 2). O blame cobre só essas linhas; que nunca houve etapa de atualização da reserva é inferido do código atual, não de um diff. Na época: aceitei o código sem compreender por completo.
++**Histórico.** As linhas 39–54 de `criar_emprestimo.py` vêm de `223dfc5` (12/08/2026) (`git blame`, Parte 2). O blame cobre só essas linhas; que nunca houve etapa de atualização da reserva é inferido do código atual, não de um diff. Na época: código foi aceito sem ler.
+ **(b) Categoria:** código da IA aceito sem ler. O comentário de abertura de `criar_emprestimo.py` ("Busca exemplar, busca reserva, monta o Emprestimo e salva") já descreve um fluxo sem etapa que atualize a reserva; ler o arquivo mostraria isso. Fator contribuinte: os 7 testes de `test_criar_emprestimo.py` usam fakes e nenhum teste da pasta confere o status da reserva depois do empréstimo (Parte 2, Bloco 2).
+
+ ### (b) Bruno pega o exemplar 2, sem reserva
+PS C:\Git\emprestimos-biblioteca> Get-Item docs\diagnostico\evidencias\cenario-3\cenario-3-diagnostico.md | Select-Object Name, LastWriteTime | Out-Host
+
+Name                     LastWriteTime
+----                     -------------
+cenario-3-diagnostico.md 04/11/2026 08:24:10
+
+
+PS C:\Git\emprestimos-biblioteca> # Autenticação do gh (interativo: siga o navegador)
+PS C:\Git\emprestimos-biblioteca> gh auth login --hostname github.com --git-protocol https --web
+
+PS C:\Git\emprestimos-biblioteca> gh auth status 2>&1 | Out-Host
+github.com
+  ✓ Logged in to github.com account juliagasparin (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+PS C:\Git\emprestimos-biblioteca> Stop-Transcript
+**********************
+Fim da transcrição do Windows PowerShell
+Hora de término: 20261109101408
+**********************
+**********************
+Início da transcrição do Windows PowerShell
+Hora de início: 20261109104332
+Nome de Usuário: DESKTOP-G6SH7L9\julia
+Executar como Usuário: DESKTOP-G6SH7L9\julia
+Nome da Configuração: 
+Computador: DESKTOP-G6SH7L9 (Microsoft Windows NT 10.0.26300.0)
+Aplicativo Host: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+ID do Processo: 8064
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcrição iniciada, o arquivo de saída é docs\diagnostico\evidencias\cenario-2\cenario-2-parte-1.txt
+PS C:\Git\emprestimos-biblioteca> # Bloco 2 - Workflow (leitura)
+PS C:\Git\emprestimos-biblioteca> Get-Date | Out-Host
+
+segunda-feira, 9 de novembro de 2026 10:43:48
+
+
+PS C:\Git\emprestimos-biblioteca> git rev-parse --short HEAD 2>&1 | Out-Host
+70d358d
+PS C:\Git\emprestimos-biblioteca> "===== .github\workflows\ci.yaml =====" | Out-Host
+===== .github\workflows\ci.yaml =====
+PS C:\Git\emprestimos-biblioteca> $i = 0
+PS C:\Git\emprestimos-biblioteca> Get-Content .github\workflows\ci.yaml -Encoding UTF8 | ForEach-Object { $i++; "{0,4}: {1}" -f $i, $_ } | Out-Host
+   1: name: CI Pipeline
+   2:
+   3: on:
+   4:   push:
+   5:     branches: [ main, master ]
+   6:   pull_request:
+   7:     branches: [ main, master ]
+   8:
+   9: jobs:
+  10:   testes-unitarios:
+  11:     name: Testes Unitários (Python)
+  12:     runs-on: ubuntu-latest
+  13:
+  14:     env:
+  15:       DB_PASSWORD: "ci_fake_password"
+  16:       DB_USER: "postgres"
+  17:       DB_NAME: "biblioteca"
+  18:       REDIS_HOST: "localhost"
+  19:
+  20:     steps:
+  21:       - name: Checkout do Código
+  22:         uses: actions/checkout@v4
+  23:
+  24:       - name: Configurar Python
+  25:         uses: actions/setup-python@v5
+  26:         with:
+  27:           python-version: '3.14'
+  28:
+  29:       - name: Instalar Dependências
+  30:         run: |
+  31:           python -m pip install --upgrade pip
+  32:           python -m pip install pytest fastapi pydantic
+  33:
+  34:       - name: Executar Testes Unitários com Pytest
+  35:         run: |
+  36:           python -m pytest
+  37:
+  38:   test-ts:
+  39:     name: Testes TypeScript
+  40:     runs-on: ubuntu-latest
+  41:     steps:
+  42:       - name: Copiar código do repositório
+  43:         uses: actions/checkout@v4
+  44:
+  45:       - name: Configurar Node.js
+  46:         uses: actions/setup-node@v4
+  47:         with:
+  48:           node-version: '20'
+  49:           cache: 'npm'
+  50:           cache-dependency-path: politica-prazo-ts/package-lock.json
+  51:
+  52:       - name: Instalar dependências (npm ci)
+  53:         working-directory: politica-prazo-ts
+  54:         run: npm ci
+  55:
+  56:       - name: Rodar testes (Vitest)
+  57:         working-directory: politica-prazo-ts
+  58:         run: npm test
+  59:
+  60:   frontend:
+  61:     name: Build Frontend
+  62:     runs-on: ubuntu-latest
+  63:     steps:
+  64:       - name: Copiar código do repositório
+  65:         uses: actions/checkout@v4
+  66:
+  67:       - name: Configurar Node.js
+  68:         uses: actions/setup-node@v4
+  69:         with:
+  70:           node-version: '20'
+  71:           cache: 'npm'
+  72:           cache-dependency-path: frontend/package-lock.json
+  73:
+  74:       - name: Instalar dependências (npm ci)
+  75:         working-directory: frontend
+  76:         run: npm ci
+  77:
+  78:       - name: Compilar e construir (tsc e vite build)
+  79:         working-directory: frontend
+  80:         run: |
+  81:           npx tsc --noEmit
+  82:           npm run build
+  83:
+  84:   integracao:
+  85:     name: Testes de Integração e Cache
+  86:     runs-on: ubuntu-latest
+  87:
+  88:     needs: [testes-unitarios, test-ts, frontend]
+  89:
+  90:     services:
+  91:       postgres:
+  92:         image: postgres:15-alpine
+  93:         env:
+  94:           POSTGRES_USER: postgres
+  95:           POSTGRES_PASSWORD: ci_fake_password
+  96:           POSTGRES_DB: biblioteca
+  97:         ports:
+  98:           - 5432:5432
+  99:         options: >-
+ 100:           --health-cmd pg_isready
+ 101:           --health-interval 10s
+ 102:           --health-timeout 5s
+ 103:           --health-retries 5
+ 104:
+ 105:       redis:
+ 106:         image: redis:7-alpine
+ 107:         ports:
+ 108:           - 6379:6379
+ 109:         options: >-
+ 110:           --health-cmd "redis-cli ping"
+ 111:           --health-interval 10s
+ 112:           --health-timeout 5s
+ 113:           --health-retries 5
+ 114:
+ 115:     env:
+ 116:       DB_HOST: localhost
+ 117:       DB_PORT: 5432
+ 118:       DB_USER: postgres
+ 119:       DB_PASSWORD: "ci_fake_password"
+ 120:       DB_NAME: biblioteca
+ 121:       REDIS_HOST: localhost
+ 122:       REDIS_PORT: 6379
+ 123:
+ 124:     steps:
+ 125:       - name: Checkout do Código
+ 126:         uses: actions/checkout@v4
+ 127:
+ 128:       - name: Configurar Python
+ 129:         uses: actions/setup-python@v5
+ 130:         with:
+ 131:           python-version: '3.14'
+ 132:
+ 133:       - name: Instalar Dependências
+ 134:         run: |
+ 135:           python -m pip install --upgrade pip
+ 136:           python -m pip install -r requirements.txt
+ 137:           python -m pip install psycopg2-binary requests
+ 138:
+ 139:       - name: Aguardar e Carregar Schema SQL
+ 140:         run: |
+ 141:           python -c "
+ 142:           import time, psycopg2
+ 143:           for i in range(15):
+ 144:               try:
+ 145:                   conn = psycopg2.connect(host='localhost', database='biblioteca', user='postgres', password='ci_fake_password')
+ 146:                   conn.close()
+ 147:                   print('Banco pronto!')
+ 148:                   break
+ 149:               except Exception as e:
+ 150:                   print('Aguardando banco...', e)
+ 151:                   time.sleep(2)
+ 152:           "
+ 153:           PGPASSWORD="$DB_PASSWORD" psql -h localhost -U "$DB_USER" -d "$DB_NAME" -f biblioteca_schema.sql
+ 154:
+ 155:       - name: Subir Servico-Prazo em Background e Aguardar
+ 156:         working-directory: arquitetura
+ 157:         run: |
+ 158:           python main.py &
+ 159:           for i in {1..15}; do
+ 160:             curl -sf http://127.0.0.1:8001/ && break
+ 161:             sleep 1
+ 162:           done
+ 163:
+ 164:       - name: Executar Testes de Integração
+ 165:         working-directory: arquitetura
+ 166:         run: pytest -m integracao
+ 167:
+ 168:       - name: Executar Testes de Cache (Redis)
+ 169:         working-directory: arquitetura
+ 170:         run: python testar_cache_fluxo.py
+PS C:\Git\emprestimos-biblioteca> "===== Pontos de atenção em ci.yaml =====" | Out-Host
+===== Pontos de atenção em ci.yaml =====
+PS C:\Git\emprestimos-biblioteca> Select-String -Path .github\workflows\ci.yaml -Pattern "runs-on|shell:|name:|services:|env:|SERVICO_PRAZO|nohup|&\s*$|sleep|curl|wait|pytest|uvicorn|\|\|\s*true|set -e|continue-on-error|timeout" |
+  ForEach-Object { "{0}: {1}" -f $_.LineNumber, $_.Line.Trim() } | Out-Host
+1: name: CI Pipeline
+11: name: Testes Unitários (Python)
+12: runs-on: ubuntu-latest
+14: env:
+17: DB_NAME: "biblioteca"
+21: - name: Checkout do Código
+24: - name: Configurar Python
+29: - name: Instalar Dependências
+32: python -m pip install pytest fastapi pydantic
+34: - name: Executar Testes Unitários com Pytest
+36: python -m pytest
+39: name: Testes TypeScript
+40: runs-on: ubuntu-latest
+42: - name: Copiar código do repositório
+45: - name: Configurar Node.js
+52: - name: Instalar dependências (npm ci)
+56: - name: Rodar testes (Vitest)
+61: name: Build Frontend
+62: runs-on: ubuntu-latest
+64: - name: Copiar código do repositório
+67: - name: Configurar Node.js
+74: - name: Instalar dependências (npm ci)
+78: - name: Compilar e construir (tsc e vite build)
+85: name: Testes de Integração e Cache
+86: runs-on: ubuntu-latest
+90: services:
+93: env:
+102: --health-timeout 5s
+112: --health-timeout 5s
+115: env:
+120: DB_NAME: biblioteca
+125: - name: Checkout do Código
+128: - name: Configurar Python
+133: - name: Instalar Dependências
+139: - name: Aguardar e Carregar Schema SQL
+151: time.sleep(2)
+155: - name: Subir Servico-Prazo em Background e Aguardar
+158: python main.py &
+160: curl -sf http://127.0.0.1:8001/ && break
+161: sleep 1
+164: - name: Executar Testes de Integração
+166: run: pytest -m integracao
+168: - name: Executar Testes de Cache (Redis)
+PS C:\Git\emprestimos-biblioteca> "===== Pastas na raiz =====" | Out-Host
+===== Pastas na raiz =====
+PS C:\Git\emprestimos-biblioteca> Get-ChildItem -Directory | Where-Object { $_.Name -notmatch "node_modules|\.git$|venv" } | Select-Object Name | Out-Host
+
+Name
+----
+.github
+.pytest_cache
+api
+arquitetura
+docs
+frontend
+politica-prazo-ts
+servico-prazo
+__pycache__
+
+
+PS C:\Git\emprestimos-biblioteca> "===== Arquivos com 'prazo' no nome =====" | Out-Host
+===== Arquivos com 'prazo' no nome =====
+PS C:\Git\emprestimos-biblioteca> Get-ChildItem -Recurse -File | Where-Object { $_.FullName -notmatch "node_modules|\\\.git\\|venv|__pycache__|evidencias" -and $_.Name -match "prazo" } |
+  ForEach-Object { $_.FullName.Replace("C:\Git\emprestimos-biblioteca\","") } | Out-Host
+arquitetura\dominio\politica_prazo.py
+arquitetura\infraestrutura\politica_prazo_remota.py
+arquitetura\teste\teste_integracao_prazo_remoto.py
+politica-prazo-ts\src\dominio\politica-prazo.ts
+politica-prazo-ts\testes\politica-prazo.test.ts
+PS C:\Git\emprestimos-biblioteca> "===== requirements*.txt =====" | Out-Host
+===== requirements*.txt =====
+PS C:\Git\emprestimos-biblioteca> Get-ChildItem -Recurse -File -Include requirements*.txt | Where-Object { $_.FullName -notmatch "node_modules|\\\.git\\|venv" } |
+  ForEach-Object { $_.FullName.Replace("C:\Git\emprestimos-biblioteca\","") } | Out-Host
+servico-prazo\requirements.txt
+requirements.txt
+PS C:\Git\emprestimos-biblioteca> # Bloco 3 - Código do serviço e do cliente (leitura)
+PS C:\Git\emprestimos-biblioteca> Get-Date | Out-Host
+
+segunda-feira, 9 de novembro de 2026 10:45:09
+
+
+PS C:\Git\emprestimos-biblioteca> git rev-parse --short HEAD 2>&1 | Out-Host
+70d358d
+PS C:\Git\emprestimos-biblioteca> function Ver-Arq($p) {
+  "===== $p =====" | Out-Host
+  $i = 0
+  Get-Content $p -Encoding UTF8 | ForEach-Object { $i++; "{0,4}: {1}" -f $i, $_ } | Out-Host
+}
+PS C:\Git\emprestimos-biblioteca> Ver-Arq arquitetura\main.py
+===== arquitetura\main.py =====
+   1: import os
+   2: import redis
+   3: import psycopg
+   4:
+   5: from infraestrutura.repositorios_postgres import RepositorioExemplarPostgres
+   6: from infraestrutura.repositorio_exemplares_cache import RepositorioExemplarCache
+   7: from aplicacao.consultar_disponibilidade import ConsultarDisponibilidade
+   8:
+   9:
+  10: def bootstrap():
+  11:     db_host = os.getenv("DB_HOST", "localhost")
+  12:     db_port = int(os.getenv("DB_PORT", 5432))
+  13:     db_user = os.getenv("DB_USER", "postgres")
+  14:
+  15:     db_password = os.getenv("DB_PASSWORD") or os.getenv("DB_PASS")
+  16:     if not db_password:
+  17:         raise ValueError("Erro de Configuração: A variável de ambiente DB_PASSWORD é obrigatória.")
+  18:
+  19:     db_name = os.getenv("DB_NAME", "biblioteca")
+  20:
+  21:     conexao_pg = psycopg.connect(
+  22:         host=db_host,
+  23:         port=db_port,
+  24:         user=db_user,
+  25:         password=db_password,
+  26:         dbname=db_name
+  27:     )
+  28:
+  29:     redis_host = os.getenv("REDIS_HOST", "localhost")
+  30:     redis_port = int(os.getenv("REDIS_PORT", 6379))
+  31:
+  32:     redis_client = redis.Redis(
+  33:         host=redis_host,
+  34:         port=redis_port,
+  35:         db=0,
+  36:         decode_responses=True
+  37:     )
+  38:
+  39:     repo_postgres = RepositorioExemplarPostgres(conexao=conexao_pg)
+  40:     repo_exemplares_com_cache = RepositorioExemplarCache(
+  41:         repositorio_real=repo_postgres,
+  42:         redis_client=redis_client,
+  43:         ttl=60
+  44:     )
+  45:
+  46:     caso_de_uso_consulta = ConsultarDisponibilidade(repo_exemplar=repo_exemplares_com_cache)
+  47:     return caso_de_uso_consulta
+  48:
+  49:
+  50: if __name__ == "__main__":
+  51:     consulta = bootstrap()
+  52:     resultado = consulta.executar(livro_id=1)
+  53:     print("Resultado da consulta:", resultado)
+PS C:\Git\emprestimos-biblioteca> Ver-Arq arquitetura\infraestrutura\politica_prazo_remota.py
+===== arquitetura\infraestrutura\politica_prazo_remota.py =====
+   1: import pytest
+   2: import os
+   3:
+   4: from dominio.repositorios import RepositorioReserva
+   5: from dominio.politica_prazo import PoliticaPrazo
+   6:
+   7:
+   8: class PrazoComFilaDeReservaRemota(PoliticaPrazo):
+   9:     """Mesma regra de PrazoComFilaDeReserva, mas delegada ao servico-prazo via HTTP."""
+  10:
+  11:     def __init__(
+  12:         self,
+  13:         repo_reserva: RepositorioReserva,
+  14:         cliente_http,
+  15:         fallback: PoliticaPrazo,
+  16:     ):
+  17:         self._repo_reserva = repo_reserva
+  18:         self._cliente_http = cliente_http
+  19:         self._fallback = fallback
+  20:
+  21:     def calcular_dias(self, usuario_id: int, livro_id: int) -> int:
+  22:         tem_reserva_pendente = self._repo_reserva.existe_reserva_pendente_para_livro(
+  23:             livro_id, excluir_usuario_id=usuario_id
+  24:         )
+  25:         url_servico = os.getenv("SERVICO_PRAZO_URL", "http://127.0.0.1:8001/calcular-prazo")
+  26:         try:
+  27:             resposta = self._cliente_http.post(
+  28:                 url_servico,
+  29:                 json={"tem_reserva_pendente": tem_reserva_pendente},
+  30:                 timeout=2,
+  31:             )
+  32:             resposta.raise_for_status()
+  33:             return resposta.json() # Pega o número inteiro puro direto
+  34:         except (Exception,) as erro:
+  35:             return self._fallback.calcular_dias(usuario_id, livro_id)
+PS C:\Git\emprestimos-biblioteca> Ver-Arq requirements.txt
+===== requirements.txt =====
+   1: amqp==5.3.1
+   2: annotated-doc==0.0.5
+   3: annotated-types==0.8.0
+   4: anyio==4.14.2
+   5: billiard==4.2.4
+   6: celery==5.6.3
+   7: certifi==2026.7.22
+   8: charset-normalizer==3.5.1
+   9: click==8.5.0
+  10: click-didyoumean==0.3.1
+  11: click-plugins==1.1.1.2
+  12: click-repl==0.3.0
+  13: colorama==0.4.6
+  14: contourpy==1.3.3
+  15: cycler==0.12.1
+  16: fastapi==0.141.1
+  17: fonttools==4.63.0
+  18: formulaic==1.2.2
+  19: h11==0.16.0
+  20: idna==3.19
+  21: iniconfig==2.3.0
+  22: interface_meta==2.0.1
+  23: kiwisolver==1.5.1
+  24: kombu==5.6.2
+  25: matplotlib==3.11.1
+  26: narwhals==2.25.0
+  27: numpy==2.5.2
+  28: packaging==26.3
+  29: pandas==3.0.5
+  30: patsy==1.0.3
+  31: pillow==12.3.0
+  32: pluggy==1.6.0
+  33: prompt_toolkit==3.0.53
+  34: psycopg==3.3.6
+  35: psycopg-binary==3.3.6
+  36: psycopg2-binary==2.9.13
+  37: pydantic==2.13.5
+  38: pydantic_core==2.46.5
+  39: Pygments==2.20.0
+  40: pyparsing==3.3.2
+  41: pytest==9.1.1
+  42: python-dateutil==2.9.0.post0
+  43: python-dotenv==1.2.3
+  44: redis==8.1.0
+  45: requests==2.34.2
+  46: scipy==1.18.1
+  47: seaborn==0.13.2
+  48: six==1.17.0
+  49: starlette==1.6.0
+  50: statsmodels==0.15.0
+  51: typing-inspection==0.4.4
+  52: typing_extensions==4.16.0
+  53: tzdata==2026.3
+  54: tzlocal==5.4.4
+  55: urllib3==2.7.0
+  56: uvicorn==0.52.4
+  57: vine==5.1.0
+  58: wcwidth==0.8.3
+  59: wrapt==2.4.0
+PS C:\Git\emprestimos-biblioteca> Ver-Arq servico-prazo\requirements.txt
+===== servico-prazo\requirements.txt =====
+   1: fastapi
+   2: uvicorn
+PS C:\Git\emprestimos-biblioteca> "===== Arquivos em servico-prazo =====" | Out-Host
+===== Arquivos em servico-prazo =====
+PS C:\Git\emprestimos-biblioteca> Get-ChildItem servico-prazo -Recurse -File | Where-Object { $_.FullName -notmatch "node_modules|venv|__pycache__" } |
+  ForEach-Object { "{0}  ({1} bytes)" -f $_.FullName.Replace("C:\Git\emprestimos-biblioteca\",""), $_.Length } | Out-Host
+servico-prazo\main.py  (614 bytes)
+servico-prazo\requirements.txt  (16 bytes)
+PS C:\Git\emprestimos-biblioteca> "===== Referências a 8001 / /calcular-prazo / servico-prazo no repositório =====" | Out-Host
+===== Referências a 8001 / /calcular-prazo / servico-prazo no repositório =====
+PS C:\Git\emprestimos-biblioteca> git grep -n -I -E "8001|calcular-prazo|servico-prazo|servicoprazo|SERVICO_PRAZO" -- . ":!docs" 2>&1 | Out-Host
+.github/workflows/ci.yaml:160:            curl -sf http://127.0.0.1:8001/ && break
+README.md:31:├── servico-prazo/          # Microsserviço FastAPI de cálculo de prazo (Etapa 6)
+README.md:44:cd servico-prazo && uvicorn main:app --reload --port 8001
+README.md:274:- [`servico-prazo/`](./servico-prazo) — FastAPI, expõe `POST /calcular-prazo`, retorna
+README.md:293:cd servico-prazo && uvicorn main:app --reload --port 8001
+README.md:299:`http://localhost:8001/calcular-prazo`. O comportamento de fallback está coberto por
+README.md:461:| Testes de Integração e Cache | Postgres e Redis reais via `services:`, comunicação real com o `servico-prazo`, fluxo de cache-aside (`testar_cache_fluxo.py`) — só roda se os 3 jobs acima passarem |
+README.md:487:# testes de integração — exige Postgres, Redis e servico-prazo no ar
+arquitetura/infraestrutura/politica_prazo_remota.py:9:    """Mesma regra de PrazoComFilaDeReserva, mas delegada ao servico-prazo via HTTP."""
+arquitetura/infraestrutura/politica_prazo_remota.py:25:        url_servico = os.getenv("SERVICO_PRAZO_URL", "http://127.0.0.1:8001/calcular-prazo")
+servico-prazo/main.py:21:@app.post("/calcular-prazo")
+PS C:\Git\emprestimos-biblioteca> # Bloco 4 - servico-prazo/main.py + run verde da main + log bruto
+PS C:\Git\emprestimos-biblioteca> Get-Date | Out-Host
+
+segunda-feira, 9 de novembro de 2026 10:49:23
+
+
+PS C:\Git\emprestimos-biblioteca> git rev-parse --short HEAD 2>&1 | Out-Host
+70d358d
+PS C:\Git\emprestimos-biblioteca> $env:PYTHONDONTWRITEBYTECODE = "1"
+PS C:\Git\emprestimos-biblioteca> # 4a) Código do microsserviço
+PS C:\Git\emprestimos-biblioteca> "===== servico-prazo\main.py =====" | Out-Host
+===== servico-prazo\main.py =====
+PS C:\Git\emprestimos-biblioteca> $i = 0
+PS C:\Git\emprestimos-biblioteca> Get-Content servico-prazo\main.py -Encoding UTF8 | ForEach-Object { $i++; "{0,4}: {1}" -f $i, $_ } | Out-Host
+   1: from fastapi import FastAPI
+   2: from pydantic import BaseModel
+   3:
+   4: app = FastAPI()
+   5:
+   6: class CalculoPrazoRequest(BaseModel):
+   7:     tem_reserva_pendente: bool
+   8:     # todo request pra esse endpoint precisa ter um campo tem_reserva_pendente
+   9:     # e precisa ser boolean
+  10:
+  11:
+  12: DIAS_PADRAO = 14
+  13: DIAS_COM_FILA = 7
+  14:
+  15:
+  16: def calcular_prazo_com_fila(tem_reserva_pendente: bool) -> int:
+  17:     if tem_reserva_pendente:
+  18:         return DIAS_COM_FILA
+  19:     return DIAS_PADRAO
+  20:
+  21: @app.post("/calcular-prazo")
+  22:
+  23: def calcular_prazo(request: CalculoPrazoRequest) -> int:
+  24:     return calcular_prazo_com_fila(request.tem_reserva_pendente)
+PS C:\Git\emprestimos-biblioteca> # 4b) Últimos runs da main (todos, para ver verdes e vermelhos)
+PS C:\Git\emprestimos-biblioteca> "===== gh run list (main) =====" | Out-Host
+===== gh run list (main) =====
+PS C:\Git\emprestimos-biblioteca> gh run list --repo juliagasparin/emprestimos-biblioteca --branch main --workflow ci.yaml --limit 10 --json databaseId,headSha,conclusion,status,event,createdAt,displayTitle 2>&1 | Out-Host
+[{"conclusion":"success","createdAt":"2026-11-03T22:27:12Z","databaseId":41730922009,"displayTitle":"Merge pull request #4 from juliagasparin/docs/diagnostico","event":"push","headSha":"c3f2d4d62cc0b0446f22ec54bbf76eb8653b590a","status":"completed"},{"conclusion":"success","createdAt":"2026-10-01T21:40:41Z","databaseId":36930251257,"displayTitle":"Merge pull request #3 from juliagasparin/docs/consolida-readme","event":"push","headSha":"9278e33fe59673b4d79838fd0261c8b076e216ec","status":"completed"},{"conclusion":"success","createdAt":"2026-09-28T22:44:46Z","databaseId":36494180948,"displayTitle":"feat: ajusta pipeline CI com espera ativa, variavel de senha no psql …","event":"push","headSha":"28f624f7ee79fb3046cc6f4af98992de031d1c88","status":"completed"},{"conclusion":"failure","createdAt":"2026-09-28T22:38:41Z","databaseId":36493607625,"displayTitle":"feat: ajusta pipeline CI com espera ativa, variavel de senha no psql …","event":"push","headSha":"37d412e924c9b1cd25c8b832c8c2a83a6c3afde6","status":"completed"},{"conclusion":"success","createdAt":"2026-09-28T14:40:31Z","databaseId":36437756080,"displayTitle":"Alinha versao do python no CI para 3.14","event":"push","headSha":"7f85146289b1117984e17baadf41d76f50d1b2ab","status":"completed"},{"conclusion":"success","createdAt":"2026-09-28T14:29:24Z","databaseId":36436356104,"displayTitle":"fix: ajusta dependencias do ci e corrige assinatura no mock","event":"push","headSha":"6fae61c272250b505bbb523b20678c61dc33fe3d","status":"completed"},{"conclusion":"failure","createdAt":"2026-09-28T14:24:14Z","databaseId":36435699430,"displayTitle":"Corrige parametro para livro_id no RepositorioExemplarFake","event":"push","headSha":"b47a1f96cc9bfc95ad2348c08bde48d899d76311","status":"completed"},{"conclusion":"success","createdAt":"2026-09-28T14:09:13Z","databaseId":36433818743,"displayTitle":"Corrige assinatura dos metodos em RepositorioExemplarFake","event":"push","headSha":"20d7ee4cb616faf2c99372901eef3039506e0d98","status":"completed"},{"conclusion":"failure","createdAt":"2026-09-28T13:56:40Z","databaseId":36432257036,"displayTitle":"refactor: atualiza funcoes e componentes","event":"push","headSha":"d681777fbff71c039e6f8ac18b2de26827f128cf","status":"completed"},{"conclusion":"failure","createdAt":"2026-09-28T13:51:41Z","databaseId":36431644949,"displayTitle":"Usa python -m pytest no CI","event":"push","headSha":"71adbb1f94cee27e6eed0b8fb3c8e05e3d8de072","status":"completed"}]
+PS C:\Git\emprestimos-biblioteca> # 4c) Primeiro run verde (o mais recente com conclusion=success)
+PS C:\Git\emprestimos-biblioteca> $runId = gh run list --repo juliagasparin/emprestimos-biblioteca --branch main --workflow ci.yaml --status success --limit 1 --json databaseId --jq ".[0].databaseId"
+PS C:\Git\emprestimos-biblioteca> $runSha = gh run list --repo juliagasparin/emprestimos-biblioteca --branch main --workflow ci.yaml --status success --limit 1 --json headSha --jq ".[0].headSha"
+PS C:\Git\emprestimos-biblioteca> "runId=[$runId]  sha=[$runSha]" | Out-Host
+runId=[41730922009]  sha=[c3f2d4d62cc0b0446f22ec54bbf76eb8653b590a]
+PS C:\Git\emprestimos-biblioteca> # 4d) Jobs do run (para pegar o ID do job 'Testes de Integração e Cache')
+PS C:\Git\emprestimos-biblioteca> "===== jobs do run =====" | Out-Host
+===== jobs do run =====
+PS C:\Git\emprestimos-biblioteca> gh run view $runId --repo juliagasparin/emprestimos-biblioteca --json jobs --jq ".jobs[] | [.databaseId, .name, .conclusion, .startedAt, .completedAt] | @tsv" 2>&1 | Out-Host
+126247712114	Build Frontend	success	2026-11-03T22:27:16Z	2026-11-03T22:27:28Z
+126247712684	Testes Unitários (Python)	success	2026-11-03T22:27:16Z	2026-11-03T22:27:30Z
+126247712764	Testes TypeScript	success	2026-11-03T22:27:16Z	2026-11-03T22:27:30Z
+126247860586	Testes de Integração e Cache	success	2026-11-03T22:27:34Z	2026-11-03T22:28:54Z
+PS C:\Git\emprestimos-biblioteca> $jobId = gh run view $runId --repo juliagasparin/emprestimos-biblioteca --json jobs --jq ".jobs[] | select(.name==`"Testes de Integração e Cache`") | .databaseId"
+PS C:\Git\emprestimos-biblioteca> "jobId=[$jobId]" | Out-Host
+jobId=[]
+PS C:\Git\emprestimos-biblioteca> # 4e) Log bruto do job, salvo sem edição
+PS C:\Git\emprestimos-biblioteca> $destino = "docs\diagnostico\evidencias\cenario-2\ci-log-job-$jobId.txt"
+PS C:\Git\emprestimos-biblioteca> gh run view --repo juliagasparin/emprestimos-biblioteca --job $jobId --log 2>&1 | Out-File $destino -Encoding UTF8
+PS C:\Git\emprestimos-biblioteca> "salvo em: $destino" | Out-Host
+salvo em: docs\diagnostico\evidencias\cenario-2\ci-log-job-.txt
+PS C:\Git\emprestimos-biblioteca> Get-Item $destino | Select-Object Name, Length, LastWriteTime | Out-Host
+
+Name            Length LastWriteTime
+----            ------ -------------
+ci-log-job-.txt    490 09/11/2026 10:49:29
+
+
+PS C:\Git\emprestimos-biblioteca> "linhas do log: $((Get-Content $destino -Encoding UTF8 | Measure-Object -Line).Lines)" | Out-Host
+linhas do log: 13
+PS C:\Git\emprestimos-biblioteca> # 4f) Comparação de SHA com o seu HEAD e com a base dos Cenários 1 e 3
+PS C:\Git\emprestimos-biblioteca> "HEAD local: $(git rev-parse HEAD)" | Out-Host
+HEAD local: 70d358dd328b2370fe8463538625282cbd573706
+PS C:\Git\emprestimos-biblioteca> "SHA do run: $runSha" | Out-Host
+SHA do run: c3f2d4d62cc0b0446f22ec54bbf76eb8653b590a
+PS C:\Git\emprestimos-biblioteca> git cat-file -t $runSha 2>&1 | Out-Host
+commit
+PS C:\Git\emprestimos-biblioteca> git merge-base --is-ancestor $runSha HEAD 2>&1 | Out-Host
+PS C:\Git\emprestimos-biblioteca> "é ancestral do HEAD (0 = sim): $LASTEXITCODE" | Out-Host
+é ancestral do HEAD (0 = sim): 1
+PS C:\Git\emprestimos-biblioteca> git log --oneline -1 $runSha 2>&1 | Out-Host
+c3f2d4d Merge pull request #4 from juliagasparin/docs/diagnostico
+PS C:\Git\emprestimos-biblioteca> Stop-Transcript
+**********************
+Fim da transcrição do Windows PowerShell
+Hora de término: 20261109104932
+**********************
+**********************
+Início da transcrição do Windows PowerShell
+Hora de início: 20261110102005
+Nome de Usuário: DESKTOP-G6SH7L9\julia
+Executar como Usuário: DESKTOP-G6SH7L9\julia
+Nome da Configuração: 
+Computador: DESKTOP-G6SH7L9 (Microsoft Windows NT 10.0.26300.0)
+Aplicativo Host: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+ID do Processo: 14744
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcrição iniciada, o arquivo de saída é docs\diagnostico\evidencias\cenario-2\cenario-2-parte-1.txt
+PS C:\Git\emprestimos-biblioteca> # Bloco 5 - Retomada
+PS C:\Git\emprestimos-biblioteca> Get-Date | Out-Host
+
+terça-feira, 10 de novembro de 2026 10:20:32
+
+
+PS C:\Git\emprestimos-biblioteca> git branch --show-current 2>&1 | Out-Host
+docs/diagnostico
+PS C:\Git\emprestimos-biblioteca> git rev-parse --short HEAD 2>&1 | Out-Host
+70d358d
+PS C:\Git\emprestimos-biblioteca> git status --short 2>&1 | Out-Host
+ M arquitetura/aplicacao/__pycache__/devolver_exemplar.cpython-314.pyc
+ M docs/diagnostico/evidencias/cenario-3/cenario-3-diagnostico.md
+?? docs/diagnostico/evidencias/cenario-2/
+PS C:\Git\emprestimos-biblioteca> "PYTHONDONTWRITEBYTECODE=[$env:PYTHONDONTWRITEBYTECODE]" | Out-Host
+PYTHONDONTWRITEBYTECODE=[1]
+PS C:\Git\emprestimos-biblioteca> gh auth status 2>&1 | Out-Host
+github.com
+  ✓ Logged in to github.com account juliagasparin (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+PS C:\Git\emprestimos-biblioteca> # 5a) Log bruto do job (cmd /c grava os bytes sem reencodar). O arquivo anterior ci-log-job-.txt foi tentativa falha e fica preservado.
+PS C:\Git\emprestimos-biblioteca> $jobId = "126247860586"
+PS C:\Git\emprestimos-biblioteca> $destino = "docs\diagnostico\evidencias\cenario-2\ci-log-job-$jobId.txt"
+PS C:\Git\emprestimos-biblioteca> cmd /c "gh run view --repo juliagasparin/emprestimos-biblioteca --job $jobId --log > $destino 2>&1"
+
+PS C:\Git\emprestimos-biblioteca> "salvo em: $destino" | Out-Host
+salvo em: docs\diagnostico\evidencias\cenario-2\ci-log-job-126247860586.txt
+PS C:\Git\emprestimos-biblioteca> Get-Item $destino | Select-Object Name, Length, LastWriteTime | Out-Host
+
+Name                        Length LastWriteTime
+----                        ------ -------------
+ci-log-job-126247860586.txt  99098 10/11/2026 10:20:37
+
+
+PS C:\Git\emprestimos-biblioteca> "linhas do log: $((Get-Content $destino -Encoding UTF8 | Measure-Object -Line).Lines)" | Out-Host
+linhas do log: 756
+PS C:\Git\emprestimos-biblioteca> "primeiras 3 linhas:" | Out-Host
+primeiras 3 linhas:
+PS C:\Git\emprestimos-biblioteca> Get-Content $destino -Encoding UTF8 -TotalCount 3 | Out-Host
+Testes de Integração e Cache	UNKNOWN STEP	﻿2026-11-03T22:27:35.1136620Z Current runner version: '2.338.2'
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1163329Z ##[group]Runner Image Provisioner
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1164194Z Hosted Compute Agent
+PS C:\Git\emprestimos-biblioteca> # 5b) Passos presentes no log (nome do passo = 2a coluna)
+PS C:\Git\emprestimos-biblioteca> "===== passos no log =====" | Out-Host
+===== passos no log =====
+PS C:\Git\emprestimos-biblioteca> Get-Content $destino -Encoding UTF8 | ForEach-Object { ($_ -split "`t")[1] } | Where-Object { $_ } | Select-Object -Unique | Out-Host
+UNKNOWN STEP
+PS C:\Git\emprestimos-biblioteca> # 5c) Passo do servico-prazo, todas as linhas
+PS C:\Git\emprestimos-biblioteca> "===== passo Subir Servico-Prazo =====" | Out-Host
+===== passo Subir Servico-Prazo =====
+PS C:\Git\emprestimos-biblioteca> Select-String -Path $destino -Encoding UTF8 -SimpleMatch "Subir Servico-Prazo" | ForEach-Object { "{0}: {1}" -f $_.LineNumber, $_.Line } | Out-Host
+PS C:\Git\emprestimos-biblioteca> # 5d) Passo do pytest de integração, todas as linhas
+PS C:\Git\emprestimos-biblioteca> "===== passo Executar Testes de Integra =====" | Out-Host
+===== passo Executar Testes de Integra =====
+PS C:\Git\emprestimos-biblioteca> Select-String -Path $destino -Encoding UTF8 -SimpleMatch "Executar Testes de Integra" | ForEach-Object { "{0}: {1}" -f $_.LineNumber, $_.Line } | Out-Host
+PS C:\Git\emprestimos-biblioteca> # 5e) Diff do passo 3: run verde (c3f2d4d) vs seu HEAD, só nos caminhos relevantes
+PS C:\Git\emprestimos-biblioteca> $runSha = "c3f2d4d62cc0b0446f22ec54bbf76eb8653b590a"
+PS C:\Git\emprestimos-biblioteca> "===== diff --stat run verde x HEAD =====" | Out-Host
+===== diff --stat run verde x HEAD =====
+PS C:\Git\emprestimos-biblioteca> git diff --stat $runSha HEAD -- .github/ servico-prazo/ arquitetura/infraestrutura/politica_prazo_remota.py arquitetura/teste/ arquitetura/main.py requirements.txt 2>&1 | Out-Host
+PS C:\Git\emprestimos-biblioteca> "===== diff --stat run verde x 9278e33 =====" | Out-Host
+===== diff --stat run verde x 9278e33 =====
+PS C:\Git\emprestimos-biblioteca> git diff --stat $runSha 9278e33 -- .github/ servico-prazo/ arquitetura/infraestrutura/politica_prazo_remota.py arquitetura/teste/ arquitetura/main.py requirements.txt 2>&1 | Out-Host
+ ...st_criar_emprestimo.cpython-314-pytest-9.1.1.pyc | Bin 14239 -> 14239 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+PS C:\Git\emprestimos-biblioteca> "(saída vazia acima = sem diferença nesses caminhos)" | Out-Host
+(saída vazia acima = sem diferença nesses caminhos)
+PS C:\Git\emprestimos-biblioteca> # Bloco 6 - Leitura do log por trechos (somente leitura)
+PS C:\Git\emprestimos-biblioteca> Get-Date | Out-Host
+
+terça-feira, 10 de novembro de 2026 10:24:32
+
+
+PS C:\Git\emprestimos-biblioteca> $destino = "docs\diagnostico\evidencias\cenario-2\ci-log-job-126247860586.txt"
+PS C:\Git\emprestimos-biblioteca> $L = Get-Content $destino -Encoding UTF8
+PS C:\Git\emprestimos-biblioteca> # 6a) Índice dos passos: todas as linhas ##[group], com número de linha
+PS C:\Git\emprestimos-biblioteca> "===== índice de ##[group] =====" | Out-Host
+===== índice de ##[group] =====
+PS C:\Git\emprestimos-biblioteca> for ($n = 0; $n -lt $L.Count; $n++) { if ($L[$n] -match '##\[group\]') { "{0,4}: {1}" -f ($n+1), ($L[$n] -replace '^.*?Z ', '') } } | Out-Host
+No linha:1 caractere:133
++ ...  "{0,4}: {1}" -f ($n+1), ($L[$n] -replace '^.*?Z ', '') } } | Out-Hos ...
++                                                                 ~
+Um elemento pipe vazio não é permitido.
+No linha:1 caractere:133
++ ...  "{0,4}: {1}" -f ($n+1), ($L[$n] -replace '^.*?Z
+', '') } } | Out-Hos ...
++
+           ~
+Um elemento pipe vazio não é permitido.
+    + CategoryInfo          : ParserError: (:) [], Par
+   entContainsErrorRecordException
+    + FullyQualifiedErrorId : EmptyPipeElement
+
+PS C:\Git\emprestimos-biblioteca> # 6b) Trecho de um passo: da linha ##[group] dele até a linha anterior ao próximo ##[group]
+PS C:\Git\emprestimos-biblioteca> function Ver-Trecho($padrao) {
+  $ini = -1
+  for ($n = 0; $n -lt $L.Count; $n++) { if ($L[$n] -match $padrao) { $ini = $n; break } }
+  if ($ini -lt 0) { "NAO ACHEI: $padrao" | Out-Host; return }
+  $fim = $L.Count - 1
+  for ($n = $ini + 1; $n -lt $L.Count; $n++) { if ($L[$n] -match '##\[group\]') { $fim = $n - 1; break } }
+  "===== trecho '$padrao' (linhas $($ini+1) a $($fim+1)) =====" | Out-Host
+  for ($n = $ini; $n -le $fim; $n++) { "{0,4}: {1}" -f ($n+1), ($L[$n] -replace '^.*?UNKNOWN STEP\s+', '') } | Out-Host
+}
+No linha:8 caractere:110
++ ... }" -f ($n+1), ($L[$n] -replace '^.*?UNKNOWN STEP\s+', '') } | Out-Hos ...
++                                                                 ~
+Um elemento pipe vazio não é permitido.
+No linha:8 caractere:110
++ ... }" -f ($n+1), ($L[$n] -replace '^.*?UNKNOWN
+STEP\s+', '') } | Out-Hos ...
++
+           ~
+Um elemento pipe vazio não é permitido.
+    + CategoryInfo          : ParserError: (:) [], Par
+   entContainsErrorRecordException
+    + FullyQualifiedErrorId : EmptyPipeElement
+
+PS C:\Git\emprestimos-biblioteca> Ver-Trecho '##\[group\]Run python main\.py'
+Ver-Trecho : O termo 'Ver-Trecho' não é reconhecido como nome de cmdlet, função, arquivo de script ou programa 
+operável. Verifique a grafia do nome ou, se um caminho tiver sido incluído, veja se o caminho está correto e tente 
+novamente.
+No linha:1 caractere:1
++ Ver-Trecho '##\[group\]Run python main\.py'
++ ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Ver-Trecho:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+Ver-Trecho : O termo 'Ver-Trecho' não é reconhecido
+como nome de cmdlet, função, arquivo de script ou
+programa operável. Verifique a grafia do nome ou, se
+um caminho tiver sido incluído, veja se o caminho está
+correto e tente novamente.
+No linha:1 caractere:1
++ Ver-Trecho '##\[group\]Run python main\.py'
++ ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Ver-Tre
+   cho:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Git\emprestimos-biblioteca> Ver-Trecho '##\[group\]Run pytest -m integracao'
+Ver-Trecho : O termo 'Ver-Trecho' não é reconhecido como nome de cmdlet, função, arquivo de script ou programa 
+operável. Verifique a grafia do nome ou, se um caminho tiver sido incluído, veja se o caminho está correto e tente 
+novamente.
+No linha:1 caractere:1
++ Ver-Trecho '##\[group\]Run pytest -m integracao'
++ ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Ver-Trecho:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+Ver-Trecho : O termo 'Ver-Trecho' não é reconhecido
+como nome de cmdlet, função, arquivo de script ou
+programa operável. Verifique a grafia do nome ou, se
+um caminho tiver sido incluído, veja se o caminho está
+correto e tente novamente.
+No linha:1 caractere:1
++ Ver-Trecho '##\[group\]Run pytest -m integracao'
++ ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Ver-Tre
+   cho:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Git\emprestimos-biblioteca> Ver-Trecho '##\[group\]Run python testar_cache_fluxo\.py'
+Ver-Trecho : O termo 'Ver-Trecho' não é reconhecido como nome de cmdlet, função, arquivo de script ou programa 
+operável. Verifique a grafia do nome ou, se um caminho tiver sido incluído, veja se o caminho está correto e tente 
+novamente.
+No linha:1 caractere:1
++ Ver-Trecho '##\[group\]Run python testar_cache_fluxo\.py'
++ ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Ver-Trecho:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+Ver-Trecho : O termo 'Ver-Trecho' não é reconhecido
+como nome de cmdlet, função, arquivo de script ou
+programa operável. Verifique a grafia do nome ou, se
+um caminho tiver sido incluído, veja se o caminho está
+correto e tente novamente.
+No linha:1 caractere:1
++ Ver-Trecho '##\[group\]Run python
+testar_cache_fluxo\.py'
++ ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Ver-Tre
+   cho:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Git\emprestimos-biblioteca> # 6c) Pistas no log inteiro (número de linha + texto)
+PS C:\Git\emprestimos-biblioteca> "===== pistas: 8001 / curl / Traceback / Error / PASSED / FAILED / passed / failed / collected =====" | Out-Host
+===== pistas: 8001 / curl / Traceback / Error / PASSED / FAILED / passed / failed / collected =====
+PS C:\Git\emprestimos-biblioteca> for ($n = 0; $n -lt $L.Count; $n++) {
+  if ($L[$n] -match '8001|curl|Traceback|Error|PASSED|FAILED|passed|failed|collected|Connection|refused|Resultado da consulta') {
+    "{0,4}: {1}" -f ($n+1), ($L[$n] -replace '^.*?UNKNOWN STEP\s+', '')
+  }
+} | Out-Host
+No linha:5 caractere:3
++ } | Out-Host
++   ~
+Um elemento pipe vazio não é permitido.
+No linha:5 caractere:3
++ } | Out-Host
++   ~
+Um elemento pipe vazio não é permitido.
+    + CategoryInfo          : ParserError: (:) [], Par
+   entContainsErrorRecordException
+    + FullyQualifiedErrorId : EmptyPipeElement
+
+PS C:\Git\emprestimos-biblioteca> # Bloco 6 (corrigido) - Leitura do log por trechos
+PS C:\Git\emprestimos-biblioteca> Get-Date | Out-Host
+
+terça-feira, 10 de novembro de 2026 10:26:11
+
+
+PS C:\Git\emprestimos-biblioteca> $destino = "docs\diagnostico\evidencias\cenario-2\ci-log-job-126247860586.txt"
+PS C:\Git\emprestimos-biblioteca> $L = Get-Content $destino -Encoding UTF8
+PS C:\Git\emprestimos-biblioteca> # 6a) Índice dos passos: todas as linhas ##[group], com número de linha
+PS C:\Git\emprestimos-biblioteca> Write-Host "===== índice de ##[group] ====="
+===== índice de ##[group] =====
+PS C:\Git\emprestimos-biblioteca> for ($n = 0; $n -lt $L.Count; $n++) {
+  if ($L[$n] -match '##\[group\]') {
+    Write-Host ("{0,4}: {1}" -f ($n+1), ($L[$n] -replace '^.*?UNKNOWN STEP\s+', ''))
+  }
+}
+   2: 2026-11-03T22:27:35.1163329Z ##[group]Runner Image Provisioner
+  11: 2026-11-03T22:27:35.1170629Z ##[group]Operating System
+  16: 2026-11-03T22:27:35.1173855Z ##[group]Runner Image
+  22: 2026-11-03T22:27:35.1180431Z ##[group]GITHUB_TOKEN Permissions
+  35: 2026-11-03T22:27:35.8122414Z ##[group]Checking docker version
+  43: 2026-11-03T22:27:35.9233806Z ##[group]Clean up resources from previous jobs
+  47: 2026-11-03T22:27:35.9576468Z ##[group]Create local container network
+  51: 2026-11-03T22:27:36.0202657Z ##[group]Starting postgres service container
+ 118: 2026-11-03T22:27:40.3439652Z ##[group]Starting redis service container
+ 166: 2026-11-03T22:27:42.1538238Z ##[group]Waiting for all services to be ready
+ 183: 2026-11-03T22:27:55.7589543Z ##[group]Run actions/checkout@v4
+ 209: 2026-11-03T22:27:56.0404368Z ##[group]Getting Git version info
+ 218: 2026-11-03T22:27:56.0589191Z ##[group]Initializing the repository
+ 236: 2026-11-03T22:27:56.0785929Z ##[group]Disabling automatic garbage collection
+ 239: 2026-11-03T22:27:56.0828760Z ##[group]Setting up auth
+ 248: 2026-11-03T22:27:56.1971776Z ##[group]Fetching the repository
+ 253: 2026-11-03T22:27:56.8750893Z ##[group]Determining the checkout info
+ 257: 2026-11-03T22:27:56.8862359Z ##[group]Checking out the ref
+ 264: 2026-11-03T22:27:56.9366217Z ##[group]Run actions/setup-python@v5
+ 281: 2026-11-03T22:27:57.0784345Z ##[group]Installed versions
+ 286: 2026-11-03T22:27:57.1039067Z ##[group]Run python -m pip install --upgrade pip
+ 516: 2026-11-03T22:28:35.0986327Z ##[group]Run python -c "
+ 559: 2026-11-03T22:28:35.3517685Z ##[group]Run python main.py &
+ 582: 2026-11-03T22:28:50.4831651Z ##[group]Run pytest -m integracao
+ 616: 2026-11-03T22:28:51.5459921Z ##[group]Run python testar_cache_fluxo.py
+PS C:\Git\emprestimos-biblioteca> # 6b) Trecho de um passo: da linha ##[group] dele até a linha anterior ao próximo ##[group]
+PS C:\Git\emprestimos-biblioteca> function Ver-Trecho($padrao) {
+  $ini = -1
+  for ($n = 0; $n -lt $L.Count; $n++) { if ($L[$n] -match $padrao) { $ini = $n; break } }
+  if ($ini -lt 0) { Write-Host "NAO ACHEI: $padrao"; return }
+  $fim = $L.Count - 1
+  for ($n = $ini + 1; $n -lt $L.Count; $n++) { if ($L[$n] -match '##\[group\]') { $fim = $n - 1; break } }
+  Write-Host "===== trecho '$padrao' (linhas $($ini+1) a $($fim+1)) ====="
+  for ($n = $ini; $n -le $fim; $n++) {
+    Write-Host ("{0,4}: {1}" -f ($n+1), ($L[$n] -replace '^.*?UNKNOWN STEP\s+', ''))
+  }
+}
+PS C:\Git\emprestimos-biblioteca> Ver-Trecho '##\[group\]Run python main\.py'
+===== trecho '##\[group\]Run python main\.py' (linhas 559 a 581) =====
+ 559: 2026-11-03T22:28:35.3517685Z ##[group]Run python main.py &
+ 560: 2026-11-03T22:28:35.3518001Z ^[[36;1mpython main.py &^[[0m
+ 561: 2026-11-03T22:28:35.3518237Z ^[[36;1mfor i in {1..15}; do^[[0m
+ 562: 2026-11-03T22:28:35.3518528Z ^[[36;1m  curl -sf http://127.0.0.1:8001/ && break^[[0m
+ 563: 2026-11-03T22:28:35.3518829Z ^[[36;1m  sleep 1^[[0m
+ 564: 2026-11-03T22:28:35.3519019Z ^[[36;1mdone^[[0m
+ 565: 2026-11-03T22:28:35.3540526Z shell: /usr/bin/bash -e {0}
+ 566: 2026-11-03T22:28:35.3540778Z env:
+ 567: 2026-11-03T22:28:35.3540962Z   DB_HOST: localhost
+ 568: 2026-11-03T22:28:35.3541180Z   DB_PORT: 5432
+ 569: 2026-11-03T22:28:35.3541642Z   DB_USER: postgres
+ 570: 2026-11-03T22:28:35.3541864Z   DB_PASSWORD: ci_fake_password
+ 571: 2026-11-03T22:28:35.3542099Z   DB_NAME: biblioteca
+ 572: 2026-11-03T22:28:35.3542305Z   REDIS_HOST: localhost
+ 573: 2026-11-03T22:28:35.3542507Z   REDIS_PORT: 6379
+ 574: 2026-11-03T22:28:35.3542770Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.9/x64
+ 575: 2026-11-03T22:28:35.3543410Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.9/x64/lib/pkgconfig
+ 576: 2026-11-03T22:28:35.3543864Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+ 577: 2026-11-03T22:28:35.3544233Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+ 578: 2026-11-03T22:28:35.3544595Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+ 579: 2026-11-03T22:28:35.3544964Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.9/x64/lib
+ 580: 2026-11-03T22:28:35.3545277Z ##[endgroup]
+ 581: 2026-11-03T22:28:35.7564134Z Resultado da consulta: {'livro_id': 1, 'total': 0, 'disponiveis': 0, 'em_estoque': False}
+PS C:\Git\emprestimos-biblioteca> Ver-Trecho '##\[group\]Run pytest -m integracao'
+===== trecho '##\[group\]Run pytest -m integracao' (linhas 582 a 615) =====
+ 582: 2026-11-03T22:28:50.4831651Z ##[group]Run pytest -m integracao
+ 583: 2026-11-03T22:28:50.4832205Z ^[[36;1mpytest -m integracao^[[0m
+ 584: 2026-11-03T22:28:50.4854003Z shell: /usr/bin/bash -e {0}
+ 585: 2026-11-03T22:28:50.4854256Z env:
+ 586: 2026-11-03T22:28:50.4854440Z   DB_HOST: localhost
+ 587: 2026-11-03T22:28:50.4854653Z   DB_PORT: 5432
+ 588: 2026-11-03T22:28:50.4854851Z   DB_USER: postgres
+ 589: 2026-11-03T22:28:50.4855076Z   DB_PASSWORD: ci_fake_password
+ 590: 2026-11-03T22:28:50.4855320Z   DB_NAME: biblioteca
+ 591: 2026-11-03T22:28:50.4855530Z   REDIS_HOST: localhost
+ 592: 2026-11-03T22:28:50.4855732Z   REDIS_PORT: 6379
+ 593: 2026-11-03T22:28:50.4856001Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.9/x64
+ 594: 2026-11-03T22:28:50.4856426Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.9/x64/lib/pkgconfig
+ 595: 2026-11-03T22:28:50.4856858Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+ 596: 2026-11-03T22:28:50.4857229Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+ 597: 2026-11-03T22:28:50.4857594Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+ 598: 2026-11-03T22:28:50.4858006Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.9/x64/lib
+ 599: 2026-11-03T22:28:50.4858319Z ##[endgroup]
+ 600: 2026-11-03T22:28:51.4184485Z ============================= test session starts ==============================
+ 601: 2026-11-03T22:28:51.4185470Z platform linux -- Python 3.14.9, pytest-9.1.1, pluggy-1.6.0
+ 602: 2026-11-03T22:28:51.4186540Z rootdir: /home/runner/work/emprestimos-biblioteca/emprestimos-biblioteca/arquitetura
+ 603: 2026-11-03T22:28:51.4187508Z configfile: pytest.ini
+ 604: 2026-11-03T22:28:51.4188032Z plugins: anyio-4.14.2
+ 605: 2026-11-03T22:28:51.4188625Z collected 10 items / 8 deselected / 2 selected
+ 606: 2026-11-03T22:28:51.4189176Z
+ 607: 2026-11-03T22:28:51.4590398Z teste/teste_integracao_prazo_remoto.py ..                                [100%]
+ 608: 2026-11-03T22:28:51.4590976Z
+ 609: 2026-11-03T22:28:51.4591205Z =============================== warnings summary ===============================
+ 610: 2026-11-03T22:28:51.4592378Z ../../../../../../opt/hostedtoolcache/Python/3.14.9/x64/lib/python3.14/site-packages/_pytest/config/__init__.py:1624
+ 611: 2026-11-03T22:28:51.4594441Z   /opt/hostedtoolcache/Python/3.14.9/x64/lib/python3.14/site-packages/_pytest/config/__init__.py:1624: PytestConfigWarning: No files were found in testpaths; consider removing or adjusting your testpaths configuration. Searching recursively from the current directory instead.
+ 612: 2026-11-03T22:28:51.4596398Z     self.args, self.args_source = self._decide_args(
+ 613: 2026-11-03T22:28:51.4596770Z
+ 614: 2026-11-03T22:28:51.4597106Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+ 615: 2026-11-03T22:28:51.4597826Z ================== 2 passed, 8 deselected, 1 warning in 0.33s ==================
+PS C:\Git\emprestimos-biblioteca> Ver-Trecho '##\[group\]Run python testar_cache_fluxo\.py'
+===== trecho '##\[group\]Run python testar_cache_fluxo\.py' (linhas 616 a 756) =====
+ 616: 2026-11-03T22:28:51.5459921Z ##[group]Run python testar_cache_fluxo.py
+ 617: 2026-11-03T22:28:51.5460270Z ^[[36;1mpython testar_cache_fluxo.py^[[0m
+ 618: 2026-11-03T22:28:51.5480761Z shell: /usr/bin/bash -e {0}
+ 619: 2026-11-03T22:28:51.5481000Z env:
+ 620: 2026-11-03T22:28:51.5481189Z   DB_HOST: localhost
+ 621: 2026-11-03T22:28:51.5481696Z   DB_PORT: 5432
+ 622: 2026-11-03T22:28:51.5481890Z   DB_USER: postgres
+ 623: 2026-11-03T22:28:51.5482101Z   DB_PASSWORD: ci_fake_password
+ 624: 2026-11-03T22:28:51.5482331Z   DB_NAME: biblioteca
+ 625: 2026-11-03T22:28:51.5482526Z   REDIS_HOST: localhost
+ 626: 2026-11-03T22:28:51.5482724Z   REDIS_PORT: 6379
+ 627: 2026-11-03T22:28:51.5482986Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.9/x64
+ 628: 2026-11-03T22:28:51.5483407Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.9/x64/lib/pkgconfig
+ 629: 2026-11-03T22:28:51.5484043Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+ 630: 2026-11-03T22:28:51.5484405Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+ 631: 2026-11-03T22:28:51.5484831Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+ 632: 2026-11-03T22:28:51.5485209Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.9/x64/lib
+ 633: 2026-11-03T22:28:51.5485525Z ##[endgroup]
+ 634: 2026-11-03T22:28:51.7774985Z --- INICIANDO TESTE MANUAL DE CACHE E INVALIDAÇÃO ---
+ 635: 2026-11-03T22:28:51.7775967Z
+ 636: 2026-11-03T22:28:51.7776656Z [1] Realizando 1ª consulta (Deve ir ao Banco):
+ 637: 2026-11-03T22:28:51.7777308Z Resultado: {'livro_id': 1, 'total': 0, 'disponiveis': 0, 'em_estoque': False}
+ 638: 2026-11-03T22:28:51.7777886Z Tempo decorrido: 0.0017s
+ 639: 2026-11-03T22:28:51.7778121Z
+ 640: 2026-11-03T22:28:51.7778452Z [2] Realizando 2ª consulta seguida (Deve vir do Cache Redis):
+ 641: 2026-11-03T22:28:51.7779114Z Resultado: {'livro_id': 1, 'total': 0, 'disponiveis': 0, 'em_estoque': False}
+ 642: 2026-11-03T22:28:51.7779717Z Tempo decorrido: 0.0002s
+ 643: 2026-11-03T22:28:51.7779942Z
+ 644: 2026-11-03T22:28:51.7780084Z [3] Invalidando o cache do livro...
+ 645: 2026-11-03T22:28:51.7780478Z Cache invalidado com sucesso!
+ 646: 2026-11-03T22:28:51.7780702Z
+ 647: 2026-11-03T22:28:51.7781165Z [4] Realizando consulta após invalidação (Deve ir ao Banco novamente):
+ 648: 2026-11-03T22:28:51.7782151Z Resultado: {'livro_id': 1, 'total': 0, 'disponiveis': 0, 'em_estoque': False}
+ 649: 2026-11-03T22:28:51.7782712Z Tempo decorrido: 0.0050s
+ 650: 2026-11-03T22:28:51.7783001Z
+ 651: 2026-11-03T22:28:51.7783215Z --- TESTE CONCLUÍDO COM SUCESSO ---
+ 652: 2026-11-03T22:28:51.8332254Z Post job cleanup.
+ 653: 2026-11-03T22:28:51.9578231Z (node:3279) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+ 654: 2026-11-03T22:28:51.9579162Z (Use `node --trace-deprecation ...` to show where the warning was created)
+ 655: 2026-11-03T22:28:51.9790734Z Post job cleanup.
+ 656: 2026-11-03T22:28:52.0761569Z [command]/usr/bin/git version
+ 657: 2026-11-03T22:28:52.0812443Z git version 2.56.0
+ 658: 2026-11-03T22:28:52.0859730Z Temporarily overriding HOME='/home/runner/work/_temp/e056521e-6bf8-472e-a1dd-7115e0e4abec' before making global git config changes
+ 659: 2026-11-03T22:28:52.0860831Z Adding repository directory to the temporary git global config as a safe directory
+ 660: 2026-11-03T22:28:52.0866835Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/emprestimos-biblioteca/emprestimos-biblioteca
+ 661: 2026-11-03T22:28:52.0914948Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+ 662: 2026-11-03T22:28:52.0956476Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+ 663: 2026-11-03T22:28:52.1244422Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+ 664: 2026-11-03T22:28:52.1292228Z http.https://github.com/.extraheader
+ 665: 2026-11-03T22:28:52.1301927Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+ 666: 2026-11-03T22:28:52.1345689Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+ 667: 2026-11-03T22:28:52.1635293Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+ 668: 2026-11-03T22:28:52.1690003Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+ 669: 2026-11-03T22:28:52.2107353Z Print service container logs: c6e85bdcf90a412f9727932ee9de5650_postgres15alpine_2cdc47
+ 670: 2026-11-03T22:28:52.2112571Z ##[command]/usr/bin/docker logs --details bbab0acd96af071140a273445c9ca82f58bde148228b2b725834472f0050e52e
+ 671: 2026-11-03T22:28:52.2272382Z  The files belonging to this database system will be owned by user "postgres".
+ 672: 2026-11-03T22:28:52.2273514Z  This user must also own the server process.
+ 673: 2026-11-03T22:28:52.2274372Z
+ 674: 2026-11-03T22:28:52.2274840Z  The database cluster will be initialized with locale "en_US.utf8".
+ 675: 2026-11-03T22:28:52.2275491Z  The default database encoding has accordingly been set to "UTF8".
+ 676: 2026-11-03T22:28:52.2275947Z  The default text search configuration will be set to "english".
+ 677: 2026-11-03T22:28:52.2276295Z
+ 678: 2026-11-03T22:28:52.2276491Z  Data page checksums are disabled.
+ 679: 2026-11-03T22:28:52.2276740Z
+ 680: 2026-11-03T22:28:52.2277048Z  fixing permissions on existing directory /var/lib/postgresql/data ... ok
+ 681: 2026-11-03T22:28:52.2277539Z  creating subdirectories ... ok
+ 682: 2026-11-03T22:28:52.2277880Z  selecting dynamic shared memory implementation ... posix
+ 683: 2026-11-03T22:28:52.2278256Z  selecting default max_connections ... 100
+ 684: 2026-11-03T22:28:52.2278566Z  selecting default shared_buffers ... 128MB
+ 685: 2026-11-03T22:28:52.2278864Z  selecting default time zone ... UTC
+ 686: 2026-11-03T22:28:52.2279149Z  creating configuration files ... ok
+ 687: 2026-11-03T22:28:52.2279427Z  running bootstrap script ... ok
+ 688: 2026-11-03T22:28:52.2279725Z  performing post-bootstrap initialization ... ok
+ 689: 2026-11-03T22:28:52.2280048Z  syncing data to disk ... ok
+ 690: 2026-11-03T22:28:52.2280268Z
+ 691: 2026-11-03T22:28:52.2281792Z  sh: locale: not found
+ 692: 2026-11-03T22:28:52.2282379Z  2026-11-03 22:27:40.751 UTC [35] WARNING:  no usable system locales were found
+ 693: 2026-11-03T22:28:52.2283021Z  initdb: warning: enabling "trust" authentication for local connections
+ 694: 2026-11-03T22:28:52.2283766Z  initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+ 695: 2026-11-03T22:28:52.2284701Z  2026-11-03 22:27:41.832 UTC [1] LOG:  starting PostgreSQL 15.19 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+ 696: 2026-11-03T22:28:52.2285380Z  2026-11-03 22:27:41.832 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+ 697: 2026-11-03T22:28:52.2285861Z  2026-11-03 22:27:41.832 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+ 698: 2026-11-03T22:28:52.2286391Z  2026-11-03 22:27:41.833 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+ 699: 2026-11-03T22:28:52.2286972Z  2026-11-03 22:27:41.836 UTC [57] LOG:  database system was shut down at 2026-11-03 22:27:41 UTC
+ 700: 2026-11-03T22:28:52.2287503Z  2026-11-03 22:27:41.843 UTC [1] LOG:  database system is ready to accept connections
+ 701: 2026-11-03T22:28:52.2287947Z  2026-11-03 22:27:50.342 UTC [68] FATAL:  role "root" does not exist
+ 702: 2026-11-03T22:28:52.2288842Z  2026-11-03 22:28:00.384 UTC [75] FATAL:  role "root" does not exist
+ 703: 2026-11-03T22:28:52.2289538Z  2026-11-03 22:28:10.433 UTC [82] FATAL:  role "root" does not exist
+ 704: 2026-11-03T22:28:52.2290424Z  2026-11-03 22:28:20.475 UTC [91] FATAL:  role "root" does not exist
+ 705: 2026-11-03T22:28:52.2290909Z  2026-11-03 22:28:30.516 UTC [98] FATAL:  role "root" does not exist
+ 706: 2026-11-03T22:28:52.2291301Z  2026-11-03 22:28:40.559 UTC [108] FATAL:  role "root" does not exist
+ 707: 2026-11-03T22:28:52.2292002Z  2026-11-03 22:28:50.602 UTC [116] FATAL:  role "root" does not exist
+ 708: 2026-11-03T22:28:52.2292330Z
+ 709: 2026-11-03T22:28:52.2292558Z  Success. You can now start the database server using:
+ 710: 2026-11-03T22:28:52.2293110Z
+ 711: 2026-11-03T22:28:52.2293422Z      pg_ctl -D /var/lib/postgresql/data -l logfile start
+ 712: 2026-11-03T22:28:52.2293724Z
+ 713: 2026-11-03T22:28:52.2294431Z  waiting for server to start....2026-11-03 22:27:41.525 UTC [41] LOG:  starting PostgreSQL 15.19 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+ 714: 2026-11-03T22:28:52.2295501Z  2026-11-03 22:27:41.526 UTC [41] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+ 715: 2026-11-03T22:28:52.2296078Z  2026-11-03 22:27:41.529 UTC [44] LOG:  database system was shut down at 2026-11-03 22:27:41 UTC
+ 716: 2026-11-03T22:28:52.2296588Z  2026-11-03 22:27:41.535 UTC [41] LOG:  database system is ready to accept connections
+ 717: 2026-11-03T22:28:52.2296952Z   done
+ 718: 2026-11-03T22:28:52.2297125Z  server started
+ 719: 2026-11-03T22:28:52.2297321Z  CREATE DATABASE
+ 720: 2026-11-03T22:28:52.2297503Z
+ 721: 2026-11-03T22:28:52.2297829Z
+ 722: 2026-11-03T22:28:52.2298140Z  /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+ 723: 2026-11-03T22:28:52.2298533Z
+ 724: 2026-11-03T22:28:52.2298886Z  waiting for server to shut down...2026-11-03 22:27:41.702 UTC [41] LOG:  received fast shutdown request
+ 725: 2026-11-03T22:28:52.2299444Z  .2026-11-03 22:27:41.703 UTC [41] LOG:  aborting any active transactions
+ 726: 2026-11-03T22:28:52.2300032Z  2026-11-03 22:27:41.706 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+ 727: 2026-11-03T22:28:52.2300580Z  2026-11-03 22:27:41.709 UTC [42] LOG:  shutting down
+ 728: 2026-11-03T22:28:52.2300970Z  2026-11-03 22:27:41.710 UTC [42] LOG:  checkpoint starting: shutdown immediate
+ 729: 2026-11-03T22:28:52.2302238Z  2026-11-03 22:27:41.729 UTC [42] LOG:  checkpoint complete: wrote 922 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.016 s, sync=0.002 s, total=0.021 s; sync files=301, longest=0.001 s, average=0.001 s; distance=4249 kB, estimate=4249 kB
+ 730: 2026-11-03T22:28:52.2303244Z  2026-11-03 22:27:41.740 UTC [41] LOG:  database system is shut down
+ 731: 2026-11-03T22:28:52.2303580Z   done
+ 732: 2026-11-03T22:28:52.2303774Z  server stopped
+ 733: 2026-11-03T22:28:52.2303965Z
+ 734: 2026-11-03T22:28:52.2304222Z  PostgreSQL init process complete; ready for start up.
+ 735: 2026-11-03T22:28:52.2304534Z
+ 736: 2026-11-03T22:28:52.2310290Z Stop and remove container: c6e85bdcf90a412f9727932ee9de5650_postgres15alpine_2cdc47
+ 737: 2026-11-03T22:28:52.2316140Z ##[command]/usr/bin/docker rm --force bbab0acd96af071140a273445c9ca82f58bde148228b2b725834472f0050e52e
+ 738: 2026-11-03T22:28:52.6900397Z bbab0acd96af071140a273445c9ca82f58bde148228b2b725834472f0050e52e
+ 739: 2026-11-03T22:28:52.6927556Z Print service container logs: e3ae8b8f46684434b0545ac9ea57d5e9_redis7alpine_2a5d30
+ 740: 2026-11-03T22:28:52.6928760Z ##[command]/usr/bin/docker logs --details 2f69994a4b67484d345e281e5c0ee367b31164a3381cc065b0e174498c43929e
+ 741: 2026-11-03T22:28:52.7079733Z  1:C 03 Nov 2026 22:27:42.123 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+ 742: 2026-11-03T22:28:52.7081948Z  1:C 03 Nov 2026 22:27:42.123 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+ 743: 2026-11-03T22:28:52.7082527Z  1:C 03 Nov 2026 22:27:42.123 * Redis version=7.4.12, bits=64, commit=00000000, modified=0, pid=1, just started
+ 744: 2026-11-03T22:28:52.7083382Z  1:C 03 Nov 2026 22:27:42.123 # Warning: no config file specified, using the default config. In order to specify a config file use redis-server /path/to/redis.conf
+ 745: 2026-11-03T22:28:52.7084108Z  1:M 03 Nov 2026 22:27:42.123 * monotonic clock: POSIX clock_gettime
+ 746: 2026-11-03T22:28:52.7084502Z  1:M 03 Nov 2026 22:27:42.124 * Running mode=standalone, port=6379.
+ 747: 2026-11-03T22:28:52.7084855Z  1:M 03 Nov 2026 22:27:42.124 * Server initialized
+ 748: 2026-11-03T22:28:52.7085204Z  1:M 03 Nov 2026 22:27:42.124 * Ready to accept connections tcp
+ 749: 2026-11-03T22:28:52.7094487Z Stop and remove container: e3ae8b8f46684434b0545ac9ea57d5e9_redis7alpine_2a5d30
+ 750: 2026-11-03T22:28:52.7095280Z ##[command]/usr/bin/docker rm --force 2f69994a4b67484d345e281e5c0ee367b31164a3381cc065b0e174498c43929e
+ 751: 2026-11-03T22:28:52.8280007Z 2f69994a4b67484d345e281e5c0ee367b31164a3381cc065b0e174498c43929e
+ 752: 2026-11-03T22:28:52.8322123Z Remove container network: github_network_b946b252b1364bea970f236f93ecfd6b
+ 753: 2026-11-03T22:28:52.8328552Z ##[command]/usr/bin/docker network rm github_network_b946b252b1364bea970f236f93ecfd6b
+ 754: 2026-11-03T22:28:52.9279462Z github_network_b946b252b1364bea970f236f93ecfd6b
+ 755: 2026-11-03T22:28:52.9361822Z Cleaning up orphan processes
+ 756: 2026-11-03T22:28:52.9775365Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+PS C:\Git\emprestimos-biblioteca> # 6c) Pistas no log inteiro (número de linha + texto)
+PS C:\Git\emprestimos-biblioteca> Write-Host "===== pistas: 8001 / curl / Traceback / PASSED / FAILED / passed / failed / collected ====="
+===== pistas: 8001 / curl / Traceback / PASSED / FAILED / passed / failed / collected =====
+PS C:\Git\emprestimos-biblioteca> for ($n = 0; $n -lt $L.Count; $n++) {
+  if ($L[$n] -match '8001|curl|Traceback|PASSED|FAILED| passed| failed|collected|refused|Resultado da consulta') {
+    Write-Host ("{0,4}: {1}" -f ($n+1), ($L[$n] -replace '^.*?UNKNOWN STEP\s+', ''))
+  }
+}
+ 311: 2026-11-03T22:27:58.2847725Z Installing collected packages: pip
+ 507: 2026-11-03T22:28:07.1520603Z Installing collected packages: wrapt, wcwidth, vine, urllib3, tzlocal, tzdata, typing_extensions, six, redis, python-dotenv, pyparsing, Pygments, psycopg2-binary, psycopg-binary, psycopg, pluggy, pillow, packaging, numpy, narwhals, kiwisolver, interface_meta, iniconfig, idna, h11, fonttools, cycler, colorama, click, charset-normalizer, certifi, billiard, annotated-types, annotated-doc, uvicorn, typing-inspection, scipy, requests, python-dateutil, pytest, pydantic_core, prompt_toolkit, patsy, contourpy, click-plugins, click-didyoumean, anyio, amqp, starlette, pydantic, pandas, matplotlib, kombu, click-repl, seaborn, formulaic, fastapi, celery, statsmodels
+ 560: 2026-11-03T22:28:35.3518001Z ^[[36;1mpython main.py &^[[0m
+ 562: 2026-11-03T22:28:35.3518528Z ^[[36;1m  curl -sf http://127.0.0.1:8001/ && break^[[0m
+ 581: 2026-11-03T22:28:35.7564134Z Resultado da consulta: {'livro_id': 1, 'total': 0, 'disponiveis': 0, 'em_estoque': False}
+ 605: 2026-11-03T22:28:51.4188625Z collected 10 items / 8 deselected / 2 selected
+ 615: 2026-11-03T22:28:51.4597826Z ================== 2 passed, 8 deselected, 1 warning in 0.33s ==================
+PS C:\Git\emprestimos-biblioteca> Stop-Transcript
+**********************
+Fim da transcrição do Windows PowerShell
+Hora de término: 20261110104222
+**********************
+**********************
+Início da transcrição do Windows PowerShell
+Hora de início: 20261113133542
+Nome de Usuário: DESKTOP-G6SH7L9\julia
+Executar como Usuário: DESKTOP-G6SH7L9\julia
+Nome da Configuração: 
+Computador: DESKTOP-G6SH7L9 (Microsoft Windows NT 10.0.26300.0)
+Aplicativo Host: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+ID do Processo: 11804
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcrição iniciada, o arquivo de saída é docs\diagnostico\evidencias\cenario-2\cenario-2-parte-1.txt
+PS C:\Git\emprestimos-biblioteca> # Bloco 7 - Retomada: ambiente + schema no log + ausência de servidor + blame
+PS C:\Git\emprestimos-biblioteca> Set-Location C:\Git\emprestimos-biblioteca
+PS C:\Git\emprestimos-biblioteca> [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+PS C:\Git\emprestimos-biblioteca> $OutputEncoding = [System.Text.Encoding]::UTF8
+PS C:\Git\emprestimos-biblioteca> $env:PYTHONDONTWRITEBYTECODE = "1"
+PS C:\Git\emprestimos-biblioteca> # Contexto
+PS C:\Git\emprestimos-biblioteca> Get-Date | Out-Host
+
+sexta-feira, 13 de novembro de 2026 13:36:05
+
+
+PS C:\Git\emprestimos-biblioteca> git branch --show-current 2>&1 | Out-Host
+docs/diagnostico
+PS C:\Git\emprestimos-biblioteca> git rev-parse --short HEAD 2>&1 | Out-Host
+70d358d
+PS C:\Git\emprestimos-biblioteca> git status --short 2>&1 | Out-Host
+ M arquitetura/aplicacao/__pycache__/devolver_exemplar.cpython-314.pyc
+ M docs/diagnostico/evidencias/cenario-3/cenario-3-diagnostico.md
+?? docs/diagnostico/evidencias/cenario-2/
+PS C:\Git\emprestimos-biblioteca> "PYTHONDONTWRITEBYTECODE=[$env:PYTHONDONTWRITEBYTECODE]" | Out-Host
+PYTHONDONTWRITEBYTECODE=[1]
+PS C:\Git\emprestimos-biblioteca> "porta 8001 escutando: $([bool](Get-NetTCPConnection -LocalPort 8001 -State Listen -ErrorAction SilentlyContinue))" | Out-Host
+porta 8001 escutando: False
+PS C:\Git\emprestimos-biblioteca> # Log do CI
+PS C:\Git\emprestimos-biblioteca> $destino = "docs\diagnostico\evidencias\cenario-2\ci-log-job-126247860586.txt"
+PS C:\Git\emprestimos-biblioteca> Get-Item $destino | Select-Object Name, Length, LastWriteTime | Out-Host
+
+Name                        Length LastWriteTime
+----                        ------ -------------
+ci-log-job-126247860586.txt  99098 10/11/2026 10:20:37
+
+
+PS C:\Git\emprestimos-biblioteca> $L = Get-Content $destino -Encoding UTF8
+PS C:\Git\emprestimos-biblioteca> "linhas do log: $($L.Count)" | Out-Host
+linhas do log: 756
+PS C:\Git\emprestimos-biblioteca> # 7a) Passo do schema, linhas 516 a 558
+PS C:\Git\emprestimos-biblioteca> Write-Host "===== linhas 516 a 558 do log ====="
+===== linhas 516 a 558 do log =====
+PS C:\Git\emprestimos-biblioteca> for ($n = 515; $n -le 557; $n++) {
+  Write-Host ("{0,4}: {1}" -f ($n+1), ($L[$n] -replace '^.*?UNKNOWN STEP\s+', ''))
+}
+ 516: 2026-11-03T22:28:35.0986327Z ##[group]Run python -c "
+ 517: 2026-11-03T22:28:35.0986644Z ^[[36;1mpython -c "^[[0m
+ 518: 2026-11-03T22:28:35.0986875Z ^[[36;1mimport time, psycopg2^[[0m
+ 519: 2026-11-03T22:28:35.0987120Z ^[[36;1mfor i in range(15):^[[0m
+ 520: 2026-11-03T22:28:35.0987345Z ^[[36;1m    try:^[[0m
+ 521: 2026-11-03T22:28:35.0987847Z ^[[36;1m        conn = psycopg2.connect(host='localhost', database='biblioteca', user='postgres', password='ci_fake_password')^[[0m
+ 522: 2026-11-03T22:28:35.0988427Z ^[[36;1m        conn.close()^[[0m
+ 523: 2026-11-03T22:28:35.0988688Z ^[[36;1m        print('Banco pronto!')^[[0m
+ 524: 2026-11-03T22:28:35.0988952Z ^[[36;1m        break^[[0m
+ 525: 2026-11-03T22:28:35.0989179Z ^[[36;1m    except Exception as e:^[[0m
+ 526: 2026-11-03T22:28:35.0989464Z ^[[36;1m        print('Aguardando banco...', e)^[[0m
+ 527: 2026-11-03T22:28:35.0989755Z ^[[36;1m        time.sleep(2)^[[0m
+ 528: 2026-11-03T22:28:35.0989983Z ^[[36;1m"^[[0m
+ 529: 2026-11-03T22:28:35.0990381Z ^[[36;1mPGPASSWORD="$DB_PASSWORD" psql -h localhost -U "$DB_USER" -d "$DB_NAME" -f biblioteca_schema.sql^[[0m
+ 530: 2026-11-03T22:28:35.1012271Z shell: /usr/bin/bash -e {0}
+ 531: 2026-11-03T22:28:35.1012532Z env:
+ 532: 2026-11-03T22:28:35.1012716Z   DB_HOST: localhost
+ 533: 2026-11-03T22:28:35.1012934Z   DB_PORT: 5432
+ 534: 2026-11-03T22:28:35.1013133Z   DB_USER: postgres
+ 535: 2026-11-03T22:28:35.1013360Z   DB_PASSWORD: ci_fake_password
+ 536: 2026-11-03T22:28:35.1013602Z   DB_NAME: biblioteca
+ 537: 2026-11-03T22:28:35.1013813Z   REDIS_HOST: localhost
+ 538: 2026-11-03T22:28:35.1014019Z   REDIS_PORT: 6379
+ 539: 2026-11-03T22:28:35.1014291Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.9/x64
+ 540: 2026-11-03T22:28:35.1014721Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.9/x64/lib/pkgconfig
+ 541: 2026-11-03T22:28:35.1015136Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+ 542: 2026-11-03T22:28:35.1015529Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+ 543: 2026-11-03T22:28:35.1015945Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+ 544: 2026-11-03T22:28:35.1016321Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.9/x64/lib
+ 545: 2026-11-03T22:28:35.1016636Z ##[endgroup]
+ 546: 2026-11-03T22:28:35.1608498Z Banco pronto!
+ 547: 2026-11-03T22:28:35.2899266Z CREATE TABLE
+ 548: 2026-11-03T22:28:35.2950244Z CREATE TABLE
+ 549: 2026-11-03T22:28:35.3001387Z CREATE TABLE
+ 550: 2026-11-03T22:28:35.3064190Z CREATE TABLE
+ 551: 2026-11-03T22:28:35.3176043Z CREATE TABLE
+ 552: 2026-11-03T22:28:35.3249725Z CREATE TABLE
+ 553: 2026-11-03T22:28:35.3275660Z CREATE INDEX
+ 554: 2026-11-03T22:28:35.3383444Z CREATE TABLE
+ 555: 2026-11-03T22:28:35.3403557Z CREATE INDEX
+ 556: 2026-11-03T22:28:35.3422983Z CREATE INDEX
+ 557: 2026-11-03T22:28:35.3440740Z CREATE INDEX
+ 558: 2026-11-03T22:28:35.3458113Z CREATE INDEX
+PS C:\Git\emprestimos-biblioteca> # 7b) Ausência (ou presença) de servidor HTTP no log inteiro
+PS C:\Git\emprestimos-biblioteca> Write-Host "===== busca: uvicorn / Uvicorn / Application startup / Started server / servico-prazo / calcular-prazo ====="
+===== busca: uvicorn / Uvicorn / Application startup / Started server / servico-prazo / calcular-prazo =====
+PS C:\Git\emprestimos-biblioteca> $achou = 0
+PS C:\Git\emprestimos-biblioteca> for ($n = 0; $n -lt $L.Count; $n++) {
+  if ($L[$n] -match 'uvicorn|Uvicorn|Application startup|Started server|servico-prazo|calcular-prazo') {
+    $achou++
+    Write-Host ("{0,4}: {1}" -f ($n+1), ($L[$n] -replace '^.*?UNKNOWN STEP\s+', ''))
+  }
+}
+ 427: 2026-11-03T22:28:04.7542066Z Collecting uvicorn==0.52.4 (from -r requirements.txt (line 56))
+ 428: 2026-11-03T22:28:04.7676758Z   Downloading uvicorn-0.52.4-py3-none-any.whl.metadata (6.6 kB)
+ 504: 2026-11-03T22:28:06.6459820Z Downloading uvicorn-0.52.4-py3-none-any.whl (79 kB)
+ 507: 2026-11-03T22:28:07.1520603Z Installing collected packages: wrapt, wcwidth, vine, urllib3, tzlocal, tzdata, typing_extensions, six, redis, python-dotenv, pyparsing, Pygments, psycopg2-binary, psycopg-binary, psycopg, pluggy, pillow, packaging, numpy, narwhals, kiwisolver, interface_meta, iniconfig, idna, h11, fonttools, cycler, colorama, click, charset-normalizer, certifi, billiard, annotated-types, annotated-doc, uvicorn, typing-inspection, scipy, requests, python-dateutil, pytest, pydantic_core, prompt_toolkit, patsy, contourpy, click-plugins, click-didyoumean, anyio, amqp, starlette, pydantic, pandas, matplotlib, kombu, click-repl, seaborn, formulaic, fastapi, celery, statsmodels
+ 509: 2026-11-03T22:28:34.3690668Z Successfully installed Pygments-2.20.0 amqp-5.3.1 annotated-doc-0.0.5 annotated-types-0.8.0 anyio-4.14.2 billiard-4.2.4 celery-5.6.3 certifi-2026.7.22 charset-normalizer-3.5.1 click-8.5.0 click-didyoumean-0.3.1 click-plugins-1.1.1.2 click-repl-0.3.0 colorama-0.4.6 contourpy-1.3.3 cycler-0.12.1 fastapi-0.141.1 fonttools-4.63.0 formulaic-1.2.2 h11-0.16.0 idna-3.19 iniconfig-2.3.0 interface_meta-2.0.1 kiwisolver-1.5.1 kombu-5.6.2 matplotlib-3.11.1 narwhals-2.25.0 numpy-2.5.2 packaging-26.3 pandas-3.0.5 patsy-1.0.3 pillow-12.3.0 pluggy-1.6.0 prompt_toolkit-3.0.53 psycopg-3.3.6 psycopg-binary-3.3.6 psycopg2-binary-2.9.13 pydantic-2.13.5 pydantic_core-2.46.5 pyparsing-3.3.2 pytest-9.1.1 python-dateutil-2.9.0.post0 python-dotenv-1.2.3 redis-8.1.0 requests-2.34.2 scipy-1.18.1 seaborn-0.13.2 six-1.17.0 starlette-1.6.0 statsmodels-0.15.0 typing-inspection-0.4.4 typing_extensions-4.16.0 tzdata-2026.3 tzlocal-5.4.4 urllib3-2.7.0 uvicorn-0.52.4 vine-5.1.0 wcwidth-0.8.3 wrapt-2.4.0
+PS C:\Git\emprestimos-biblioteca> Write-Host "linhas encontradas: $achou"
+linhas encontradas: 5
+PS C:\Git\emprestimos-biblioteca> # 7c) Blame (saída curta: SHA, linha e conteúdo)
+PS C:\Git\emprestimos-biblioteca> $alvos = @(
+  @('.github/workflows/ci.yaml', 155, 162),
+  @('arquitetura/teste/teste_integracao_prazo_remoto.py', 22, 54),
+  @('arquitetura/infraestrutura/politica_prazo_remota.py', 1, 35)
+)
+PS C:\Git\emprestimos-biblioteca> foreach ($a in $alvos) {
+  Write-Host "===== blame $($a[0]) linhas $($a[1])-$($a[2]) ====="
+  git blame -s -L "$($a[1]),$($a[2])" -- $a[0] 2>&1 | ForEach-Object { Write-Host $_ }
+}
+===== blame .github/workflows/ci.yaml linhas 155-162 =====
+37d412e9 155)       - name: Subir Servico-Prazo em Background e Aguardar
+37d412e9 156)         working-directory: arquitetura
+37d412e9 157)         run: |
+37d412e9 158)           python main.py &
+37d412e9 159)           for i in {1..15}; do
+37d412e9 160)             curl -sf http://127.0.0.1:8001/ && break
+37d412e9 161)             sleep 1
+37d412e9 162)           done
+===== blame arquitetura/teste/teste_integracao_prazo_remoto.py linhas 22-54 =====
+b47a1f96 22) @pytest.mark.integracao
+089c5b93 23) def testar_integracao_caminho_feliz():
+089c5b93 24)     print("\n--- Teste 1: Caminho Feliz (Microsserviço Online) ---")
+48751733 25)
+48751733 26)     # Cenário 1: Com reserva pendente (deve retornar 7 via microsserviço)
+48751733 27)     repo_com_reserva = RepositorioReservaFakeParaTeste(tem_reserva=True)
+48751733 28)     fallback = PrazoComFilaDeReserva(repo_reserva=repo_com_reserva)
+48751733 29)
+48751733 30)     politica_remota = PrazoComFilaDeReservaRemota(
+48751733 31)         repo_reserva=repo_com_reserva,
+48751733 32)         cliente_http=requests,
+48751733 33)         fallback=fallback
+48751733 34)     )
+48751733 35)
+48751733 36)     dias = politica_remota.calcular_dias(usuario_id=1, livro_id=10)
+48751733 37)     print(f"Resultado com reserva (esperado 7): {dias}")
+48751733 38)     assert dias == 7, f"Esperado 7, mas veio {dias}"
+48751733 39)
+48751733 40)     # Cenário 2: Sem reserva pendente (deve retornar 14 via microsserviço)
+48751733 41)     repo_sem_reserva = RepositorioReservaFakeParaTeste(tem_reserva=False)
+48751733 42)     fallback_sem = PrazoComFilaDeReserva(repo_reserva=repo_sem_reserva)
+48751733 43)
+48751733 44)     politica_remota_sem = PrazoComFilaDeReservaRemota(
+48751733 45)         repo_reserva=repo_sem_reserva,
+48751733 46)         cliente_http=requests,
+48751733 47)         fallback=fallback_sem
+48751733 48)     )
+48751733 49)
+48751733 50)     dias_sem = politica_remota_sem.calcular_dias(usuario_id=1, livro_id=10)
+48751733 51)     print(f"Resultado sem reserva (esperado 14): {dias_sem}")
+48751733 52)     assert dias_sem == 14, f"Esperado 14, mas veio {dias_sem}"
+48751733 53)
+48751733 54)     print("Sucesso! O sistema principal conversou com o microsserviço corretamente.")
+===== blame arquitetura/infraestrutura/politica_prazo_remota.py linhas 1-35 =====
+37d412e9  1) import pytest
+37d412e9  2) import os
+37d412e9  3)
+48751733  4) from dominio.repositorios import RepositorioReserva
+48751733  5) from dominio.politica_prazo import PoliticaPrazo
+48751733  6)
+48751733  7)
+48751733  8) class PrazoComFilaDeReservaRemota(PoliticaPrazo):
+48751733  9)     """Mesma regra de PrazoComFilaDeReserva, mas delegada ao servico-prazo via HTTP."""
+48751733 10)
+48751733 11)     def __init__(
+48751733 12)         self,
+48751733 13)         repo_reserva: RepositorioReserva,
+48751733 14)         cliente_http,
+48751733 15)         fallback: PoliticaPrazo,
+48751733 16)     ):
+48751733 17)         self._repo_reserva = repo_reserva
+48751733 18)         self._cliente_http = cliente_http
+48751733 19)         self._fallback = fallback
+48751733 20)
+48751733 21)     def calcular_dias(self, usuario_id: int, livro_id: int) -> int:
+48751733 22)         tem_reserva_pendente = self._repo_reserva.existe_reserva_pendente_para_livro(
+48751733 23)             livro_id, excluir_usuario_id=usuario_id
+48751733 24)         )
+37d412e9 25)         url_servico = os.getenv("SERVICO_PRAZO_URL", "http://127.0.0.1:8001/calcular-prazo")
+48751733 26)         try:
+48751733 27)             resposta = self._cliente_http.post(
+37d412e9 28)                 url_servico,
+48751733 29)                 json={"tem_reserva_pendente": tem_reserva_pendente},
+48751733 30)                 timeout=2,
+48751733 31)             )
+48751733 32)             resposta.raise_for_status()
+48751733 33)             return resposta.json() # Pega o número inteiro puro direto
+48751733 34)         except (Exception,) as erro:
+48751733 35)             return self._fallback.calcular_dias(usuario_id, livro_id)
+PS C:\Git\emprestimos-biblioteca> # 7d) Commits que apareceram no blame
+PS C:\Git\emprestimos-biblioteca> Write-Host "===== commits do blame ====="
+===== commits do blame =====
+PS C:\Git\emprestimos-biblioteca> $shas = foreach ($a in $alvos) {
+  git blame -s -L "$($a[1]),$($a[2])" -- $a[0] | ForEach-Object { ($_ -split ' ')[0] -replace '^\^','' }
+}
+PS C:\Git\emprestimos-biblioteca> foreach ($s in ($shas | Sort-Object -Unique)) {
+  git log -1 --format="%h %ad %an %s" --date=short $s 2>&1 | ForEach-Object { Write-Host $_ }
+}
+089c5b9 2026-09-23 Julia Gasparin Etapa 7 - Processamento Assíncrono
+37d412e 2026-09-28 Julia Gasparin feat: ajusta pipeline CI com espera ativa, variavel de senha no psql e script de cache
+4875173 2026-09-15 Julia Gasparin Etapa 6 - microsserviço de cálculo de prazo
+b47a1f9 2026-09-28 Julia Gasparin Corrige parametro para livro_id no RepositorioExemplarFake
+PS C:\Git\emprestimos-biblioteca> # Bloco 8 - Histórico: o que cada commit mudou (somente leitura)
+PS C:\Git\emprestimos-biblioteca> Get-Date | Out-Host
+
+sexta-feira, 13 de novembro de 2026 13:37:23
+
+
+PS C:\Git\emprestimos-biblioteca> git rev-parse --short HEAD 2>&1 | Out-Host
+70d358d
+PS C:\Git\emprestimos-biblioteca> # 8a) Resumo dos commits que apareceram no blame
+PS C:\Git\emprestimos-biblioteca> foreach ($s in "37d412e","b47a1f9") {
+  Write-Host "===== git show --stat $s ====="
+  git show --stat --format="%h %ad %an%n%s%n%b" --date=iso $s 2>&1 | ForEach-Object { Write-Host $_ }
+}
+===== git show --stat 37d412e =====
+37d412e 2026-09-28 19:43:38 -0300 Julia Gasparin
+feat: ajusta pipeline CI com espera ativa, variavel de senha no psql e script de cache
+
+
+ .github/workflows/ci.yaml                          | 142 ++++++++++++++++++++-
+ api/pytest.ini                                     |   7 -
+ .../politica_prazo_remota.cpython-314.pyc          | Bin 2278 -> 2424 bytes
+ .../infraestrutura/politica_prazo_remota.py        |   6 +-
+ arquitetura/teste/teste_integracao_prazo_remoto.py |   1 +
+ 5 files changed, 143 insertions(+), 13 deletions(-)
+===== git show --stat b47a1f9 =====
+b47a1f9 2026-09-28 11:29:13 -0300 Julia Gasparin
+Corrige parametro para livro_id no RepositorioExemplarFake
+
+
+ .env.exemple                                       |   7 ++++
+ .gitignore                                         |  23 ++++++++++++
+ api/pytest.ini                                     |   7 ++++
+ .../__pycache__/criar_emprestimo.cpython-314.pyc   | Bin 3860 -> 3551 bytes
+ arquitetura/celery_app.py                          |   9 +++--
+ arquitetura/diagnostico_erro.py                    |  23 ++++++++----
+ .../infraestrutura/politica_prazo_remota.py        |   2 +-
+ arquitetura/infraestrutura/tasks.py                |  22 ++++++++----
+ arquitetura/main.py                                |  40 ++++++++++++---------
+ arquitetura/testar_cache_fluxo.py                  |  29 ++++++++-------
+ ...t_criar_emprestimo.cpython-314-pytest-9.1.1.pyc | Bin 12005 -> 14239 bytes
+ arquitetura/teste/test_criar_emprestimo.py         |  14 +++-----
+ arquitetura/teste/testar_expiracao_manual.py       |  19 ++++++----
+ arquitetura/teste/teste_integracao_prazo_remoto.py |   4 +--
+ requirements.txt                                   | Bin 0 -> 2158 bytes
+ 15 files changed, 135 insertions(+), 64 deletions(-)
+PS C:\Git\emprestimos-biblioteca> # 8b) Diff do 37d412e só nos dois arquivos que importam
+PS C:\Git\emprestimos-biblioteca> Write-Host "===== diff 37d412e: ci.yaml ====="
+===== diff 37d412e: ci.yaml =====
+PS C:\Git\emprestimos-biblioteca> git show --format="%h %s" --no-color 37d412e -- .github/workflows/ci.yaml 2>&1 | ForEach-Object { Write-Host $_ }
+37d412e feat: ajusta pipeline CI com espera ativa, variavel de senha no psql e script de cache
+
+diff --git a/.github/workflows/ci.yaml b/.github/workflows/ci.yaml
+index f2d337e..5b8aace 100644
+--- a/.github/workflows/ci.yaml
++++ b/.github/workflows/ci.yaml
+@@ -11,7 +11,6 @@ jobs:
+     name: Testes Unitários (Python)
+     runs-on: ubuntu-latest
+
+-    # Adicionamos as variáveis para passar nas validações de importação do código
+     env:
+       DB_PASSWORD: "ci_fake_password"
+       DB_USER: "postgres"
+@@ -25,14 +24,147 @@ jobs:
+       - name: Configurar Python
+         uses: actions/setup-python@v5
+         with:
+-          python-version: '3.11'
+-          cache: 'pip'
++          python-version: '3.14'
+
+       - name: Instalar Dependências
+         run: |
+           python -m pip install --upgrade pip
+           python -m pip install pytest fastapi pydantic
+-          # Se houver outras dependências core necessárias, instale individualmente ou limpe o requirements.txt geral deste job
++
+       - name: Executar Testes Unitários com Pytest
+         run: |
+-          python -m pytest
+\ No newline at end of file
++          python -m pytest
++
++  test-ts:
++    name: Testes TypeScript
++    runs-on: ubuntu-latest
++    steps:
++      - name: Copiar código do repositório
++        uses: actions/checkout@v4
++
++      - name: Configurar Node.js
++        uses: actions/setup-node@v4
++        with:
++          node-version: '20'
++          cache: 'npm'
++          cache-dependency-path: politica-prazo-ts/package-lock.json
++
++      - name: Instalar dependências (npm ci)
++        working-directory: politica-prazo-ts
++        run: npm ci
++
++      - name: Rodar testes (Vitest)
++        working-directory: politica-prazo-ts
++        run: npm test
++
++  frontend:
++    name: Build Frontend
++    runs-on: ubuntu-latest
++    steps:
++      - name: Copiar código do repositório
++        uses: actions/checkout@v4
++
++      - name: Configurar Node.js
++        uses: actions/setup-node@v4
++        with:
++          node-version: '20'
++          cache: 'npm'
++          cache-dependency-path: frontend/package-lock.json
++
++      - name: Instalar dependências (npm ci)
++        working-directory: frontend
++        run: npm ci
++
++      - name: Compilar e construir (tsc e vite build)
++        working-directory: frontend
++        run: |
++          npx tsc --noEmit
++          npm run build
++
++  integracao:
++    name: Testes de Integração e Cache
++    runs-on: ubuntu-latest
++
++    needs: [testes-unitarios, test-ts, frontend]
++
++    services:
++      postgres:
++        image: postgres:15-alpine
++        env:
++          POSTGRES_USER: postgres
++          POSTGRES_PASSWORD: ci_fake_password
++          POSTGRES_DB: biblioteca
++        ports:
++          - 5432:5432
++        options: >-
++          --health-cmd pg_isready
++          --health-interval 10s
++          --health-timeout 5s
++          --health-retries 5
++
++      redis:
++        image: redis:7-alpine
++        ports:
++          - 6379:6379
++        options: >-
++          --health-cmd "redis-cli ping"
++          --health-interval 10s
++          --health-timeout 5s
++          --health-retries 5
++
++    env:
++      DB_HOST: localhost
++      DB_PORT: 5432
++      DB_USER: postgres
++      DB_PASSWORD: "ci_fake_password"
++      DB_NAME: biblioteca
++      REDIS_HOST: localhost
++      REDIS_PORT: 6379
++
++    steps:
++      - name: Checkout do Código
++        uses: actions/checkout@v4
++
++      - name: Configurar Python
++        uses: actions/setup-python@v5
++        with:
++          python-version: '3.14'
++
++      - name: Instalar Dependências
++        run: |
++          python -m pip install --upgrade pip
++          python -m pip install -r arquitetura/requirements.txt
++          python -m pip install psycopg2-binary requests
++
++      - name: Aguardar e Carregar Schema SQL
++        run: |
++          python -c "
++          import time, psycopg2
++          for i in range(15):
++              try:
++                  conn = psycopg2.connect(host='localhost', database='biblioteca', user='postgres', password='ci_fake_password')
++                  conn.close()
++                  print('Banco pronto!')
++                  break
++              except Exception as e:
++                  print('Aguardando banco...', e)
++                  time.sleep(2)
++          "
++          PGPASSWORD="$DB_PASSWORD" psql -h localhost -U "$DB_USER" -d "$DB_NAME" -f biblioteca_schema.sql
++
++      - name: Subir Servico-Prazo em Background e Aguardar
++        working-directory: arquitetura
++        run: |
++          python main.py &
++          for i in {1..15}; do
++            curl -sf http://127.0.0.1:8001/ && break
++            sleep 1
++          done
++
++      - name: Executar Testes de Integração
++        working-directory: arquitetura
++        run: pytest -m integracao
++
++      - name: Executar Testes de Cache (Redis)
++        working-directory: arquitetura
++        run: python testar_cache_fluxo.py
+\ No newline at end of file
+PS C:\Git\emprestimos-biblioteca> Write-Host "===== diff 37d412e: politica_prazo_remota.py ====="
+===== diff 37d412e: politica_prazo_remota.py =====
+PS C:\Git\emprestimos-biblioteca> git show --format="%h %s" --no-color 37d412e -- arquitetura/infraestrutura/politica_prazo_remota.py 2>&1 | ForEach-Object { Write-Host $_ }
+37d412e feat: ajusta pipeline CI com espera ativa, variavel de senha no psql e script de cache
+
+diff --git a/arquitetura/infraestrutura/politica_prazo_remota.py b/arquitetura/infraestrutura/politica_prazo_remota.py
+index f5bea86..bcd1bc7 100644
+--- a/arquitetura/infraestrutura/politica_prazo_remota.py
++++ b/arquitetura/infraestrutura/politica_prazo_remota.py
+@@ -1,3 +1,6 @@
++import pytest
++import os
++
+ from dominio.repositorios import RepositorioReserva
+ from dominio.politica_prazo import PoliticaPrazo
+
+@@ -19,9 +22,10 @@ class PrazoComFilaDeReservaRemota(PoliticaPrazo):
+         tem_reserva_pendente = self._repo_reserva.existe_reserva_pendente_para_livro(
+             livro_id, excluir_usuario_id=usuario_id
+         )
++        url_servico = os.getenv("SERVICO_PRAZO_URL", "http://127.0.0.1:8001/calcular-prazo")
+         try:
+             resposta = self._cliente_http.post(
+-                SERVICO_PRAZO_URL = os.getenv("SERVICO_PRAZO_URL", "http://127.0.0.1:8001/calcular-prazo")
++                url_servico,
+                 json={"tem_reserva_pendente": tem_reserva_pendente},
+                 timeout=2,
+             )
+PS C:\Git\emprestimos-biblioteca> # 8c) Diff do b47a1f9 só no teste de integração
+PS C:\Git\emprestimos-biblioteca> Write-Host "===== diff b47a1f9: teste_integracao_prazo_remoto.py ====="
+===== diff b47a1f9: teste_integracao_prazo_remoto.py =====
+PS C:\Git\emprestimos-biblioteca> git show --format="%h %s" --no-color b47a1f9 -- arquitetura/teste/teste_integracao_prazo_remoto.py 2>&1 | ForEach-Object { Write-Host $_ }
+b47a1f9 Corrige parametro para livro_id no RepositorioExemplarFake
+
+diff --git a/arquitetura/teste/teste_integracao_prazo_remoto.py b/arquitetura/teste/teste_integracao_prazo_remoto.py
+index ecd6fa7..904cb08 100644
+--- a/arquitetura/teste/teste_integracao_prazo_remoto.py
++++ b/arquitetura/teste/teste_integracao_prazo_remoto.py
+@@ -18,7 +18,7 @@ class RepositorioReservaFakeParaTeste:
+     def existe_reserva_pendente_para_livro(self, livro_id: int, excluir_usuario_id: int) -> bool:
+         return self._tem_reserva
+
+-
++@pytest.mark.integracao
+ def testar_integracao_caminho_feliz():
+     print("\n--- Teste 1: Caminho Feliz (Microsserviço Online) ---")
+
+@@ -52,7 +52,7 @@ def testar_integracao_caminho_feliz():
+
+     print("Sucesso! O sistema principal conversou com o microsserviço corretamente.")
+
+-
++@pytest.mark.integracao
+ def testar_integracao_fallback_indisponivel():
+     print("\n--- Teste 2: Fallback (Microsserviço Indisponível) ---")
+
+PS C:\Git\emprestimos-biblioteca> # 8d) Houve algum commit que tenha mexido no servico-prazo/main.py depois do passo existir?
+PS C:\Git\emprestimos-biblioteca> Write-Host "===== git log servico-prazo/main.py ====="
+===== git log servico-prazo/main.py =====
+PS C:\Git\emprestimos-biblioteca> git log --format="%h %ad %an %s" --date=short -- servico-prazo/main.py 2>&1 | ForEach-Object { Write-Host $_ }
+4875173 2026-09-15 Julia Gasparin Etapa 6 - microsserviço de cálculo de prazo
+PS C:\Git\emprestimos-biblioteca> # 8e) Existe alguma versão do ci.yaml em que o passo apontava para servico-prazo?
+PS C:\Git\emprestimos-biblioteca> Write-Host "===== git log -S'servico-prazo' em ci.yaml ====="
+===== git log -S'servico-prazo' em ci.yaml =====
+PS C:\Git\emprestimos-biblioteca> git log --format="%h %ad %an %s" --date=short -S"servico-prazo" -- .github/workflows/ci.yaml 2>&1 | ForEach-Object { Write-Host $_ }
+PS C:\Git\emprestimos-biblioteca> Write-Host "===== git log -S'python main.py' em ci.yaml ====="
+===== git log -S'python main.py' em ci.yaml =====
+PS C:\Git\emprestimos-biblioteca> git log --format="%h %ad %an %s" --date=short -S"python main.py" -- .github/workflows/ci.yaml 2>&1 | ForEach-Object { Write-Host $_ }
+37d412e 2026-09-28 Julia Gasparin feat: ajusta pipeline CI com espera ativa, variavel de senha no psql e script de cache
+PS C:\Git\emprestimos-biblioteca> # Registra a data e a hora de agora na transcrição
+PS C:\Git\emprestimos-biblioteca> Get-Date | Out-Host
+
+sexta-feira, 13 de novembro de 2026 14:21:44
+
+
+PS C:\Git\emprestimos-biblioteca> # Mostra nome, tamanho e hora de gravação do arquivo dos passos 6 e 7
+PS C:\Git\emprestimos-biblioteca> Get-Item "docs\diagnostico\evidencias\cenario-2\cenario-2-passos-6-7-pre-execucao.md" | Select-Object Name, Length, LastWriteTime | Out-Host
+
+Name                                 Length LastWriteTime
+----                                 ------ -------------
+cenario-2-passos-6-7-pre-execucao.md   5768 13/11/2026 14:12:35
+
+
+PS C:\Git\emprestimos-biblioteca> Stop-Transcript
+**********************
+Fim da transcrição do Windows PowerShell
+Hora de término: 20261113142222
+**********************
+**********************
+Início da transcrição do Windows PowerShell
+Hora de início: 20261116100907
+Nome de Usuário: DESKTOP-G6SH7L9\julia
+Executar como Usuário: DESKTOP-G6SH7L9\julia
+Nome da Configuração: 
+Computador: DESKTOP-G6SH7L9 (Microsoft Windows NT 10.0.26300.0)
+Aplicativo Host: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+ID do Processo: 5472
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcrição iniciada, o arquivo de saída é docs\diagnostico\evidencias\cenario-2\cenario-2-parte-1.txt
+PS C:\Git\emprestimos-biblioteca> [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+PS C:\Git\emprestimos-biblioteca> $OutputEncoding = [System.Text.Encoding]::UTF8
+PS C:\Git\emprestimos-biblioteca> $env:PYTHONDONTWRITEBYTECODE = "1"
+PS C:\Git\emprestimos-biblioteca> Get-Date | Out-Host
+
+segunda-feira, 16 de novembro de 2026 10:09:42
+
+
+PS C:\Git\emprestimos-biblioteca> git rev-parse --short HEAD 2>&1 | Out-Host
+70d358d
+PS C:\Git\emprestimos-biblioteca> git status --short 2>&1 | Out-Host
+ M arquitetura/aplicacao/__pycache__/devolver_exemplar.cpython-314.pyc
+ M docs/diagnostico/evidencias/cenario-3/cenario-3-diagnostico.md
+?? docs/diagnostico/evidencias/cenario-2/
+PS C:\Git\emprestimos-biblioteca> # Bloco 9 - Leituras pendentes do passo 5
+PS C:\Git\emprestimos-biblioteca> function Ver-Arq($p) {
+  "===== $p =====" | Out-Host
+  $i = 0
+  Get-Content $p -Encoding UTF8 | ForEach-Object { $i++; "{0,4}: {1}" -f $i, $_ } | Out-Host
+}
+PS C:\Git\emprestimos-biblioteca> Ver-Arq arquitetura\dominio\politica_prazo.py
+===== arquitetura\dominio\politica_prazo.py =====
+   1: # Strategy: calcula quantos dias um Emprestimo tem até a devolução prevista.
+   2: # Existe porque o prazo não pode mais ser um int fixo — depende de contexto de negócio.
+   3:
+   4: from abc import ABC, abstractmethod
+   5:
+   6: from dominio.repositorios import RepositorioReserva
+   7:
+   8:
+   9: class PoliticaPrazo(ABC):
+  10:     @abstractmethod
+  11:     def calcular_dias(self, usuario_id: int, livro_id: int) -> int:
+  12:         ...
+  13:
+  14:
+  15: class PrazoPadrao(PoliticaPrazo):
+  16:     """Prazo fixo, sem considerar contexto. Comportamento atual do sistema."""
+  17:
+  18:     def __init__(self, dias: int = 14):
+  19:         self._dias = dias
+  20:
+  21:     def calcular_dias(self, usuario_id: int, livro_id: int) -> int:
+  22:         return self._dias
+  23:
+  24:
+  25: class PrazoComFilaDeReserva(PoliticaPrazo):
+  26:     """Encurta o prazo se houver reserva ativa de outro usuário
+  27:     esperando pelo mesmo livro — libera o exemplar mais rápido."""
+  28:
+  29:     def __init__(
+  30:         self,
+  31:         repo_reserva: RepositorioReserva,
+  32:         dias_padrao: int = 14,
+  33:         dias_com_fila: int = 7,
+  34:     ):
+  35:         self._repo_reserva = repo_reserva
+  36:         self._dias_padrao = dias_padrao
+  37:         self._dias_com_fila = dias_com_fila
+  38:
+  39:     def calcular_dias(self, usuario_id: int, livro_id: int) -> int:
+  40:         if self._repo_reserva.existe_reserva_pendente_para_livro(
+  41:             livro_id, excluir_usuario_id=usuario_id
+  42:         ):
+  43:             return self._dias_com_fila
+  44:         return self._dias_padrao
+PS C:\Git\emprestimos-biblioteca> Ver-Arq arquitetura\teste\teste_integracao_prazo_remoto.py
+===== arquitetura\teste\teste_integracao_prazo_remoto.py =====
+   1: # teste_integracao_prazo_remoto.py
+   2: import sys
+   3: import os
+   4: import pytest
+   5: from unittest.mock import patch
+   6:
+   7: sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+   8:
+   9: import requests
+  10: from infraestrutura.politica_prazo_remota import PrazoComFilaDeReservaRemota
+  11: from dominio.politica_prazo import PrazoComFilaDeReserva
+  12:
+  13:
+  14: # Mock / Dublê do repositório de reserva para execução dos testes
+  15: class RepositorioReservaFakeParaTeste:
+  16:     def __init__(self, tem_reserva: bool):
+  17:         self._tem_reserva = tem_reserva
+  18:
+  19:     def existe_reserva_pendente_para_livro(self, livro_id: int, excluir_usuario_id: int) -> bool:
+  20:         return self._tem_reserva
+  21:
+  22: @pytest.mark.integracao
+  23: def testar_integracao_caminho_feliz():
+  24:     print("\n--- Teste 1: Caminho Feliz (Microsserviço Online) ---")
+  25:
+  26:     # Cenário 1: Com reserva pendente (deve retornar 7 via microsserviço)
+  27:     repo_com_reserva = RepositorioReservaFakeParaTeste(tem_reserva=True)
+  28:     fallback = PrazoComFilaDeReserva(repo_reserva=repo_com_reserva)
+  29:
+  30:     politica_remota = PrazoComFilaDeReservaRemota(
+  31:         repo_reserva=repo_com_reserva,
+  32:         cliente_http=requests,
+  33:         fallback=fallback
+  34:     )
+  35:
+  36:     dias = politica_remota.calcular_dias(usuario_id=1, livro_id=10)
+  37:     print(f"Resultado com reserva (esperado 7): {dias}")
+  38:     assert dias == 7, f"Esperado 7, mas veio {dias}"
+  39:
+  40:     # Cenário 2: Sem reserva pendente (deve retornar 14 via microsserviço)
+  41:     repo_sem_reserva = RepositorioReservaFakeParaTeste(tem_reserva=False)
+  42:     fallback_sem = PrazoComFilaDeReserva(repo_reserva=repo_sem_reserva)
+  43:
+  44:     politica_remota_sem = PrazoComFilaDeReservaRemota(
+  45:         repo_reserva=repo_sem_reserva,
+  46:         cliente_http=requests,
+  47:         fallback=fallback_sem
+  48:     )
+  49:
+  50:     dias_sem = politica_remota_sem.calcular_dias(usuario_id=1, livro_id=10)
+  51:     print(f"Resultado sem reserva (esperado 14): {dias_sem}")
+  52:     assert dias_sem == 14, f"Esperado 14, mas veio {dias_sem}"
+  53:
+  54:     print("Sucesso! O sistema principal conversou com o microsserviço corretamente.")
+  55:
+  56: @pytest.mark.integracao
+  57: def testar_integracao_fallback_indisponivel():
+  58:     print("\n--- Teste 2: Fallback (Microsserviço Indisponível) ---")
+  59:
+  60:     # Instancia o repositório e o fallback local
+  61:     repo_com_reserva = RepositorioReservaFakeParaTeste(tem_reserva=True)
+  62:     fallback = PrazoComFilaDeReserva(repo_reserva=repo_com_reserva)
+  63:
+  64:     # 1. Calculamos o valor que o fallback local retornaria diretamente
+  65:     resultado_esperado_local = fallback.calcular_dias(usuario_id=1, livro_id=10)
+  66:
+  67:     # Instancia a política remota
+  68:     politica_remota = PrazoComFilaDeReservaRemota(
+  69:         repo_reserva=repo_com_reserva,
+  70:         cliente_http=requests,
+  71:         fallback=fallback
+  72:     )
+  73:
+  74:     # 2. Espionamos a instância do fallback para garantir que seu método seja invocado
+  75:     with patch.object(fallback, 'calcular_dias', wraps=fallback.calcular_dias) as espiao_fallback:
+  76:
+  77:         # 3. Simulamos a falha de conexão HTTP (ConnectionError/Timeout)
+  78:         with patch("requests.post", side_effect=requests.exceptions.ConnectionError("Serviço indisponível")):
+  79:
+  80:             # 4. Executamos a chamada da política remota com o serviço indisponível
+  81:             dias_retornados = politica_remota.calcular_dias(usuario_id=1, livro_id=10)
+  82:
+  83:             # --- ASSERT 1: O valor retornado bate com a regra de negócio esperada (7) ---
+  84:             assert dias_retornados == 7, f"Esperado 7, mas veio {dias_retornados}"
+  85:
+  86:             # --- ASSERT 2 (Duplo): O valor é exatamente o mesmo retornado pela política local ---
+  87:             assert dias_retornados == resultado_esperado_local, (
+  88:                 f"Resultado ({dias_retornados}) difere do fallback local ({resultado_esperado_local})"
+  89:             )
+  90:
+  91:             # --- VERIFICAÇÃO RIGOROSA: Confirma que o fallback foi de fato executado ---
+  92:             espiao_fallback.assert_called_once_with(1, 10)
+  93:             print("Confirmado: O método calcular_dias do fallback foi realmente executado.")
+  94:
+  95:     print("Sucesso! O fallback foi totalmente provado por execução de código.")
+  96:
+  97:
+  98: if __name__ == "__main__":
+  99:     testar_integracao_caminho_feliz()
+ 100:     testar_integracao_fallback_indisponivel()
+PS C:\Git\emprestimos-biblioteca> # Bloco 10 - Histórico do teste: 4875173 e 089c5b9
+PS C:\Git\emprestimos-biblioteca> # 10a) Commits que mexeram no arquivo de teste
+PS C:\Git\emprestimos-biblioteca> git log --format="%h %ad %an %s" --date=short -- arquitetura/teste/teste_integracao_prazo_remoto.py 2>&1 | Out-Host
+37d412e 2026-09-28 Julia Gasparin feat: ajusta pipeline CI com espera ativa, variavel de senha no psql e script de cache
+b47a1f9 2026-09-28 Julia Gasparin Corrige parametro para livro_id no RepositorioExemplarFake
+089c5b9 2026-09-23 Julia Gasparin Etapa 7 - Processamento Assíncrono
+4875173 2026-09-15 Julia Gasparin Etapa 6 - microsserviço de cálculo de prazo
+PS C:\Git\emprestimos-biblioteca> # 10b) Resumo dos dois commits
+PS C:\Git\emprestimos-biblioteca> git show --stat --format="%h %ad %an%n%s%n%b" --date=iso 4875173 2>&1 | Out-Host
+4875173 2026-09-15 13:29:14 -0300 Julia Gasparin
+Etapa 6 - microsserviço de cálculo de prazo
+
+
+ README.md                                          |  57 ++++++++++++++++++++-
+ .../__pycache__/__init__.cpython-314.pyc           | Bin 0 -> 167 bytes
+ .../politica_prazo_remota.cpython-314.pyc          | Bin 0 -> 2278 bytes
+ .../infraestrutura/politica_prazo_remota.py        |  31 +++++++++++
+ arquitetura/teste/teste_integracao_prazo_remoto.py |  53 +++++++++++++++++++
+ servico-prazo/__pycache__/main.cpython-314.pyc     | Bin 0 -> 1644 bytes
+ servico-prazo/main.py                              |  24 +++++++++
+ servico-prazo/requirements.txt                     |   2 +
+ 8 files changed, 165 insertions(+), 2 deletions(-)
+PS C:\Git\emprestimos-biblioteca> git show --stat --format="%h %ad %an%n%s%n%b" --date=iso 089c5b9 2>&1 | Out-Host
+089c5b9 2026-09-23 10:41:05 -0300 Julia Gasparin
+Etapa 7 - Processamento Assíncrono
+
+
+ README.md                                          | 301 +++++++++++----------
+ __pycache__/celery_app.cpython-314.pyc             | Bin 0 -> 767 bytes
+ __pycache__/tasks.cpython-314.pyc                  | Bin 0 -> 1735 bytes
+ arquitetura/__pycache__/celery_app.cpython-314.pyc | Bin 0 -> 779 bytes
+ .../consultar_disponibilidade.cpython-314.pyc      | Bin 0 -> 1469 bytes
+ .../__pycache__/criar_emprestimo.cpython-314.pyc   | Bin 3419 -> 3860 bytes
+ .../__pycache__/devolver_exemplar.cpython-314.pyc  | Bin 0 -> 2334 bytes
+ .../expirar_reservas_pendentes.cpython-314.pyc     | Bin 0 -> 2305 bytes
+ arquitetura/aplicacao/consultar_disponibilidade.py |  10 +
+ arquitetura/aplicacao/criar_emprestimo.py          |   9 +-
+ arquitetura/aplicacao/devolver_exemplar.py         |  27 ++
+ .../aplicacao/expirar_reservas_pendentes.py        |  30 ++
+ arquitetura/celery_app.py                          |  22 ++
+ arquitetura/diagnostico_erro.py                    |  19 ++
+ .../__pycache__/repositorios.cpython-314.pyc       | Bin 4648 -> 6345 bytes
+ .../dominio/__pycache__/reserva.cpython-314.pyc    | Bin 2460 -> 3119 bytes
+ arquitetura/dominio/repositorios.py                |  25 +-
+ arquitetura/dominio/reserva.py                     |   9 +-
+ .../__pycache__/cache_keys.cpython-314.pyc         | Bin 0 -> 597 bytes
+ .../__pycache__/celery_app.cpython-314.pyc         | Bin 0 -> 794 bytes
+ .../repositorio_exemplares_cache.cpython-314.pyc   | Bin 0 -> 4525 bytes
+ .../repositorios_postgres.cpython-314.pyc          | Bin 0 -> 13755 bytes
+ .../__pycache__/tasks.cpython-314.pyc              | Bin 0 -> 1888 bytes
+ arquitetura/infraestrutura/cache_keys.py           |   3 +
+ .../infraestrutura/repositorio_exemplares_cache.py |  57 ++++
+ .../infraestrutura/repositorios_postgres.py        | 119 +++++---
+ arquitetura/infraestrutura/tasks.py                |  37 +++
+ arquitetura/main.py                                |  47 ++++
+ arquitetura/testar_cache_fluxo.py                  |  71 +++++
+ arquitetura/teste/testar_expiracao_manual.py       |  38 +++
+ arquitetura/teste/teste_integracao_prazo_remoto.py |  56 +++-
+ 31 files changed, 703 insertions(+), 177 deletions(-)
+PS C:\Git\emprestimos-biblioteca> # 10c) Diff do arquivo de teste em cada um
+PS C:\Git\emprestimos-biblioteca> git show --format="%h %s" --no-color 4875173 -- arquitetura/teste/teste_integracao_prazo_remoto.py 2>&1 | Out-Host
+4875173 Etapa 6 - microsserviço de cálculo de prazo
+
+diff --git a/arquitetura/teste/teste_integracao_prazo_remoto.py b/arquitetura/teste/teste_integracao_prazo_remoto.py
+new file mode 100644
+index 0000000..6b30aa5
+--- /dev/null
++++ b/arquitetura/teste/teste_integracao_prazo_remoto.py
+@@ -0,0 +1,53 @@
++import sys
++import os
++
++sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
++
++import requests
++from infraestrutura.politica_prazo_remota import PrazoComFilaDeReservaRemota
++from dominio.politica_prazo import PrazoComFilaDeReserva
++
++# Mock ou instância real do seu repositório de reserva
++# Dependendo de como seu projeto instancia os repositórios para testes manuais/integração:
++class RepositorioReservaFakeParaTeste:
++    def __init__(self, tem_reserva: bool):
++        self._tem_reserva = tem_reserva
++
++    def existe_reserva_pendente_para_livro(self, livro_id: int, excluir_usuario_id: int) -> bool:
++        return self._tem_reserva
++
++def testar_integracao():
++    print("Iniciando teste de integração com o microsserviço...")
++
++    # Cenário 1: Com reserva pendente (deve retornar 7 via microsserviço)
++    repo_com_reserva = RepositorioReservaFakeParaTeste(tem_reserva=True)
++    fallback = PrazoComFilaDeReserva(repo_reserva=repo_com_reserva)
++
++    politica_remota = PrazoComFilaDeReservaRemota(
++        repo_reserva=repo_com_reserva,
++        cliente_http=requests,
++        fallback=fallback
++    )
++
++    dias = politica_remota.calcular_dias(usuario_id=1, livro_id=10)
++    print(f"Resultado com reserva (esperado 7): {dias}")
++    assert dias == 7, f"Esperado 7, mas veio {dias}"
++
++    # Cenário 2: Sem reserva pendente (deve retornar 14 via microsserviço)
++    repo_sem_reserva = RepositorioReservaFakeParaTeste(tem_reserva=False)
++    fallback_sem = PrazoComFilaDeReserva(repo_reserva=repo_sem_reserva)
++
++    politica_remota_sem = PrazoComFilaDeReservaRemota(
++        repo_reserva=repo_sem_reserva,
++        cliente_http=requests,
++        fallback=fallback_sem
++    )
++
++    dias_sem = politica_remota_sem.calcular_dias(usuario_id=1, livro_id=10)
++    print(f"Resultado sem reserva (esperado 14): {dias_sem}")
++    assert dias_sem == 14, f"Esperado 14, mas veio {dias_sem}"
++
++    print("Sucesso! O sistema principal conversou com o microsserviço corretamente.")
++
++if __name__ == "__main__":
++    testar_integracao()
+\ No newline at end of file
+PS C:\Git\emprestimos-biblioteca> git show --format="%h %s" --no-color 089c5b9 -- arquitetura/teste/teste_integracao_prazo_remoto.py 2>&1 | Out-Host
+089c5b9 Etapa 7 - Processamento Assíncrono
+
+diff --git a/arquitetura/teste/teste_integracao_prazo_remoto.py b/arquitetura/teste/teste_integracao_prazo_remoto.py
+index 6b30aa5..ecd6fa7 100644
+--- a/arquitetura/teste/teste_integracao_prazo_remoto.py
++++ b/arquitetura/teste/teste_integracao_prazo_remoto.py
+@@ -1,5 +1,7 @@
++# teste_integracao_prazo_remoto.py
+ import sys
+ import os
++from unittest.mock import patch
+
+ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+
+@@ -7,8 +9,8 @@ import requests
+ from infraestrutura.politica_prazo_remota import PrazoComFilaDeReservaRemota
+ from dominio.politica_prazo import PrazoComFilaDeReserva
+
+-# Mock ou instância real do seu repositório de reserva
+-# Dependendo de como seu projeto instancia os repositórios para testes manuais/integração:
++
++# Mock / Dublê do repositório de reserva para execução dos testes
+ class RepositorioReservaFakeParaTeste:
+     def __init__(self, tem_reserva: bool):
+         self._tem_reserva = tem_reserva
+@@ -16,8 +18,9 @@ class RepositorioReservaFakeParaTeste:
+     def existe_reserva_pendente_para_livro(self, livro_id: int, excluir_usuario_id: int) -> bool:
+         return self._tem_reserva
+
+-def testar_integracao():
+-    print("Iniciando teste de integração com o microsserviço...")
++
++def testar_integracao_caminho_feliz():
++    print("\n--- Teste 1: Caminho Feliz (Microsserviço Online) ---")
+
+     # Cenário 1: Com reserva pendente (deve retornar 7 via microsserviço)
+     repo_com_reserva = RepositorioReservaFakeParaTeste(tem_reserva=True)
+@@ -49,5 +52,48 @@ def testar_integracao():
+
+     print("Sucesso! O sistema principal conversou com o microsserviço corretamente.")
+
++
++def testar_integracao_fallback_indisponivel():
++    print("\n--- Teste 2: Fallback (Microsserviço Indisponível) ---")
++
++    # Instancia o repositório e o fallback local
++    repo_com_reserva = RepositorioReservaFakeParaTeste(tem_reserva=True)
++    fallback = PrazoComFilaDeReserva(repo_reserva=repo_com_reserva)
++
++    # 1. Calculamos o valor que o fallback local retornaria diretamente
++    resultado_esperado_local = fallback.calcular_dias(usuario_id=1, livro_id=10)
++
++    # Instancia a política remota
++    politica_remota = PrazoComFilaDeReservaRemota(
++        repo_reserva=repo_com_reserva,
++        cliente_http=requests,
++        fallback=fallback
++    )
++
++    # 2. Espionamos a instância do fallback para garantir que seu método seja invocado
++    with patch.object(fallback, 'calcular_dias', wraps=fallback.calcular_dias) as espiao_fallback:
++
++        # 3. Simulamos a falha de conexão HTTP (ConnectionError/Timeout)
++        with patch("requests.post", side_effect=requests.exceptions.ConnectionError("Serviço indisponível")):
++
++            # 4. Executamos a chamada da política remota com o serviço indisponível
++            dias_retornados = politica_remota.calcular_dias(usuario_id=1, livro_id=10)
++
++            # --- ASSERT 1: O valor retornado bate com a regra de negócio esperada (7) ---
++            assert dias_retornados == 7, f"Esperado 7, mas veio {dias_retornados}"
++
++            # --- ASSERT 2 (Duplo): O valor é exatamente o mesmo retornado pela política local ---
++            assert dias_retornados == resultado_esperado_local, (
++                f"Resultado ({dias_retornados}) difere do fallback local ({resultado_esperado_local})"
++            )
++
++            # --- VERIFICAÇÃO RIGOROSA: Confirma que o fallback foi de fato executado ---
++            espiao_fallback.assert_called_once_with(1, 10)
++            print("Confirmado: O método calcular_dias do fallback foi realmente executado.")
++
++    print("Sucesso! O fallback foi totalmente provado por execução de código.")
++
++
+ if __name__ == "__main__":
+-    testar_integracao()
+\ No newline at end of file
++    testar_integracao_caminho_feliz()
++    testar_integracao_fallback_indisponivel()
+\ No newline at end of file
+PS C:\Git\emprestimos-biblioteca> Stop-Transcript
+**********************
+Fim da transcrição do Windows PowerShell
+Hora de término: 20261116101547
+**********************
+**********************
+Início da transcrição do Windows PowerShell
+Hora de início: 20261116104249
+Nome de Usuário: DESKTOP-G6SH7L9\julia
+Executar como Usuário: DESKTOP-G6SH7L9\julia
+Nome da Configuração: 
+Computador: DESKTOP-G6SH7L9 (Microsoft Windows NT 10.0.26300.0)
+Aplicativo Host: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+ID do Processo: 5472
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+**********************
+Início da transcrição do Windows PowerShell
+Hora de início: 20261116105351
+Nome de Usuário: DESKTOP-G6SH7L9\julia
+Executar como Usuário: DESKTOP-G6SH7L9\julia
+Nome da Configuração: 
+Computador: DESKTOP-G6SH7L9 (Microsoft Windows NT 10.0.26300.0)
+Aplicativo Host: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+ID do Processo: 5472
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcrição iniciada, o arquivo de saída é docs\diagnostico\evidencias\cenario-2\cenario-2-parte-1.txt
+PS C:\Git\emprestimos-biblioteca> Set-Location C:\Git\emprestimos-biblioteca
+PS C:\Git\emprestimos-biblioteca> [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+PS C:\Git\emprestimos-biblioteca> $OutputEncoding = [System.Text.Encoding]::UTF8
+PS C:\Git\emprestimos-biblioteca> $env:PYTHONDONTWRITEBYTECODE = "1"
+PS C:\Git\emprestimos-biblioteca> $bash = "C:\Program Files\Git\bin\bash.exe"
+PS C:\Git\emprestimos-biblioteca> # Bloco 12 - Passo do YAML no Git Bash, a partir de arquitetura/
+PS C:\Git\emprestimos-biblioteca> Get-Date | Out-Host
+
+segunda-feira, 16 de novembro de 2026 10:53:51
+
+
+PS C:\Git\emprestimos-biblioteca> git rev-parse --short HEAD 2>&1 | Out-Host
+70d358d
+PS C:\Git\emprestimos-biblioteca> # 12a) Variáveis do .env (senha não é impressa) e estado antes
+PS C:\Git\emprestimos-biblioteca> Get-Content .env -Encoding UTF8 | ForEach-Object { if ($_ -match '^\s*([A-Z_]+)=(.*)$') { Set-Item -Path "Env:$($Matches[1])" -Value $Matches[2].Trim() } }
+PS C:\Git\emprestimos-biblioteca> "DB_NAME=$env:DB_NAME DB_USER=$env:DB_USER DB_HOST=$env:DB_HOST DB_PORT=$env:DB_PORT REDIS_HOST=$env:REDIS_HOST REDIS_PORT=$env:REDIS_PORT" | Out-Host
+DB_NAME=emprestimo DB_USER=postgres DB_HOST=localhost DB_PORT=5432 REDIS_HOST=localhost REDIS_PORT=6379
+PS C:\Git\emprestimos-biblioteca> "DB_PASSWORD definida: $([bool]$env:DB_PASSWORD)" | Out-Host
+DB_PASSWORD definida: True
+PS C:\Git\emprestimos-biblioteca> Get-Process python -ErrorAction SilentlyContinue | Select-Object Id, ProcessName, StartTime | Out-Host
+PS C:\Git\emprestimos-biblioteca> "porta 8001 escutando: $([bool](Get-NetTCPConnection -LocalPort 8001 -State Listen -ErrorAction SilentlyContinue))" | Out-Host
+porta 8001 escutando: False
+PS C:\Git\emprestimos-biblioteca> # 12b) Passo (as 5 linhas do YAML, a partir de arquitetura/)
+PS C:\Git\emprestimos-biblioteca> $sw = [Diagnostics.Stopwatch]::StartNew()
+PS C:\Git\emprestimos-biblioteca> & $bash -e -c 'cd arquitetura
+python main.py &
+for i in {1..15}; do
+  curl -sf http://127.0.0.1:8001/ && break
+  sleep 1
+done' 2>&1 | Out-Host
+Resultado da consulta: {'livro_id': 1, 'total': 1, 'disponiveis': 0, 'em_estoque': False}
+PS C:\Git\emprestimos-biblioteca> "código de saída do passo: $LASTEXITCODE" | Out-Host
+código de saída do passo: 0
+PS C:\Git\emprestimos-biblioteca> "tempo do passo (s): $($sw.Elapsed.TotalSeconds)" | Out-Host
+tempo do passo (s): 47.2897416
+PS C:\Git\emprestimos-biblioteca> # 12c) Depois
+PS C:\Git\emprestimos-biblioteca> Start-Sleep -Seconds 2
+PS C:\Git\emprestimos-biblioteca> Get-Process python -ErrorAction SilentlyContinue | Select-Object Id, ProcessName, StartTime | Out-Host
+PS C:\Git\emprestimos-biblioteca> "porta 8001 escutando: $([bool](Get-NetTCPConnection -LocalPort 8001 -State Listen -ErrorAction SilentlyContinue))" | Out-Hostm
+Out-Hostm : O termo 'Out-Hostm' não é reconhecido como nome de cmdlet, função, arquivo de script ou programa operável. 
+Verifique a grafia do nome ou, se um caminho tiver sido incluído, veja se o caminho está correto e tente novamente.
+No linha:1 caractere:119
++ ... lPort 8001 -State Listen -ErrorAction SilentlyContinue))" | Out-Hostm
++                                                                 ~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Out-Hostm:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+Out-Hostm : O termo 'Out-Hostm' não é reconhecido como nome de cmdlet,
+função, arquivo de script ou programa operável. Verifique a grafia do
+nome ou, se um caminho tiver sido incluído, veja se o caminho está
+correto e tente novamente.
+No linha:1 caractere:119
++ ... lPort 8001 -State Listen -ErrorAction SilentlyContinue))" |
+Out-Hostm
++
+~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Out-Hostm:String) [], Co
+   mmandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Git\emprestimos-biblioteca> "porta 8001 escutando: $([bool](Get-NetTCPConnection -LocalPort 8001 -State Listen -ErrorAction SilentlyContinue))" | Out-Host
+porta 8001 escutando: False
+PS C:\Git\emprestimos-biblioteca> # Bloco 13 
+PS C:\Git\emprestimos-biblioteca> # Bloco 13a - servico-prazo de pé (uvicorn, como no README), logs em arquivo
+PS C:\Git\emprestimos-biblioteca> Get-Date | Out-Host
+
+segunda-feira, 16 de novembro de 2026 11:05:04
+
+
+PS C:\Git\emprestimos-biblioteca> python -c "import fastapi, uvicorn; print('fastapi', fastapi.__version__, 'uvicorn', uvicorn.__version__)" 2>&1 | Out-Host
+fastapi 0.141.1 uvicorn 0.52.4
+PS C:\Git\emprestimos-biblioteca> "porta 8001 escutando: $([bool](Get-NetTCPConnection -LocalPort 8001 -State Listen -ErrorAction SilentlyContinue))" | Out-Host
+porta 8001 escutando: False
+PS C:\Git\emprestimos-biblioteca> # 13a-1) Sobe o serviço
+PS C:\Git\emprestimos-biblioteca> $evid = "$PWD\docs\diagnostico\evidencias\cenario-2"
+PS C:\Git\emprestimos-biblioteca> $svc = Start-Process python -ArgumentList "-m","uvicorn","main:app","--port","8001" -WorkingDirectory "$PWD\servico-prazo" -RedirectStandardOutput "$evid\servico-prazo-saida.log" -RedirectStandardError "$evid\servico-prazo-erro.log" -PassThru -WindowStyle Hidden
+PS C:\Git\emprestimos-biblioteca> Start-Sleep -Seconds 3
+PS C:\Git\emprestimos-biblioteca> # 13a-2) Estado depois de subir
+PS C:\Git\emprestimos-biblioteca> "PID do serviço: $($svc.Id)  vivo: $(-not $svc.HasExited)" | Out-Host
+PID do serviço: 14640  vivo: True
+PS C:\Git\emprestimos-biblioteca> Get-NetTCPConnection -LocalPort 8001 -State Listen -ErrorAction SilentlyContinue | Select-Object LocalAddress, LocalPort, OwningProcess | Out-Host
+
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+127.0.0.1         8001         14640
+
+
+PS C:\Git\emprestimos-biblioteca> # 13a-3) Logs do serviço até agora
+PS C:\Git\emprestimos-biblioteca> Get-Content "$evid\servico-prazo-saida.log" -Encoding UTF8 | Out-Host
+PS C:\Git\emprestimos-biblioteca> Get-Content "$evid\servico-prazo-erro.log" -Encoding UTF8 | Out-Host
+INFO:     Started server process [14640]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+PS C:\Git\emprestimos-biblioteca> Stop-Transcript
+**********************
+Fim da transcrição do Windows PowerShell
+Hora de término: 20261116110634
+**********************
+**********************
+Início da transcrição do Windows PowerShell
+Hora de início: 20261116150415
+Nome de Usuário: DESKTOP-G6SH7L9\julia
+Executar como Usuário: DESKTOP-G6SH7L9\julia
+Nome da Configuração: 
+Computador: DESKTOP-G6SH7L9 (Microsoft Windows NT 10.0.26300.0)
+Aplicativo Host: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+ID do Processo: 5472
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcrição iniciada, o arquivo de saída é docs\diagnostico\evidencias\cenario-2\cenario-2-parte-1.txt
+PS C:\Git\emprestimos-biblioteca> Set-Location C:\Git\emprestimos-biblioteca
+PS C:\Git\emprestimos-biblioteca> [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+PS C:\Git\emprestimos-biblioteca> $OutputEncoding = [System.Text.Encoding]::UTF8
+PS C:\Git\emprestimos-biblioteca> $bash = "C:\Program Files\Git\bin\bash.exe"
+PS C:\Git\emprestimos-biblioteca> $evid = "$PWD\docs\diagnostico\evidencias\cenario-2"
+PS C:\Git\emprestimos-biblioteca> # Bloco 13b - Prova de que o servico-prazo responde
+PS C:\Git\emprestimos-biblioteca> Get-Date | Out-Host
+
+segunda-feira, 16 de novembro de 2026 15:04:15
+
+
+PS C:\Git\emprestimos-biblioteca> # 13b-1) Serviço ainda de pé
+PS C:\Git\emprestimos-biblioteca> Get-Process -Id 14640 | Select-Object Id, ProcessName, StartTime | Out-Host
+
+   Id ProcessName StartTime
+   -- ----------- ---------
+14640 python      16/11/2026 11:05:06
+
+
+PS C:\Git\emprestimos-biblioteca> Get-NetTCPConnection -LocalPort 8001 -State Listen | Select-Object LocalAddress, LocalPort, OwningProcess | Out-Host
+
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+127.0.0.1         8001         14640
+
+
+PS C:\Git\emprestimos-biblioteca> # 13b-2) Sonda do YAML e GET / com código HTTP
+PS C:\Git\emprestimos-biblioteca> & $bash -c 'curl -sf http://127.0.0.1:8001/' 2>&1 | Out-Host
+PS C:\Git\emprestimos-biblioteca> "código de saída da sonda do YAML: $LASTEXITCODE" | Out-Host
+código de saída da sonda do YAML: 22
+PS C:\Git\emprestimos-biblioteca> & $bash -c 'curl -s -w "\nHTTP %{http_code}\n" http://127.0.0.1:8001/' 2>&1 | Out-Host
+bash.exe : curl: (2) no URL specified
+No linha:1 caractere:1
++ & $bash -c 'curl -s -w "\nHTTP %{http_code}\n" http://127.0.0.1:8001/
+...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (curl: (2) no URL specified
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+curl: try 'curl --help' or 'curl --manual' for more information
+PS C:\Git\emprestimos-biblioteca> "código de saída: $LASTEXITCODE" | Out-Host
+código de saída: 2
+PS C:\Git\emprestimos-biblioteca> # 13b-3) POST /calcular-prazo com e sem reserva
+PS C:\Git\emprestimos-biblioteca> $env:J = '{"tem_reserva_pendente": true}'
+PS C:\Git\emprestimos-biblioteca> & $bash -c 'curl -s -w "\nHTTP %{http_code}\n" -X POST http://127.0.0.1:8001/calcular-prazo -H "Content-Type: application/json" -d "$J"' 2>&1 | Out-Host
+bash.exe : curl: (2) no URL specified
+No linha:1 caractere:1
++ & $bash -c 'curl -s -w "\nHTTP %{http_code}\n" -X POST http://127.0.0
+...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (curl: (2) no URL specified
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+curl: try 'curl --help' or 'curl --manual' for more information
+PS C:\Git\emprestimos-biblioteca> "código de saída (com reserva, esperado 7): $LASTEXITCODE" | Out-Host
+código de saída (com reserva, esperado 7): 2
+PS C:\Git\emprestimos-biblioteca> $env:J = '{"tem_reserva_pendente": false}'
+PS C:\Git\emprestimos-biblioteca> & $bash -c 'curl -s -w "\nHTTP %{http_code}\n" -X POST http://127.0.0.1:8001/calcular-prazo -H "Content-Type: application/json" -d "$J"' 2>&1 | Out-Host
+bash.exe : curl: (2) no URL specified
+No linha:1 caractere:1
++ & $bash -c 'curl -s -w "\nHTTP %{http_code}\n" -X POST http://127.0.0
+...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (curl: (2) no URL specified
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+curl: try 'curl --help' or 'curl --manual' for more information
+PS C:\Git\emprestimos-biblioteca> "código de saída (sem reserva, esperado 14): $LASTEXITCODE" | Out-Host
+código de saída (sem reserva, esperado 14): 2
+PS C:\Git\emprestimos-biblioteca> # 13b-4) Log do serviço com as requisições recebidas
+PS C:\Git\emprestimos-biblioteca> Get-Content "$evid\servico-prazo-erro.log" -Encoding UTF8 | Out-Host
+INFO:     Started server process [14640]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+PS C:\Git\emprestimos-biblioteca> # Bloco 13c - GET /, POST /calcular-prazo e logs do serviço
+PS C:\Git\emprestimos-biblioteca> Get-Date | Out-Host
+
+segunda-feira, 16 de novembro de 2026 15:05:52
+
+
+PS C:\Git\emprestimos-biblioteca> # 13c-1) GET / com código HTTP
+PS C:\Git\emprestimos-biblioteca> & $bash -c 'curl -s -w ''\nHTTP %{http_code}\n'' http://127.0.0.1:8001/' 2>&1 | Out-Host
+{"detail":"Not Found"}
+HTTP 404
+PS C:\Git\emprestimos-biblioteca> "código de saída: $LASTEXITCODE" | Out-Host
+código de saída: 0
+PS C:\Git\emprestimos-biblioteca> # 13c-2) POST /calcular-prazo com e sem reserva
+PS C:\Git\emprestimos-biblioteca> $env:J = '{"tem_reserva_pendente":true}'
+PS C:\Git\emprestimos-biblioteca> & $bash -c 'curl -s -w ''\nHTTP %{http_code}\n'' -X POST http://127.0.0.1:8001/calcular-prazo -H ''Content-Type: application/json'' -d $J' 2>&1 | Out-Host
+7
+HTTP 200
+PS C:\Git\emprestimos-biblioteca> "código de saída (com reserva, esperado 7): $LASTEXITCODE" | Out-Host
+código de saída (com reserva, esperado 7): 0
+PS C:\Git\emprestimos-biblioteca> $env:J = '{"tem_reserva_pendente":false}'
+PS C:\Git\emprestimos-biblioteca> & $bash -c 'curl -s -w ''\nHTTP %{http_code}\n'' -X POST http://127.0.0.1:8001/calcular-prazo -H ''Content-Type: application/json'' -d $J' 2>&1 | Out-Host
+14
+HTTP 200
+PS C:\Git\emprestimos-biblioteca> "código de saída (sem reserva, esperado 14): $LASTEXITCODE" | Out-Host
+código de saída (sem reserva, esperado 14): 0
+PS C:\Git\emprestimos-biblioteca> # 13c-3) Logs do serviço
+PS C:\Git\emprestimos-biblioteca> Get-Content "$evid\servico-prazo-saida.log" -Encoding UTF8 | Out-Host
+INFO:     127.0.0.1:50231 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50232 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50233 - "POST /calcular-prazo HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50234 - "POST /calcular-prazo HTTP/1.1" 200 OK
+PS C:\Git\emprestimos-biblioteca> Get-Content "$evid\servico-prazo-erro.log" -Encoding UTF8 | Out-Host
+INFO:     Started server process [14640]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+PS C:\Git\emprestimos-biblioteca> # Bloco 13d - Parar o servico-prazo
+PS C:\Git\emprestimos-biblioteca> Get-Date | Out-Host
+
+segunda-feira, 16 de novembro de 2026 15:09:08
+
+
+PS C:\Git\emprestimos-biblioteca> Stop-Process -Id 14640
+PS C:\Git\emprestimos-biblioteca> Start-Sleep -Seconds 2
+PS C:\Git\emprestimos-biblioteca> Get-Process python -ErrorAction SilentlyContinue | Select-Object Id, ProcessName, StartTime | Out-Host
+PS C:\Git\emprestimos-biblioteca> "porta 8001 escutando: $([bool](Get-NetTCPConnection -LocalPort 8001 -State Listen -ErrorAction SilentlyContinue))" | Out-Host
+porta 8001 escutando: False
+PS C:\Git\emprestimos-biblioteca> git status --short 2>&1 | Out-Host
+ M arquitetura/aplicacao/__pycache__/devolver_exemplar.cpython-314.pyc
+ M docs/diagnostico/evidencias/cenario-3/cenario-3-diagnostico.md
+?? docs/diagnostico/evidencias/cenario-2/
+PS C:\Git\emprestimos-biblioteca> Stop-Transcript
+**********************
+Fim da transcrição do Windows PowerShell
+Hora de término: 20261116150911
+**********************
+**********************
+Início da transcrição do Windows PowerShell
+Hora de início: 20261117134335
+Nome de Usuário: DESKTOP-G6SH7L9\julia
+Executar como Usuário: DESKTOP-G6SH7L9\julia
+Nome da Configuração: 
+Computador: DESKTOP-G6SH7L9 (Microsoft Windows NT 10.0.26300.0)
+Aplicativo Host: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+ID do Processo: 5472
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcrição iniciada, o arquivo de saída é docs\diagnostico\evidencias\cenario-2\cenario-2-parte-1.txt
+PS C:\Git\emprestimos-biblioteca> Set-Location C:\Git\emprestimos-biblioteca
+PS C:\Git\emprestimos-biblioteca> [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+PS C:\Git\emprestimos-biblioteca> $OutputEncoding = [System.Text.Encoding]::UTF8
+PS C:\Git\emprestimos-biblioteca> $env:PYTHONDONTWRITEBYTECODE = "1"
+PS C:\Git\emprestimos-biblioteca> $bash = "C:\Program Files\Git\bin\bash.exe"
+PS C:\Git\emprestimos-biblioteca> # Bloco 14 - Variante quebrada: mesmo passo do YAML, senha do banco errada
+PS C:\Git\emprestimos-biblioteca> Get-Date | Out-Host
+
+terça-feira, 17 de novembro de 2026 13:43:35
+
+
+PS C:\Git\emprestimos-biblioteca> git rev-parse --short HEAD 2>&1 | Out-Host
+70d358d
+PS C:\Git\emprestimos-biblioteca> # 14a) Estado antes
+PS C:\Git\emprestimos-biblioteca> Get-Process python -ErrorAction SilentlyContinue | Select-Object Id, ProcessName, StartTime | Out-Host
+PS C:\Git\emprestimos-biblioteca> "porta 8001 escutando: $([bool](Get-NetTCPConnection -LocalPort 8001 -State Listen -ErrorAction SilentlyContinue))" | Out-Host
+porta 8001 escutando: False
+PS C:\Git\emprestimos-biblioteca> # 14b) .env com a senha trocada
+PS C:\Git\emprestimos-biblioteca> Get-Content .env -Encoding UTF8 | ForEach-Object { if ($_ -match '^\s*([A-Z_]+)=(.*)$') { Set-Item -Path "Env:$($Matches[1])" -Value $Matches[2].Trim() } }
+PS C:\Git\emprestimos-biblioteca> $env:DB_PASSWORD = "senha_errada"
+PS C:\Git\emprestimos-biblioteca> "DB_NAME=$env:DB_NAME DB_USER=$env:DB_USER DB_HOST=$env:DB_HOST DB_PORT=$env:DB_PORT DB_PASSWORD=senha_errada" | Out-Host
+DB_NAME=emprestimo DB_USER=postgres DB_HOST=localhost DB_PORT=5432 DB_PASSWORD=senha_errada
+PS C:\Git\emprestimos-biblioteca> # 14c) Passo
+PS C:\Git\emprestimos-biblioteca> $sw = [Diagnostics.Stopwatch]::StartNew()
+PS C:\Git\emprestimos-biblioteca> & $bash -e -c 'cd arquitetura
+python main.py &
+for i in {1..15}; do
+  curl -sf http://127.0.0.1:8001/ && break
+  sleep 1
+done' 2>&1 | Out-Host
+bash.exe : Traceback (most recent call last):
+No linha:1 caractere:1
++ & $bash -e -c 'cd arquitetura
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent cal
+   l last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+  File "C:\Git\emprestimos-biblioteca\arquitetura\main.py", line 51, in
+<module>
+    consulta = bootstrap()
+  File "C:\Git\emprestimos-biblioteca\arquitetura\main.py", line 21, in
+bootstrap
+    conexao_pg = psycopg.connect(
+        host=db_host,
+    ...<3 lines>...
+        dbname=db_name
+    )
+  File "C:\Users\julia\AppData\Local\Programs\Python\Python314\Lib\site-
+packages\psycopg\connection.py", line 134, in connect
+    raise new_ex.with_traceback(None)
+psycopg.OperationalError: connection failed: connection to server at
+"127.0.0.1", port 5432 failed: FATAL:  autentica\ufffd\ufffdo do tipo
+senha falhou para o usu\ufffdrio "postgres"
+Multiple connection attempts failed. All failures were:
+- host: 'localhost', port: 5432, hostaddr: '::1': connection failed:
+connection to server at "::1", port 5432 failed: FATAL:
+autentica\ufffd\ufffdo do tipo senha falhou para o usu\ufffdrio
+"postgres"
+- host: 'localhost', port: 5432, hostaddr: '127.0.0.1': connection
+failed: connection to server at "127.0.0.1", port 5432 failed: FATAL:
+autentica\ufffd\ufffdo do tipo senha falhou para o usu\ufffdrio
+"postgres"
+PS C:\Git\emprestimos-biblioteca> "código de saída do passo: $LASTEXITCODE" | Out-Host
+código de saída do passo: 0
+PS C:\Git\emprestimos-biblioteca> "tempo do passo (s): $($sw.Elapsed.TotalSeconds)" | Out-Host
+tempo do passo (s): 48.5515427
+PS C:\Git\emprestimos-biblioteca> # 14d) Estado depois e restauração do .env
+PS C:\Git\emprestimos-biblioteca> Start-Sleep -Seconds 2
+PS C:\Git\emprestimos-biblioteca> Get-Process python -ErrorAction SilentlyContinue | Select-Object Id, ProcessName, StartTime | Out-Host
+PS C:\Git\emprestimos-biblioteca> "porta 8001 escutando: $([bool](Get-NetTCPConnection -LocalPort 8001 -State Listen -ErrorAction SilentlyContinue))" | Out-Host
+porta 8001 escutando: False
+PS C:\Git\emprestimos-biblioteca> Get-Content .env -Encoding UTF8 | ForEach-Object { if ($_ -match '^\s*([A-Z_]+)=(.*)$') { Set-Item -Path "Env:$($Matches[1])" -Value $Matches[2].Trim() } }
+PS C:\Git\emprestimos-biblioteca> "DB_PASSWORD restaurada: $($env:DB_PASSWORD -ne 'senha_errada')" | Out-Host
+DB_PASSWORD restaurada: True
+PS C:\Git\emprestimos-biblioteca> $evid = "$PWD\docs\diagnostico\evidencias\cenario-2"
+PS C:\Git\emprestimos-biblioteca> # Bloco 15 - pytest -m integracao com o servico-prazo de pé
+PS C:\Git\emprestimos-biblioteca> Get-Date | Out-Host
+
+terça-feira, 17 de novembro de 2026 13:48:43
+
+
+PS C:\Git\emprestimos-biblioteca> git rev-parse --short HEAD 2>&1 | Out-Host
+70d358d
+PS C:\Git\emprestimos-biblioteca> Get-Content .env -Encoding UTF8 | ForEach-Object { if ($_ -match '^\s*([A-Z_]+)=(.*)$') { Set-Item -Path "Env:$($Matches[1])" -Value $Matches[2].Trim() } }
+PS C:\Git\emprestimos-biblioteca> "porta 8001 escutando: $([bool](Get-NetTCPConnection -LocalPort 8001 -State Listen -ErrorAction SilentlyContinue))" | Out-Host
+porta 8001 escutando: False
+PS C:\Git\emprestimos-biblioteca> # 15a) Sobe o serviço
+PS C:\Git\emprestimos-biblioteca> $svc = Start-Process python -ArgumentList "-m","uvicorn","main:app","--port","8001" -WorkingDirectory "$PWD\servico-prazo" -RedirectStandardOutput "$evid\servico-prazo-sessao3-saida.log" -RedirectStandardError "$evid\servico-prazo-sessao3-erro.log" -PassThru -WindowStyle Hidden
+PS C:\Git\emprestimos-biblioteca> Start-Sleep -Seconds 3
+PS C:\Git\emprestimos-biblioteca> "PID do serviço: $($svc.Id)  vivo: $(-not $svc.HasExited)" | Out-Host
+PID do serviço: 16180  vivo: True
+PS C:\Git\emprestimos-biblioteca> Get-NetTCPConnection -LocalPort 8001 -State Listen -ErrorAction SilentlyContinue | Select-Object LocalAddress, LocalPort, OwningProcess | Out-Host
+
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+127.0.0.1         8001         16180
+
+
+PS C:\Git\emprestimos-biblioteca> # 15b) pytest
+PS C:\Git\emprestimos-biblioteca> & $bash -e -c 'cd arquitetura
+python -m pytest -m integracao' 2>&1 | Out-Host
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0
+rootdir: C:\Git\emprestimos-biblioteca\arquitetura
+configfile: pytest.ini
+plugins: anyio-4.14.2
+collected 10 items / 8 deselected / 2 selected
+
+teste\teste_integracao_prazo_remoto.py ..                                [100%]
+
+============================== warnings summary ===============================
+..\..\..\Users\julia\AppData\Local\Programs\Python\Python314\Lib\site-packages\_pytest\config\__init__.py:1624
+  C:\Users\julia\AppData\Local\Programs\Python\Python314\Lib\site-packages\_pytest\config\__init__.py:1624: PytestConfigWarning: No files were found in testpaths; consider removing or adjusting your testpaths configuration. Searching recursively from the current directory instead.
+    self.args, self.args_source = self._decide_args(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 2 passed, 8 deselected, 1 warning in 0.95s ==================
+PS C:\Git\emprestimos-biblioteca> "código de saída do pytest: $LASTEXITCODE" | Out-Host
+código de saída do pytest: 0
+PS C:\Git\emprestimos-biblioteca> # 15c) Log do serviço
+PS C:\Git\emprestimos-biblioteca> Get-Content "$evid\servico-prazo-sessao3-saida.log" -Encoding UTF8 | Out-Host
+INFO:     127.0.0.1:64231 - "POST /calcular-prazo HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64232 - "POST /calcular-prazo HTTP/1.1" 200 OK
+PS C:\Git\emprestimos-biblioteca> # 15d) Encerramento
+PS C:\Git\emprestimos-biblioteca> Stop-Process -Id $svc.Id
+PS C:\Git\emprestimos-biblioteca> Start-Sleep -Seconds 2
+PS C:\Git\emprestimos-biblioteca> Get-Process python -ErrorAction SilentlyContinue | Select-Object Id, ProcessName, StartTime | Out-Host
+PS C:\Git\emprestimos-biblioteca> "porta 8001 escutando: $([bool](Get-NetTCPConnection -LocalPort 8001 -State Listen -ErrorAction SilentlyContinue))" | Out-Host
+porta 8001 escutando: False
+PS C:\Git\emprestimos-biblioteca> git status --short 2>&1 | Out-Host
+ M arquitetura/aplicacao/__pycache__/devolver_exemplar.cpython-314.pyc
+ M docs/diagnostico/evidencias/cenario-3/cenario-3-diagnostico.md
+?? docs/diagnostico/evidencias/cenario-2/
+PS C:\Git\emprestimos-biblioteca> Stop-Transcript
+**********************
+Fim da transcrição do Windows PowerShell
+Hora de término: 20261117134904
+**********************
+**********************
+Início da transcrição do Windows PowerShell
+Hora de início: 20261118095157
+Nome de Usuário: DESKTOP-G6SH7L9\julia
+Executar como Usuário: DESKTOP-G6SH7L9\julia
+Nome da Configuração: 
+Computador: DESKTOP-G6SH7L9 (Microsoft Windows NT 10.0.26300.0)
+Aplicativo Host: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+ID do Processo: 10044
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcrição iniciada, o arquivo de saída é docs\diagnostico\evidencias\cenario-2\cenario-2-parte-1.txt
+PS C:\Git\emprestimos-biblioteca> # Ambiente
+PS C:\Git\emprestimos-biblioteca> Set-Location C:\Git\emprestimos-biblioteca
+PS C:\Git\emprestimos-biblioteca> [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+PS C:\Git\emprestimos-biblioteca> $OutputEncoding = [System.Text.Encoding]::UTF8
+PS C:\Git\emprestimos-biblioteca> $env:PYTHONDONTWRITEBYTECODE = "1"
+PS C:\Git\emprestimos-biblioteca> $bash = "C:\Program Files\Git\bin\bash.exe"
+PS C:\Git\emprestimos-biblioteca> $evid = "$PWD\docs\diagnostico\evidencias\cenario-2"
+PS C:\Git\emprestimos-biblioteca> # Bloco 16 - pytest -m integracao sem serviço, com serviço fora da URL e com serviço na URL padrão
+PS C:\Git\emprestimos-biblioteca> Get-Date | Out-Host
+
+quarta-feira, 18 de novembro de 2026 09:51:57
+
+
+PS C:\Git\emprestimos-biblioteca> git rev-parse --short HEAD 2>&1 | Out-Host
+70d358d
+PS C:\Git\emprestimos-biblioteca> # Carrega o .env na sessão
+PS C:\Git\emprestimos-biblioteca> Get-Content .env -Encoding UTF8 | ForEach-Object { if ($_ -match '^\s*([A-Z_]+)=(.*)$') { Set-Item -Path "Env:$($Matches[1])" -Value $Matches[2].Trim() } }
+PS C:\Git\emprestimos-biblioteca> "DB_PASSWORD definida: $([bool]$env:DB_PASSWORD)" | Out-Host
+DB_PASSWORD definida: True
+PS C:\Git\emprestimos-biblioteca> # Garante que a URL padrão está em uso
+PS C:\Git\emprestimos-biblioteca> Remove-Item Env:SERVICO_PRAZO_URL -ErrorAction SilentlyContinue
+PS C:\Git\emprestimos-biblioteca> # 16a) Sem nenhum serviço
+PS C:\Git\emprestimos-biblioteca> "porta 8001 escutando: $([bool](Get-NetTCPConnection -LocalPort 8001 -State Listen -ErrorAction SilentlyContinue))" | Out-Host
+porta 8001 escutando: False
+PS C:\Git\emprestimos-biblioteca> & $bash -e -c 'cd arquitetura
+python -m pytest -m integracao -s' 2>&1 | Out-Host
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0
+rootdir: C:\Git\emprestimos-biblioteca\arquitetura
+configfile: pytest.ini
+plugins: anyio-4.14.2
+collected 10 items / 8 deselected / 2 selected
+
+teste\teste_integracao_prazo_remoto.py
+--- Teste 1: Caminho Feliz (Microsservi�o Online) ---
+Resultado com reserva (esperado 7): 7
+Resultado sem reserva (esperado 14): 14
+Sucesso! O sistema principal conversou com o microsservi�o corretamente.
+.
+--- Teste 2: Fallback (Microsservi�o Indispon�vel) ---
+Confirmado: O m�todo calcular_dias do fallback foi realmente executado.
+Sucesso! O fallback foi totalmente provado por execu��o de c�digo.
+.
+
+============================== warnings summary ===============================
+..\..\..\Users\julia\AppData\Local\Programs\Python\Python314\Lib\site-packages\_pytest\config\__init__.py:1624
+  C:\Users\julia\AppData\Local\Programs\Python\Python314\Lib\site-packages\_pytest\config\__init__.py:1624: PytestConfigWarning: No files were found in testpaths; consider removing or adjusting your testpaths configuration. Searching recursively from the current directory instead.
+    self.args, self.args_source = self._decide_args(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 2 passed, 8 deselected, 1 warning in 4.46s ==================
+PS C:\Git\emprestimos-biblioteca> "16a código de saída do pytest: $LASTEXITCODE" | Out-Host
+16a código de saída do pytest: 0
+PS C:\Git\emprestimos-biblioteca> # Sobe o serviço na 8001
+PS C:\Git\emprestimos-biblioteca> $svc = Start-Process python -ArgumentList "-m","uvicorn","main:app","--port","8001" -WorkingDirectory "$PWD\servico-prazo" -RedirectStandardOutput "$evid\servico-prazo-sessao3c-saida.log" -RedirectStandardError "$evid\servico-prazo-sessao3c-erro.log" -PassThru -WindowStyle Hidden
+PS C:\Git\emprestimos-biblioteca> Start-Sleep -Seconds 3
+PS C:\Git\emprestimos-biblioteca> "PID do serviço: $($svc.Id)  vivo: $(-not $svc.HasExited)" | Out-Host
+PID do serviço: 15292  vivo: True
+PS C:\Git\emprestimos-biblioteca> "porta 8001 escutando: $([bool](Get-NetTCPConnection -LocalPort 8001 -State Listen -ErrorAction SilentlyContinue))" | Out-Host
+porta 8001 escutando: True
+PS C:\Git\emprestimos-biblioteca> "porta 8099 escutando: $([bool](Get-NetTCPConnection -LocalPort 8099 -State Listen -ErrorAction SilentlyContinue))" | Out-Host
+porta 8099 escutando: False
+PS C:\Git\emprestimos-biblioteca> "linhas no log do serviço (antes do 16b): $((Get-Content "$evid\servico-prazo-sessao3c-saida.log" -Encoding UTF8 | Measure-Object -Line).Lines)" | Out-Host
+linhas no log do serviço (antes do 16b): 0
+PS C:\Git\emprestimos-biblioteca> # 16b) Serviço de pé, URL apontando para a porta vazia 8099
+PS C:\Git\emprestimos-biblioteca> $env:SERVICO_PRAZO_URL = "http://127.0.0.1:8099/calcular-prazo"
+PS C:\Git\emprestimos-biblioteca> & $bash -e -c 'cd arquitetura
+python -m pytest -m integracao -s' 2>&1 | Out-Host
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0
+rootdir: C:\Git\emprestimos-biblioteca\arquitetura
+configfile: pytest.ini
+plugins: anyio-4.14.2
+collected 10 items / 8 deselected / 2 selected
+
+teste\teste_integracao_prazo_remoto.py
+--- Teste 1: Caminho Feliz (Microsservi�o Online) ---
+Resultado com reserva (esperado 7): 7
+Resultado sem reserva (esperado 14): 14
+Sucesso! O sistema principal conversou com o microsservi�o corretamente.
+.
+--- Teste 2: Fallback (Microsservi�o Indispon�vel) ---
+Confirmado: O m�todo calcular_dias do fallback foi realmente executado.
+Sucesso! O fallback foi totalmente provado por execu��o de c�digo.
+.
+
+============================== warnings summary ===============================
+..\..\..\Users\julia\AppData\Local\Programs\Python\Python314\Lib\site-packages\_pytest\config\__init__.py:1624
+  C:\Users\julia\AppData\Local\Programs\Python\Python314\Lib\site-packages\_pytest\config\__init__.py:1624: PytestConfigWarning: No files were found in testpaths; consider removing or adjusting your testpaths configuration. Searching recursively from the current directory instead.
+    self.args, self.args_source = self._decide_args(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 2 passed, 8 deselected, 1 warning in 4.43s ==================
+PS C:\Git\emprestimos-biblioteca> "16b código de saída do pytest: $LASTEXITCODE" | Out-Host
+16b código de saída do pytest: 0
+PS C:\Git\emprestimos-biblioteca> "linhas no log do serviço (depois do 16b): $((Get-Content "$evid\servico-prazo-sessao3c-saida.log" -Encoding UTF8 | Measure-Object -Line).Lines)" | Out-Host
+linhas no log do serviço (depois do 16b): 0
+PS C:\Git\emprestimos-biblioteca> # 16c) Serviço de pé, URL inválida
+PS C:\Git\emprestimos-biblioteca> $env:SERVICO_PRAZO_URL = "url_invalida"
+PS C:\Git\emprestimos-biblioteca> & $bash -e -c 'cd arquitetura
+python -m pytest -m integracao -s' 2>&1 | Out-Host
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0
+rootdir: C:\Git\emprestimos-biblioteca\arquitetura
+configfile: pytest.ini
+plugins: anyio-4.14.2
+collected 10 items / 8 deselected / 2 selected
+
+teste\teste_integracao_prazo_remoto.py
+--- Teste 1: Caminho Feliz (Microsservi�o Online) ---
+Resultado com reserva (esperado 7): 7
+Resultado sem reserva (esperado 14): 14
+Sucesso! O sistema principal conversou com o microsservi�o corretamente.
+.
+--- Teste 2: Fallback (Microsservi�o Indispon�vel) ---
+Confirmado: O m�todo calcular_dias do fallback foi realmente executado.
+Sucesso! O fallback foi totalmente provado por execu��o de c�digo.
+.
+
+============================== warnings summary ===============================
+..\..\..\Users\julia\AppData\Local\Programs\Python\Python314\Lib\site-packages\_pytest\config\__init__.py:1624
+  C:\Users\julia\AppData\Local\Programs\Python\Python314\Lib\site-packages\_pytest\config\__init__.py:1624: PytestConfigWarning: No files were found in testpaths; consider removing or adjusting your testpaths configuration. Searching recursively from the current directory instead.
+    self.args, self.args_source = self._decide_args(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 2 passed, 8 deselected, 1 warning in 0.43s ==================
+PS C:\Git\emprestimos-biblioteca> "16c código de saída do pytest: $LASTEXITCODE" | Out-Host
+16c código de saída do pytest: 0
+PS C:\Git\emprestimos-biblioteca> "linhas no log do serviço (depois do 16c): $((Get-Content "$evid\servico-prazo-sessao3c-saida.log" -Encoding UTF8 | Measure-Object -Line).Lines)" | Out-Host
+linhas no log do serviço (depois do 16c): 0
+PS C:\Git\emprestimos-biblioteca> # 16d) Serviço de pé, URL padrão (controle com -s)
+PS C:\Git\emprestimos-biblioteca> Remove-Item Env:SERVICO_PRAZO_URL
+PS C:\Git\emprestimos-biblioteca> & $bash -e -c 'cd arquitetura
+python -m pytest -m integracao -s' 2>&1 | Out-Host
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0
+rootdir: C:\Git\emprestimos-biblioteca\arquitetura
+configfile: pytest.ini
+plugins: anyio-4.14.2
+collected 10 items / 8 deselected / 2 selected
+
+teste\teste_integracao_prazo_remoto.py
+--- Teste 1: Caminho Feliz (Microsservi�o Online) ---
+Resultado com reserva (esperado 7): 7
+Resultado sem reserva (esperado 14): 14
+Sucesso! O sistema principal conversou com o microsservi�o corretamente.
+.
+--- Teste 2: Fallback (Microsservi�o Indispon�vel) ---
+Confirmado: O m�todo calcular_dias do fallback foi realmente executado.
+Sucesso! O fallback foi totalmente provado por execu��o de c�digo.
+.
+
+============================== warnings summary ===============================
+..\..\..\Users\julia\AppData\Local\Programs\Python\Python314\Lib\site-packages\_pytest\config\__init__.py:1624
+  C:\Users\julia\AppData\Local\Programs\Python\Python314\Lib\site-packages\_pytest\config\__init__.py:1624: PytestConfigWarning: No files were found in testpaths; consider removing or adjusting your testpaths configuration. Searching recursively from the current directory instead.
+    self.args, self.args_source = self._decide_args(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 2 passed, 8 deselected, 1 warning in 0.50s ==================
+PS C:\Git\emprestimos-biblioteca> "16d código de saída do pytest: $LASTEXITCODE" | Out-Host
+16d código de saída do pytest: 0
+PS C:\Git\emprestimos-biblioteca> "linhas no log do serviço (depois do 16d): $((Get-Content "$evid\servico-prazo-sessao3c-saida.log" -Encoding UTF8 | Measure-Object -Line).Lines)" | Out-Host
+linhas no log do serviço (depois do 16d): 2
+PS C:\Git\emprestimos-biblioteca> # Mostra o log do serviço
+PS C:\Git\emprestimos-biblioteca> Get-Content "$evid\servico-prazo-sessao3c-saida.log" -Encoding UTF8 | Out-Host
+INFO:     127.0.0.1:63288 - "POST /calcular-prazo HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63289 - "POST /calcular-prazo HTTP/1.1" 200 OK
+PS C:\Git\emprestimos-biblioteca> # Encerramento
+PS C:\Git\emprestimos-biblioteca> Stop-Process -Id $svc.Id
+PS C:\Git\emprestimos-biblioteca> Start-Sleep -Seconds 2
+PS C:\Git\emprestimos-biblioteca> Get-Process python -ErrorAction SilentlyContinue | Select-Object Id, ProcessName, StartTime | Out-Host
+PS C:\Git\emprestimos-biblioteca> "porta 8001 escutando: $([bool](Get-NetTCPConnection -LocalPort 8001 -State Listen -ErrorAction SilentlyContinue))" | Out-Host
+porta 8001 escutando: False
+PS C:\Git\emprestimos-biblioteca> git status --short 2>&1 | Out-Host
+ M arquitetura/aplicacao/__pycache__/devolver_exemplar.cpython-314.pyc
+ M arquitetura/aplicacao/__pycache__/expirar_reservas_pendentes.cpython-314.pyc
+ M docs/diagnostico/evidencias/cenario-3/cenario-3-diagnostico.md
+?? docs/diagnostico/evidencias/cenario-2/
+PS C:\Git\emprestimos-biblioteca> Stop-Transcript
+**********************
+Fim da transcrição do Windows PowerShell
+Hora de término: 20261118095549
+**********************
+**********************
+Início da transcrição do Windows PowerShell
+Hora de início: 20261118095804
+Nome de Usuário: DESKTOP-G6SH7L9\julia
+Executar como Usuário: DESKTOP-G6SH7L9\julia
+Nome da Configuração: 
+Computador: DESKTOP-G6SH7L9 (Microsoft Windows NT 10.0.26300.0)
+Aplicativo Host: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+ID do Processo: 10044
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcrição iniciada, o arquivo de saída é docs\diagnostico\evidencias\cenario-2\cenario-2-parte-1.txt
+PS C:\Git\emprestimos-biblioteca> # Bloco 17 - O que o assert mostra (somente leitura)
+PS C:\Git\emprestimos-biblioteca> Get-Date | Out-Host
+
+quarta-feira, 18 de novembro de 2026 09:58:04
+
+
+PS C:\Git\emprestimos-biblioteca> $i=0; Get-Content arquitetura\teste\teste_integracao_prazo_remoto.py -Encoding UTF8 | ForEach-Object { $i++; "{0,3}: {1}" -f $i, $_ } | Out-Host
+  1: # teste_integracao_prazo_remoto.py
+  2: import sys
+  3: import os
+  4: import pytest
+  5: from unittest.mock import patch
+  6:
+  7: sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+  8:
+  9: import requests
+ 10: from infraestrutura.politica_prazo_remota import PrazoComFilaDeReservaRemota
+ 11: from dominio.politica_prazo import PrazoComFilaDeReserva
+ 12:
+ 13:
+ 14: # Mock / Dublê do repositório de reserva para execução dos testes
+ 15: class RepositorioReservaFakeParaTeste:
+ 16:     def __init__(self, tem_reserva: bool):
+ 17:         self._tem_reserva = tem_reserva
+ 18:
+ 19:     def existe_reserva_pendente_para_livro(self, livro_id: int, excluir_usuario_id: int) -> bool:
+ 20:         return self._tem_reserva
+ 21:
+ 22: @pytest.mark.integracao
+ 23: def testar_integracao_caminho_feliz():
+ 24:     print("\n--- Teste 1: Caminho Feliz (Microsserviço Online) ---")
+ 25:
+ 26:     # Cenário 1: Com reserva pendente (deve retornar 7 via microsserviço)
+ 27:     repo_com_reserva = RepositorioReservaFakeParaTeste(tem_reserva=True)
+ 28:     fallback = PrazoComFilaDeReserva(repo_reserva=repo_com_reserva)
+ 29:
+ 30:     politica_remota = PrazoComFilaDeReservaRemota(
+ 31:         repo_reserva=repo_com_reserva,
+ 32:         cliente_http=requests,
+ 33:         fallback=fallback
+ 34:     )
+ 35:
+ 36:     dias = politica_remota.calcular_dias(usuario_id=1, livro_id=10)
+ 37:     print(f"Resultado com reserva (esperado 7): {dias}")
+ 38:     assert dias == 7, f"Esperado 7, mas veio {dias}"
+ 39:
+ 40:     # Cenário 2: Sem reserva pendente (deve retornar 14 via microsserviço)
+ 41:     repo_sem_reserva = RepositorioReservaFakeParaTeste(tem_reserva=False)
+ 42:     fallback_sem = PrazoComFilaDeReserva(repo_reserva=repo_sem_reserva)
+ 43:
+ 44:     politica_remota_sem = PrazoComFilaDeReservaRemota(
+ 45:         repo_reserva=repo_sem_reserva,
+ 46:         cliente_http=requests,
+ 47:         fallback=fallback_sem
+ 48:     )
+ 49:
+ 50:     dias_sem = politica_remota_sem.calcular_dias(usuario_id=1, livro_id=10)
+ 51:     print(f"Resultado sem reserva (esperado 14): {dias_sem}")
+ 52:     assert dias_sem == 14, f"Esperado 14, mas veio {dias_sem}"
+ 53:
+ 54:     print("Sucesso! O sistema principal conversou com o microsserviço corretamente.")
+ 55:
+ 56: @pytest.mark.integracao
+ 57: def testar_integracao_fallback_indisponivel():
+ 58:     print("\n--- Teste 2: Fallback (Microsserviço Indisponível) ---")
+ 59:
+ 60:     # Instancia o repositório e o fallback local
+ 61:     repo_com_reserva = RepositorioReservaFakeParaTeste(tem_reserva=True)
+ 62:     fallback = PrazoComFilaDeReserva(repo_reserva=repo_com_reserva)
+ 63:
+ 64:     # 1. Calculamos o valor que o fallback local retornaria diretamente
+ 65:     resultado_esperado_local = fallback.calcular_dias(usuario_id=1, livro_id=10)
+ 66:
+ 67:     # Instancia a política remota
+ 68:     politica_remota = PrazoComFilaDeReservaRemota(
+ 69:         repo_reserva=repo_com_reserva,
+ 70:         cliente_http=requests,
+ 71:         fallback=fallback
+ 72:     )
+ 73:
+ 74:     # 2. Espionamos a instância do fallback para garantir que seu método seja invocado
+ 75:     with patch.object(fallback, 'calcular_dias', wraps=fallback.calcular_dias) as espiao_fallback:
+ 76:
+ 77:         # 3. Simulamos a falha de conexão HTTP (ConnectionError/Timeout)
+ 78:         with patch("requests.post", side_effect=requests.exceptions.ConnectionError("Serviço indisponível")):
+ 79:
+ 80:             # 4. Executamos a chamada da política remota com o serviço indisponível
+ 81:             dias_retornados = politica_remota.calcular_dias(usuario_id=1, livro_id=10)
+ 82:
+ 83:             # --- ASSERT 1: O valor retornado bate com a regra de negócio esperada (7) ---
+ 84:             assert dias_retornados == 7, f"Esperado 7, mas veio {dias_retornados}"
+ 85:
+ 86:             # --- ASSERT 2 (Duplo): O valor é exatamente o mesmo retornado pela política local ---
+ 87:             assert dias_retornados == resultado_esperado_local, (
+ 88:                 f"Resultado ({dias_retornados}) difere do fallback local ({resultado_esperado_local})"
+ 89:             )
+ 90:
+ 91:             # --- VERIFICAÇÃO RIGOROSA: Confirma que o fallback foi de fato executado ---
+ 92:             espiao_fallback.assert_called_once_with(1, 10)
+ 93:             print("Confirmado: O método calcular_dias do fallback foi realmente executado.")
+ 94:
+ 95:     print("Sucesso! O fallback foi totalmente provado por execução de código.")
+ 96:
+ 97:
+ 98: if __name__ == "__main__":
+ 99:     testar_integracao_caminho_feliz()
+100:     testar_integracao_fallback_indisponivel()
+PS C:\Git\emprestimos-biblioteca> $i=0; Get-Content arquitetura\infraestrutura\politica_prazo_remota.py -Encoding UTF8 | ForEach-Object { $i++; "{0,3}: {1}" -f $i, $_ } | Out-Host
+  1: import pytest
+  2: import os
+  3:
+  4: from dominio.repositorios import RepositorioReserva
+  5: from dominio.politica_prazo import PoliticaPrazo
+  6:
+  7:
+  8: class PrazoComFilaDeReservaRemota(PoliticaPrazo):
+  9:     """Mesma regra de PrazoComFilaDeReserva, mas delegada ao servico-prazo via HTTP."""
+ 10:
+ 11:     def __init__(
+ 12:         self,
+ 13:         repo_reserva: RepositorioReserva,
+ 14:         cliente_http,
+ 15:         fallback: PoliticaPrazo,
+ 16:     ):
+ 17:         self._repo_reserva = repo_reserva
+ 18:         self._cliente_http = cliente_http
+ 19:         self._fallback = fallback
+ 20:
+ 21:     def calcular_dias(self, usuario_id: int, livro_id: int) -> int:
+ 22:         tem_reserva_pendente = self._repo_reserva.existe_reserva_pendente_para_livro(
+ 23:             livro_id, excluir_usuario_id=usuario_id
+ 24:         )
+ 25:         url_servico = os.getenv("SERVICO_PRAZO_URL", "http://127.0.0.1:8001/calcular-prazo")
+ 26:         try:
+ 27:             resposta = self._cliente_http.post(
+ 28:                 url_servico,
+ 29:                 json={"tem_reserva_pendente": tem_reserva_pendente},
+ 30:                 timeout=2,
+ 31:             )
+ 32:             resposta.raise_for_status()
+ 33:             return resposta.json() # Pega o número inteiro puro direto
+ 34:         except (Exception,) as erro:
+ 35:             return self._fallback.calcular_dias(usuario_id, livro_id)
+PS C:\Git\emprestimos-biblioteca> $i=0; Get-Content arquitetura\dominio\politica_prazo.py -Encoding UTF8 | ForEach-Object { $i++; "{0,3}: {1}" -f $i, $_ } | Out-Host
+  1: # Strategy: calcula quantos dias um Emprestimo tem até a devolução prevista.
+  2: # Existe porque o prazo não pode mais ser um int fixo — depende de contexto de negócio.
+  3:
+  4: from abc import ABC, abstractmethod
+  5:
+  6: from dominio.repositorios import RepositorioReserva
+  7:
+  8:
+  9: class PoliticaPrazo(ABC):
+ 10:     @abstractmethod
+ 11:     def calcular_dias(self, usuario_id: int, livro_id: int) -> int:
+ 12:         ...
+ 13:
+ 14:
+ 15: class PrazoPadrao(PoliticaPrazo):
+ 16:     """Prazo fixo, sem considerar contexto. Comportamento atual do sistema."""
+ 17:
+ 18:     def __init__(self, dias: int = 14):
+ 19:         self._dias = dias
+ 20:
+ 21:     def calcular_dias(self, usuario_id: int, livro_id: int) -> int:
+ 22:         return self._dias
+ 23:
+ 24:
+ 25: class PrazoComFilaDeReserva(PoliticaPrazo):
+ 26:     """Encurta o prazo se houver reserva ativa de outro usuário
+ 27:     esperando pelo mesmo livro — libera o exemplar mais rápido."""
+ 28:
+ 29:     def __init__(
+ 30:         self,
+ 31:         repo_reserva: RepositorioReserva,
+ 32:         dias_padrao: int = 14,
+ 33:         dias_com_fila: int = 7,
+ 34:     ):
+ 35:         self._repo_reserva = repo_reserva
+ 36:         self._dias_padrao = dias_padrao
+ 37:         self._dias_com_fila = dias_com_fila
+ 38:
+ 39:     def calcular_dias(self, usuario_id: int, livro_id: int) -> int:
+ 40:         if self._repo_reserva.existe_reserva_pendente_para_livro(
+ 41:             livro_id, excluir_usuario_id=usuario_id
+ 42:         ):
+ 43:             return self._dias_com_fila
+ 44:         return self._dias_padrao
+PS C:\Git\emprestimos-biblioteca> Select-String -Path arquitetura\teste\teste_integracao_prazo_remoto.py -Pattern "assert" -Encoding UTF8 | ForEach-Object { "{0}: {1}" -f $_.LineNumber, $_.Line.Trim() } | Out-Host
+38: assert dias == 7, f"Esperado 7, mas veio {dias}"
+52: assert dias_sem == 14, f"Esperado 14, mas veio {dias_sem}"
+83: # --- ASSERT 1: O valor retornado bate com a regra de negócio esperada (7) ---
+84: assert dias_retornados == 7, f"Esperado 7, mas veio {dias_retornados}"
+86: # --- ASSERT 2 (Duplo): O valor é exatamente o mesmo retornado pela política local ---
+87: assert dias_retornados == resultado_esperado_local, (
+92: espiao_fallback.assert_called_once_with(1, 10)
+PS C:\Git\emprestimos-biblioteca> # Bloco 18 - CI x local: dados do log do CI e do ambiente local (somente leitura)
+PS C:\Git\emprestimos-biblioteca> Get-Date | Out-Host
+
+quarta-feira, 18 de novembro de 2026 09:59:53
+
+
+PS C:\Git\emprestimos-biblioteca> $ci = "docs\diagnostico\evidencias\cenario-2\ci-log-job-126247860586.txt"
+PS C:\Git\emprestimos-biblioteca> Select-String -Path $ci -Pattern "Image:|Version:|Current runner version|Python [0-9]|python-version|pytest-|platform |Run python -m pytest|passed|failed|Resultado da consulta" -Encoding UTF8 | ForEach-Object { "{0}: {1}" -f $_.LineNumber, $_.Line.Trim() } | Out-Host
+1: Testes de Integração e Cache	UNKNOWN STEP	﻿2026-11-03T22:27:35.1136620Z Current runner version: '2.338.2'
+4: Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1164788Z Version: 20261021.618
+17: Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1174531Z Image: ubuntu-24.04
+18: Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1175127Z Version: 20261025.353.1
+38: Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.8994074Z Docker daemon API version: '1.48'
+41: Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.9224186Z Docker client API version: '1.48'
+266: Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.9366704Z   python-version: 3.14
+398: Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:03.9760813Z   Downloading pytest-9.1.1-py3-none-any.whl.metadata (7.6 kB)
+486: Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.2350748Z Downloading pytest-9.1.1-py3-none-any.whl (386 kB)
+509: Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:34.3690668Z Successfully installed Pygments-2.20.0 amqp-5.3.1 annotated-doc-0.0.5 annotated-types-0.8.0 anyio-4.14.2 billiard-4.2.4 celery-5.6.3 certifi-2026.7.22 charset-normalizer-3.5.1 click-8.5.0 click-didyoumean-0.3.1 click-plugins-1.1.1.2 click-repl-0.3.0 colorama-0.4.6 contourpy-1.3.3 cycler-0.12.1 fastapi-0.141.1 fonttools-4.63.0 formulaic-1.2.2 h11-0.16.0 idna-3.19 iniconfig-2.3.0 interface_meta-2.0.1 kiwisolver-1.5.1 kombu-5.6.2 matplotlib-3.11.1 narwhals-2.25.0 numpy-2.5.2 packaging-26.3 pandas-3.0.5 patsy-1.0.3 pillow-12.3.0 pluggy-1.6.0 prompt_toolkit-3.0.53 psycopg-3.3.6 psycopg-binary-3.3.6 psycopg2-binary-2.9.13 pydantic-2.13.5 pydantic_core-2.46.5 pyparsing-3.3.2 pytest-9.1.1 python-dateutil-2.9.0.post0 python-dotenv-1.2.3 redis-8.1.0 requests-2.34.2 scipy-1.18.1 seaborn-0.13.2 six-1.17.0 starlette-1.6.0 statsmodels-0.15.0 typing-inspection-0.4.4 typing_extensions-4.16.0 tzdata-2026.3 tzlocal-5.4.4 urllib3-2.7.0 uvicorn-0.52.4 vine-5.1.0 wcwidth-0.8.3 wrapt-2.4.0
+581: Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.7564134Z Resultado da consulta: {'livro_id': 1, 'total': 0, 'disponiveis': 0, 'em_estoque': False}
+601: Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.4185470Z platform linux -- Python 3.14.9, pytest-9.1.1, pluggy-1.6.0
+615: Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.4597826Z ================== 2 passed, 8 deselected, 1 warning in 0.33s ==================
+PS C:\Git\emprestimos-biblioteca> python --version 2>&1 | Out-Host
+Python 3.14.7
+PS C:\Git\emprestimos-biblioteca> python -m pytest --version 2>&1 | Out-Host
+pytest 9.1.1
+PS C:\Git\emprestimos-biblioteca> & $bash --version 2>&1 | Select-Object -First 1 | Out-Host
+GNU bash, version 5.3.15(1)-release (x86_64-pc-cygwin)
+PS C:\Git\emprestimos-biblioteca> [System.Environment]::OSVersion.VersionString | Out-Host
+Microsoft Windows NT 10.0.26300.0
+PS C:\Git\emprestimos-biblioteca> Stop-Transcript
+**********************
+Fim da transcrição do Windows PowerShell
+Hora de término: 20261118100123
+**********************

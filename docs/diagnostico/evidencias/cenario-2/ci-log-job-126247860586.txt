@@ -1,0 +1,756 @@
+Testes de Integração e Cache	UNKNOWN STEP	﻿2026-11-03T22:27:35.1136620Z Current runner version: '2.338.2'
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1163329Z ##[group]Runner Image Provisioner
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1164194Z Hosted Compute Agent
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1164788Z Version: 20261021.618
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1165510Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1166244Z Build Date: 2026-10-21T00:45:21Z
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1167024Z Worker ID: {0479298e-4e6c-4003-afed-a348335a58fe}
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1167774Z Region: centralus
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1168334Z Cloud: Azure
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1168943Z ##[endgroup]
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1170629Z ##[group]Operating System
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1171539Z Ubuntu
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1172147Z 24.04.5
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1172668Z LTS
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1173280Z ##[endgroup]
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1173855Z ##[group]Runner Image
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1174531Z Image: ubuntu-24.04
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1175127Z Version: 20261025.353.1
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1176519Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261025.353/images/ubuntu/Ubuntu2404-Readme.md
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1178121Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261025.353
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1179140Z ##[endgroup]
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1180431Z ##[group]GITHUB_TOKEN Permissions
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1182919Z Contents: read
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1183581Z Metadata: read
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1184349Z Packages: read
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1184962Z ##[endgroup]
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1187110Z Secret source: Actions
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1188160Z Cache mode: write
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1189326Z Prepare workflow directory
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1750809Z Prepare all required actions
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.1823811Z Getting action download info
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.4571718Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.5492208Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.7478252Z Complete job name: Testes de Integração e Cache
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.8122414Z ##[group]Checking docker version
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.8136087Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.8975445Z '1.48'
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.8994074Z Docker daemon API version: '1.48'
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.8994857Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.9202430Z '1.48'
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.9224186Z Docker client API version: '1.48'
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.9230308Z ##[endgroup]
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.9233806Z ##[group]Clean up resources from previous jobs
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.9239217Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=2dcdb7"
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.9410726Z ##[command]/usr/bin/docker network prune --force --filter "label=2dcdb7"
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.9575857Z ##[endgroup]
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.9576468Z ##[group]Create local container network
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:35.9587251Z ##[command]/usr/bin/docker network create --label 2dcdb7 github_network_b946b252b1364bea970f236f93ecfd6b
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.0150633Z a575d3beb8584a648ae4b0c26f657566179e377df1883888647149be862342c5
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.0176843Z ##[endgroup]
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.0202657Z ##[group]Starting postgres service container
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.0225016Z ##[command]/usr/bin/docker pull postgres:15-alpine
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.5528465Z 15-alpine: Pulling from library/postgres
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.6912080Z 7b229517ed22: Pulling fs layer
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.6914085Z d92561188999: Pulling fs layer
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.6915575Z 2426486fff43: Pulling fs layer
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.6917046Z 796aa2ea6e82: Pulling fs layer
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.6918261Z 62e6c0b40dc5: Pulling fs layer
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.6919275Z b45adcefc576: Pulling fs layer
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.6920261Z 5e01b824d667: Pulling fs layer
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.6921106Z f5c2ad449ad4: Pulling fs layer
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.6922192Z 1d71d4420688: Pulling fs layer
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.6923216Z 6544c05d46c0: Pulling fs layer
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.6924254Z 7066f1965fb9: Pulling fs layer
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.6925612Z 5e01b824d667: Waiting
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.6926547Z f5c2ad449ad4: Waiting
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.6927497Z 6544c05d46c0: Waiting
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.6928311Z 7066f1965fb9: Waiting
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.6929235Z 1d71d4420688: Waiting
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.6930167Z 796aa2ea6e82: Waiting
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.6931077Z 62e6c0b40dc5: Waiting
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.6932303Z b45adcefc576: Waiting
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.8562868Z d92561188999: Verifying Checksum
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.8564410Z d92561188999: Download complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.9073946Z 2426486fff43: Verifying Checksum
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.9076429Z 2426486fff43: Download complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.9349079Z 7b229517ed22: Verifying Checksum
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.9352664Z 7b229517ed22: Download complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.9695794Z 796aa2ea6e82: Verifying Checksum
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:36.9699161Z 796aa2ea6e82: Download complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:37.0562480Z 7b229517ed22: Pull complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:37.0719951Z 62e6c0b40dc5: Verifying Checksum
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:37.0721802Z 62e6c0b40dc5: Download complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:37.0988776Z d92561188999: Pull complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:37.1197039Z 5e01b824d667: Verifying Checksum
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:37.1197761Z 5e01b824d667: Download complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:37.1317267Z 2426486fff43: Pull complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:37.1481574Z 796aa2ea6e82: Pull complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:37.1625126Z 62e6c0b40dc5: Pull complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:37.2137969Z f5c2ad449ad4: Verifying Checksum
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:37.2138850Z f5c2ad449ad4: Download complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:37.2771183Z 1d71d4420688: Verifying Checksum
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:37.2773684Z 1d71d4420688: Download complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:37.3289115Z 6544c05d46c0: Verifying Checksum
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:37.3290709Z 6544c05d46c0: Download complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:37.4242345Z 7066f1965fb9: Download complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:37.4507662Z b45adcefc576: Verifying Checksum
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:37.4508194Z b45adcefc576: Download complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:39.9429903Z b45adcefc576: Pull complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:39.9537924Z 5e01b824d667: Pull complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:39.9815582Z f5c2ad449ad4: Pull complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:39.9914679Z 1d71d4420688: Pull complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:40.0033381Z 6544c05d46c0: Pull complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:40.0131887Z 7066f1965fb9: Pull complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:40.0171957Z Digest: sha256:54e0dd8e8cddcdbb9156c2486eed5a43eccb7214d7c6828097d41ce049fb3984
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:40.0193190Z Status: Downloaded newer image for postgres:15-alpine
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:40.0202324Z docker.io/library/postgres:15-alpine
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:40.0271193Z ##[command]/usr/bin/docker create --name c6e85bdcf90a412f9727932ee9de5650_postgres15alpine_2cdc47 --label 2dcdb7 --network github_network_b946b252b1364bea970f236f93ecfd6b --network-alias postgres -p 5432:5432 --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5 -e "POSTGRES_USER=postgres" -e "POSTGRES_PASSWORD=ci_fake_password" -e "POSTGRES_DB=biblioteca" -e GITHUB_ACTIONS=true -e CI=true postgres:15-alpine
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:40.0572879Z bbab0acd96af071140a273445c9ca82f58bde148228b2b725834472f0050e52e
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:40.0604536Z ##[command]/usr/bin/docker start bbab0acd96af071140a273445c9ca82f58bde148228b2b725834472f0050e52e
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:40.2961161Z bbab0acd96af071140a273445c9ca82f58bde148228b2b725834472f0050e52e
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:40.2989086Z ##[command]/usr/bin/docker ps --all --filter id=bbab0acd96af071140a273445c9ca82f58bde148228b2b725834472f0050e52e --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:40.3198240Z bbab0acd96af071140a273445c9ca82f58bde148228b2b725834472f0050e52e Up Less than a second (health: starting)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:40.3223937Z ##[command]/usr/bin/docker port bbab0acd96af071140a273445c9ca82f58bde148228b2b725834472f0050e52e
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:40.3386769Z 5432/tcp -> 0.0.0.0:5432
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:40.3387429Z 5432/tcp -> [::]:5432
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:40.3438328Z ##[endgroup]
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:40.3439652Z ##[group]Starting redis service container
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:40.3441326Z ##[command]/usr/bin/docker pull redis:7-alpine
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:40.8725134Z 7-alpine: Pulling from library/redis
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.0208947Z 759efa4719c9: Pulling fs layer
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.0210095Z a239ec2b8fe1: Pulling fs layer
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.0212273Z cef7ad5a05c6: Pulling fs layer
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.0213328Z 1ea868e596ec: Pulling fs layer
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.0214267Z ae75cb664c8f: Pulling fs layer
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.0215045Z 4f4fb700ef54: Pulling fs layer
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.0215757Z e25d07126ba7: Pulling fs layer
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.0216470Z 1ea868e596ec: Waiting
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.0217599Z ae75cb664c8f: Waiting
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.0218470Z 4f4fb700ef54: Waiting
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.0219138Z e25d07126ba7: Waiting
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.1552302Z a239ec2b8fe1: Verifying Checksum
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.1553328Z a239ec2b8fe1: Download complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.1976443Z cef7ad5a05c6: Verifying Checksum
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.1977622Z cef7ad5a05c6: Download complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.2376016Z 759efa4719c9: Verifying Checksum
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.2377253Z 759efa4719c9: Download complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.3373789Z ae75cb664c8f: Verifying Checksum
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.3377552Z ae75cb664c8f: Download complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.3608701Z 4f4fb700ef54: Verifying Checksum
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.3632101Z 4f4fb700ef54: Download complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.4525334Z 1ea868e596ec: Verifying Checksum
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.4531024Z 1ea868e596ec: Download complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.4742320Z 759efa4719c9: Pull complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.4814227Z e25d07126ba7: Verifying Checksum
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.4822216Z e25d07126ba7: Download complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.5033512Z a239ec2b8fe1: Pull complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.6685258Z cef7ad5a05c6: Pull complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.9083282Z 1ea868e596ec: Pull complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.9178018Z ae75cb664c8f: Pull complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.9256668Z 4f4fb700ef54: Pull complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.9360349Z e25d07126ba7: Pull complete
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.9398841Z Digest: sha256:8da19c7399dca900c6822a1cf30f9d2285585e2c4b457ff4095b0f4500054d3f
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.9410784Z Status: Downloaded newer image for redis:7-alpine
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.9417895Z docker.io/library/redis:7-alpine
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.9442615Z ##[command]/usr/bin/docker create --name e3ae8b8f46684434b0545ac9ea57d5e9_redis7alpine_2a5d30 --label 2dcdb7 --network github_network_b946b252b1364bea970f236f93ecfd6b --network-alias redis -p 6379:6379 --health-cmd "redis-cli ping" --health-interval 10s --health-timeout 5s --health-retries 5 -e GITHUB_ACTIONS=true -e CI=true redis:7-alpine
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.9688614Z 2f69994a4b67484d345e281e5c0ee367b31164a3381cc065b0e174498c43929e
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:41.9705987Z ##[command]/usr/bin/docker start 2f69994a4b67484d345e281e5c0ee367b31164a3381cc065b0e174498c43929e
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:42.1167783Z 2f69994a4b67484d345e281e5c0ee367b31164a3381cc065b0e174498c43929e
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:42.1190261Z ##[command]/usr/bin/docker ps --all --filter id=2f69994a4b67484d345e281e5c0ee367b31164a3381cc065b0e174498c43929e --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:42.1348728Z 2f69994a4b67484d345e281e5c0ee367b31164a3381cc065b0e174498c43929e Up Less than a second (health: starting)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:42.1367658Z ##[command]/usr/bin/docker port 2f69994a4b67484d345e281e5c0ee367b31164a3381cc065b0e174498c43929e
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:42.1508100Z 6379/tcp -> 0.0.0.0:6379
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:42.1508712Z 6379/tcp -> [::]:6379
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:42.1526479Z ##[endgroup]
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:42.1538238Z ##[group]Waiting for all services to be ready
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:42.1552381Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" bbab0acd96af071140a273445c9ca82f58bde148228b2b725834472f0050e52e
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:42.1698583Z starting
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:42.1723735Z postgres service is starting, waiting 2 seconds before checking again.
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:44.1727492Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" bbab0acd96af071140a273445c9ca82f58bde148228b2b725834472f0050e52e
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:44.1879109Z starting
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:44.1897703Z postgres service is starting, waiting 3 seconds before checking again.
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:48.1431789Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" bbab0acd96af071140a273445c9ca82f58bde148228b2b725834472f0050e52e
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:48.1584992Z starting
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:48.1603524Z postgres service is starting, waiting 7 seconds before checking again.
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.6872641Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" bbab0acd96af071140a273445c9ca82f58bde148228b2b725834472f0050e52e
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7027490Z healthy
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7122540Z postgres service is healthy.
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7123428Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 2f69994a4b67484d345e281e5c0ee367b31164a3381cc065b0e174498c43929e
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7273621Z healthy
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7290403Z redis service is healthy.
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7290780Z ##[endgroup]
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7589543Z ##[group]Run actions/checkout@v4
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7590132Z with:
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7590397Z   repository: juliagasparin/emprestimos-biblioteca
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7592981Z   token: ***
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7593191Z   ssh-strict: true
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7593392Z   ssh-user: git
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7593593Z   persist-credentials: true
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7593831Z   clean: true
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7594035Z   sparse-checkout-cone-mode: true
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7594280Z   fetch-depth: 1
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7594468Z   fetch-tags: false
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7594667Z   show-progress: true
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7594863Z   lfs: false
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7595040Z   submodules: false
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7595236Z   set-safe-directory: true
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7595470Z   allow-unsafe-pr-checkout: false
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7595970Z env:
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7596154Z   DB_HOST: localhost
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7596357Z   DB_PORT: 5432
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7596542Z   DB_USER: postgres
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7596801Z   DB_PASSWORD: ci_fake_password
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7597029Z   DB_NAME: biblioteca
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7597222Z   REDIS_HOST: localhost
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7597421Z   REDIS_PORT: 6379
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:55.7597612Z ##[endgroup]
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0402406Z Syncing repository: juliagasparin/emprestimos-biblioteca
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0404368Z ##[group]Getting Git version info
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0405261Z Working directory is '/home/runner/work/emprestimos-biblioteca/emprestimos-biblioteca'
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0406458Z [command]/usr/bin/git version
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0476684Z git version 2.56.0
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0502376Z ##[endgroup]
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0518431Z Temporarily overriding HOME='/home/runner/work/_temp/11dddc2f-d837-43b7-93fb-10c683143881' before making global git config changes
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0519623Z Adding repository directory to the temporary git global config as a safe directory
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0525569Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/emprestimos-biblioteca/emprestimos-biblioteca
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0579983Z Deleting the contents of '/home/runner/work/emprestimos-biblioteca/emprestimos-biblioteca'
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0589191Z ##[group]Initializing the repository
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0590047Z [command]/usr/bin/git init /home/runner/work/emprestimos-biblioteca/emprestimos-biblioteca
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0713339Z hint: Using 'master' as the name for the initial branch. This default branch name
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0714340Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0715146Z hint: to use in all of your new repositories, which will suppress this warning,
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0715597Z hint: call:
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0715817Z hint:
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0716398Z hint: 	git config --global init.defaultBranch <name>
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0717111Z hint:
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0717458Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0718441Z hint: 'development'. The just-created branch can be renamed via this command:
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0718874Z hint:
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0719287Z hint: 	git branch -m <name>
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0719710Z hint:
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0720273Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0722502Z Initialized empty Git repository in /home/runner/work/emprestimos-biblioteca/emprestimos-biblioteca/.git/
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0736055Z [command]/usr/bin/git remote add origin https://github.com/juliagasparin/emprestimos-biblioteca
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0785285Z ##[endgroup]
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0785929Z ##[group]Disabling automatic garbage collection
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0790281Z [command]/usr/bin/git config --local gc.auto 0
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0827767Z ##[endgroup]
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0828760Z ##[group]Setting up auth
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0837304Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.0879795Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.1324341Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.1379715Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.1629482Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.1677156Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.1921737Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.1970852Z ##[endgroup]
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.1971776Z ##[group]Fetching the repository
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.1984954Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c3f2d4d62cc0b0446f22ec54bbf76eb8653b590a:refs/remotes/origin/main
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.8744454Z From https://github.com/juliagasparin/emprestimos-biblioteca
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.8745400Z  * [new ref]         c3f2d4d62cc0b0446f22ec54bbf76eb8653b590a -> origin/main
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.8750466Z ##[endgroup]
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.8750893Z ##[group]Determining the checkout info
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.8753722Z ##[endgroup]
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.8760385Z [command]/usr/bin/git sparse-checkout disable
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.8821105Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.8862359Z ##[group]Checking out the ref
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.8866971Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.8997849Z Switched to a new branch 'main'
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.9005052Z branch 'main' set up to track 'origin/main'.
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.9010614Z ##[endgroup]
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.9063677Z [command]/usr/bin/git log -1 --format=%H
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.9098219Z c3f2d4d62cc0b0446f22ec54bbf76eb8653b590a
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.9366217Z ##[group]Run actions/setup-python@v5
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.9366514Z with:
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.9366704Z   python-version: 3.14
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.9366918Z   check-latest: false
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.9369105Z   token: ***
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.9369311Z   update-environment: true
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.9369547Z   allow-prereleases: false
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.9369765Z   freethreaded: false
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.9369962Z env:
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.9370131Z   DB_HOST: localhost
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.9370324Z   DB_PORT: 5432
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.9370510Z   DB_USER: postgres
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.9370711Z   DB_PASSWORD: ci_fake_password
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.9371134Z   DB_NAME: biblioteca
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.9371338Z   REDIS_HOST: localhost
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.9371900Z   REDIS_PORT: 6379
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:56.9372096Z ##[endgroup]
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:57.0784345Z ##[group]Installed versions
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:57.0875267Z (node:2907) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:57.0876065Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:57.0876732Z Successfully set up CPython (3.14.9)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:57.0877420Z ##[endgroup]
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:57.1039067Z ##[group]Run python -m pip install --upgrade pip
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:57.1039536Z ^[[36;1mpython -m pip install --upgrade pip^[[0m
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:57.1039893Z ^[[36;1mpython -m pip install -r requirements.txt^[[0m
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:57.1040282Z ^[[36;1mpython -m pip install psycopg2-binary requests^[[0m
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:57.1075692Z shell: /usr/bin/bash -e {0}
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:57.1075958Z env:
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:57.1076161Z   DB_HOST: localhost
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:57.1076372Z   DB_PORT: 5432
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:57.1076561Z   DB_USER: postgres
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:57.1076774Z   DB_PASSWORD: ci_fake_password
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:57.1077009Z   DB_NAME: biblioteca
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:57.1077209Z   REDIS_HOST: localhost
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:57.1077410Z   REDIS_PORT: 6379
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:57.1077671Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.9/x64
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:57.1078121Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.9/x64/lib/pkgconfig
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:57.1078587Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:57.1078962Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:57.1079332Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:57.1079733Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.9/x64/lib
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:57.1080058Z ##[endgroup]
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:57.8563491Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.14.9/x64/lib/python3.14/site-packages (26.2.2)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:57.9818542Z Collecting pip
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:58.0568524Z   Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:58.0729495Z Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:58.2414731Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 13.3 MB/s  0:00:00
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:58.2847725Z Installing collected packages: pip
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:58.2852794Z   Attempting uninstall: pip
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:58.2872010Z     Found existing installation: pip 26.2.2
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:58.3475786Z     Uninstalling pip-26.2.2:
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:58.3537065Z       Successfully uninstalled pip-26.2.2
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:59.6467172Z Successfully installed pip-26.3
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.1588187Z Collecting amqp==5.3.1 (from -r requirements.txt (line 1))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.2338452Z   Downloading amqp-5.3.1-py3-none-any.whl.metadata (8.9 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.2579025Z Collecting annotated-doc==0.0.5 (from -r requirements.txt (line 2))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.2720630Z   Downloading annotated_doc-0.0.5-py3-none-any.whl.metadata (6.5 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.3012987Z Collecting annotated-types==0.8.0 (from -r requirements.txt (line 3))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.3147057Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.3564416Z Collecting anyio==4.14.2 (from -r requirements.txt (line 4))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.3696488Z   Downloading anyio-4.14.2-py3-none-any.whl.metadata (4.6 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.4066830Z Collecting billiard==4.2.4 (from -r requirements.txt (line 5))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.4203398Z   Downloading billiard-4.2.4-py3-none-any.whl.metadata (4.8 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.4655144Z Collecting celery==5.6.3 (from -r requirements.txt (line 6))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.4787674Z   Downloading celery-5.6.3-py3-none-any.whl.metadata (23 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.5265172Z Collecting certifi==2026.7.22 (from -r requirements.txt (line 7))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.5397176Z   Downloading certifi-2026.7.22-py3-none-any.whl.metadata (2.5 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.6869536Z Collecting charset-normalizer==3.5.1 (from -r requirements.txt (line 8))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.7008098Z   Downloading charset_normalizer-3.5.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (45 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.7354320Z Collecting click==8.5.0 (from -r requirements.txt (line 9))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.7489326Z   Downloading click-8.5.0-py3-none-any.whl.metadata (2.6 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.7745372Z Collecting click-didyoumean==0.3.1 (from -r requirements.txt (line 10))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.7878713Z   Downloading click_didyoumean-0.3.1-py3-none-any.whl.metadata (3.9 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.8102518Z Collecting click-plugins==1.1.1.2 (from -r requirements.txt (line 11))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.8233164Z   Downloading click_plugins-1.1.1.2-py2.py3-none-any.whl.metadata (6.5 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.8470447Z Collecting click-repl==0.3.0 (from -r requirements.txt (line 12))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.8600341Z   Downloading click_repl-0.3.0-py3-none-any.whl.metadata (3.6 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.8855041Z Collecting colorama==0.4.6 (from -r requirements.txt (line 13))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.8988282Z   Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.9738664Z Collecting contourpy==1.3.3 (from -r requirements.txt (line 14))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:00.9873731Z   Downloading contourpy-1.3.3-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:01.0132426Z Collecting cycler==0.12.1 (from -r requirements.txt (line 15))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:01.0272079Z   Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:01.0792661Z Collecting fastapi==0.141.1 (from -r requirements.txt (line 16))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:01.0929167Z   Downloading fastapi-0.141.1-py3-none-any.whl.metadata (27 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:01.2651076Z Collecting fonttools==4.63.0 (from -r requirements.txt (line 17))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:01.2807059Z   Downloading fonttools-4.63.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (118 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:01.3253483Z Collecting formulaic==1.2.2 (from -r requirements.txt (line 18))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:01.3386737Z   Downloading formulaic-1.2.2-py3-none-any.whl.metadata (7.0 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:01.3622793Z Collecting h11==0.16.0 (from -r requirements.txt (line 19))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:01.3757740Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:01.4007000Z Collecting idna==3.19 (from -r requirements.txt (line 20))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:01.4139613Z   Downloading idna-3.19-py3-none-any.whl.metadata (9.2 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:01.4373690Z Collecting iniconfig==2.3.0 (from -r requirements.txt (line 21))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:01.4505717Z   Downloading iniconfig-2.3.0-py3-none-any.whl.metadata (2.5 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:01.4748759Z Collecting interface_meta==2.0.1 (from -r requirements.txt (line 22))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:01.4881443Z   Downloading interface_meta-2.0.1-py3-none-any.whl.metadata (6.4 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:01.5672227Z Collecting kiwisolver==1.5.1 (from -r requirements.txt (line 23))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:01.5807635Z   Downloading kiwisolver-1.5.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:01.6153124Z Collecting kombu==5.6.2 (from -r requirements.txt (line 24))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:01.6285203Z   Downloading kombu-5.6.2-py3-none-any.whl.metadata (3.5 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:01.7844289Z Collecting matplotlib==3.11.1 (from -r requirements.txt (line 25))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:01.7988572Z   Downloading matplotlib-3.11.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (80 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:01.8509150Z Collecting narwhals==2.25.0 (from -r requirements.txt (line 26))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:01.8659711Z   Downloading narwhals-2.25.0-py3-none-any.whl.metadata (15 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:02.0911004Z Collecting numpy==2.5.2 (from -r requirements.txt (line 27))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:02.1084429Z   Downloading numpy-2.5.2-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:02.1329733Z Collecting packaging==26.3 (from -r requirements.txt (line 28))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:02.1468823Z   Downloading packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:02.2895491Z Collecting pandas==3.0.5 (from -r requirements.txt (line 29))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:02.3035261Z   Downloading pandas-3.0.5-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (79 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:02.3469877Z Collecting patsy==1.0.3 (from -r requirements.txt (line 30))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:02.3604396Z   Downloading patsy-1.0.3-py2.py3-none-any.whl.metadata (3.7 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:02.5393535Z Collecting pillow==12.3.0 (from -r requirements.txt (line 31))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:02.5526246Z   Downloading pillow-12.3.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:02.5777487Z Collecting pluggy==1.6.0 (from -r requirements.txt (line 32))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:02.5910375Z   Downloading pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:02.6260492Z Collecting prompt_toolkit==3.0.53 (from -r requirements.txt (line 33))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:02.6392992Z   Downloading prompt_toolkit-3.0.53-py3-none-any.whl.metadata (6.4 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:02.6954869Z Collecting psycopg==3.3.6 (from -r requirements.txt (line 34))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:02.7086583Z   Downloading psycopg-3.3.6-py3-none-any.whl.metadata (4.4 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:02.8728851Z Collecting psycopg-binary==3.3.6 (from -r requirements.txt (line 35))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:02.8869777Z   Downloading psycopg_binary-3.3.6-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:02.9609450Z Collecting psycopg2-binary==2.9.13 (from -r requirements.txt (line 36))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:02.9745951Z   Downloading psycopg2_binary-2.9.13-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:03.0910680Z Collecting pydantic==2.13.5 (from -r requirements.txt (line 37))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:03.1047544Z   Downloading pydantic-2.13.5-py3-none-any.whl.metadata (110 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:03.8216278Z Collecting pydantic_core==2.46.5 (from -r requirements.txt (line 38))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:03.8352284Z   Downloading pydantic_core-2.46.5-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.6 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:03.8660540Z Collecting Pygments==2.20.0 (from -r requirements.txt (line 39))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:03.8793815Z   Downloading pygments-2.20.0-py3-none-any.whl.metadata (2.5 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:03.9123574Z Collecting pyparsing==3.3.2 (from -r requirements.txt (line 40))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:03.9259631Z   Downloading pyparsing-3.3.2-py3-none-any.whl.metadata (5.8 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:03.9627157Z Collecting pytest==9.1.1 (from -r requirements.txt (line 41))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:03.9760813Z   Downloading pytest-9.1.1-py3-none-any.whl.metadata (7.6 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.0017576Z Collecting python-dateutil==2.9.0.post0 (from -r requirements.txt (line 42))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.0150797Z   Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.0426062Z Collecting python-dotenv==1.2.3 (from -r requirements.txt (line 43))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.0565621Z   Downloading python_dotenv-1.2.3-py3-none-any.whl.metadata (29 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.0962033Z Collecting redis==8.1.0 (from -r requirements.txt (line 44))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.1102314Z   Downloading redis-8.1.0-py3-none-any.whl.metadata (16 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.1439272Z Collecting requests==2.34.2 (from -r requirements.txt (line 45))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.1573015Z   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.2980745Z Collecting scipy==1.18.1 (from -r requirements.txt (line 46))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.3117361Z   Downloading scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.3430573Z Collecting seaborn==0.13.2 (from -r requirements.txt (line 47))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.3563755Z   Downloading seaborn-0.13.2-py3-none-any.whl.metadata (5.4 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.3830067Z Collecting six==1.17.0 (from -r requirements.txt (line 48))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.3965338Z   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.4308236Z Collecting starlette==1.6.0 (from -r requirements.txt (line 49))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.4444260Z   Downloading starlette-1.6.0-py3-none-any.whl.metadata (6.4 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.5028351Z Collecting statsmodels==0.15.0 (from -r requirements.txt (line 50))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.5181084Z   Downloading statsmodels-0.15.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.6 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.5434868Z Collecting typing-inspection==0.4.4 (from -r requirements.txt (line 51))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.5569947Z   Downloading typing_inspection-0.4.4-py3-none-any.whl.metadata (2.6 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.5836753Z Collecting typing_extensions==4.16.0 (from -r requirements.txt (line 52))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.5974160Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.6224178Z Collecting tzdata==2026.3 (from -r requirements.txt (line 53))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.6357306Z   Downloading tzdata-2026.3-py2.py3-none-any.whl.metadata (1.4 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.6605142Z Collecting tzlocal==5.4.4 (from -r requirements.txt (line 54))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.6740264Z   Downloading tzlocal-5.4.4-py3-none-any.whl.metadata (7.7 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.7050042Z Collecting urllib3==2.7.0 (from -r requirements.txt (line 55))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.7185471Z   Downloading urllib3-2.7.0-py3-none-any.whl.metadata (6.9 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.7542066Z Collecting uvicorn==0.52.4 (from -r requirements.txt (line 56))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.7676758Z   Downloading uvicorn-0.52.4-py3-none-any.whl.metadata (6.6 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.7919874Z Collecting vine==5.1.0 (from -r requirements.txt (line 57))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.8051215Z   Downloading vine-5.1.0-py3-none-any.whl.metadata (2.7 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.8356494Z Collecting wcwidth==0.8.3 (from -r requirements.txt (line 58))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:04.8488336Z   Downloading wcwidth-0.8.3-py3-none-any.whl.metadata (43 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.2296475Z Collecting wrapt==2.4.0 (from -r requirements.txt (line 59))
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.2440437Z   Downloading wrapt-2.4.0-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.4 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.3290686Z Downloading amqp-5.3.1-py3-none-any.whl (50 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.3444337Z Downloading vine-5.1.0-py3-none-any.whl (9.6 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.3594987Z Downloading annotated_doc-0.0.5-py3-none-any.whl (5.3 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.3744748Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.3900175Z Downloading anyio-4.14.2-py3-none-any.whl (125 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.4064792Z Downloading billiard-4.2.4-py3-none-any.whl (87 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.4220514Z Downloading celery-5.6.3-py3-none-any.whl (451 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.4507888Z Downloading click-8.5.0-py3-none-any.whl (125 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.4669946Z Downloading certifi-2026.7.22-py3-none-any.whl (136 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.4826912Z Downloading charset_normalizer-3.5.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (251 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.5027088Z Downloading click_didyoumean-0.3.1-py3-none-any.whl (3.6 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.5178731Z Downloading click_plugins-1.1.1.2-py2.py3-none-any.whl (11 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.5333513Z Downloading click_repl-0.3.0-py3-none-any.whl (10 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.5483548Z Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.5633935Z Downloading contourpy-1.3.3-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (363 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.5809659Z Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.5971808Z Downloading fastapi-0.141.1-py3-none-any.whl (131 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.6126023Z Downloading fonttools-4.63.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.9 MB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.6532779Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 133.2 MB/s  0:00:00
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.6668703Z Downloading formulaic-1.2.2-py3-none-any.whl (118 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.6824971Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.6979918Z Downloading idna-3.19-py3-none-any.whl (68 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.7133552Z Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.7284605Z Downloading interface_meta-2.0.1-py3-none-any.whl (15 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.7438591Z Downloading kiwisolver-1.5.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.7517978Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 248.1 MB/s  0:00:00
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.7649293Z Downloading kombu-5.6.2-py3-none-any.whl (214 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.7809804Z Downloading matplotlib-3.11.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (11.1 MB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.8223761Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.1/11.1 MB 280.5 MB/s  0:00:00
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.8360761Z Downloading narwhals-2.25.0-py3-none-any.whl (467 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.8528067Z Downloading numpy-2.5.2-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.7 MB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.9074977Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.7/16.7 MB 317.7 MB/s  0:00:00
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.9212474Z Downloading packaging-26.3-py3-none-any.whl (129 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.9374770Z Downloading pandas-3.0.5-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (11.0 MB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.9774306Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.0/11.0 MB 289.1 MB/s  0:00:00
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:05.9909924Z Downloading patsy-1.0.3-py2.py3-none-any.whl (233 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.0089032Z Downloading pillow-12.3.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.9 MB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.0329069Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 315.7 MB/s  0:00:00
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.0464116Z Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.0622119Z Downloading prompt_toolkit-3.0.53-py3-none-any.whl (392 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.0784192Z Downloading psycopg-3.3.6-py3-none-any.whl (215 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.0977679Z Downloading psycopg_binary-3.3.6-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.2 MB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.1157728Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.2/5.2 MB 325.6 MB/s  0:00:00
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.1298930Z Downloading psycopg2_binary-2.9.13-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.1442071Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 334.2 MB/s  0:00:00
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.1577134Z Downloading pydantic-2.13.5-py3-none-any.whl (472 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.1740069Z Downloading pydantic_core-2.46.5-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.1852333Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 202.1 MB/s  0:00:00
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.1996437Z Downloading pygments-2.20.0-py3-none-any.whl (1.2 MB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.2062923Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 224.2 MB/s  0:00:00
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.2195910Z Downloading pyparsing-3.3.2-py3-none-any.whl (122 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.2350748Z Downloading pytest-9.1.1-py3-none-any.whl (386 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.2511328Z Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.2669113Z Downloading python_dotenv-1.2.3-py3-none-any.whl (22 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.2824449Z Downloading redis-8.1.0-py3-none-any.whl (560 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.2872436Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 560.6/560.6 kB 118.3 MB/s  0:00:00
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.3004803Z Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.3158603Z Downloading urllib3-2.7.0-py3-none-any.whl (131 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.3320837Z Downloading scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.4535018Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 296.1 MB/s  0:00:00
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.4672773Z Downloading seaborn-0.13.2-py3-none-any.whl (294 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.4833245Z Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.4987256Z Downloading starlette-1.6.0-py3-none-any.whl (75 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.5142335Z Downloading statsmodels-0.15.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (12.1 MB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.5696806Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.1/12.1 MB 223.1 MB/s  0:00:00
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.5830774Z Downloading typing_inspection-0.4.4-py3-none-any.whl (14 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.5987049Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.6145601Z Downloading tzdata-2026.3-py2.py3-none-any.whl (348 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.6306886Z Downloading tzlocal-5.4.4-py3-none-any.whl (18 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.6459820Z Downloading uvicorn-0.52.4-py3-none-any.whl (79 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.6615101Z Downloading wcwidth-0.8.3-py3-none-any.whl (331 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:06.6779628Z Downloading wrapt-2.4.0-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (228 kB)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:07.1520603Z Installing collected packages: wrapt, wcwidth, vine, urllib3, tzlocal, tzdata, typing_extensions, six, redis, python-dotenv, pyparsing, Pygments, psycopg2-binary, psycopg-binary, psycopg, pluggy, pillow, packaging, numpy, narwhals, kiwisolver, interface_meta, iniconfig, idna, h11, fonttools, cycler, colorama, click, charset-normalizer, certifi, billiard, annotated-types, annotated-doc, uvicorn, typing-inspection, scipy, requests, python-dateutil, pytest, pydantic_core, prompt_toolkit, patsy, contourpy, click-plugins, click-didyoumean, anyio, amqp, starlette, pydantic, pandas, matplotlib, kombu, click-repl, seaborn, formulaic, fastapi, celery, statsmodels
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:34.3633285Z 
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:34.3690668Z Successfully installed Pygments-2.20.0 amqp-5.3.1 annotated-doc-0.0.5 annotated-types-0.8.0 anyio-4.14.2 billiard-4.2.4 celery-5.6.3 certifi-2026.7.22 charset-normalizer-3.5.1 click-8.5.0 click-didyoumean-0.3.1 click-plugins-1.1.1.2 click-repl-0.3.0 colorama-0.4.6 contourpy-1.3.3 cycler-0.12.1 fastapi-0.141.1 fonttools-4.63.0 formulaic-1.2.2 h11-0.16.0 idna-3.19 iniconfig-2.3.0 interface_meta-2.0.1 kiwisolver-1.5.1 kombu-5.6.2 matplotlib-3.11.1 narwhals-2.25.0 numpy-2.5.2 packaging-26.3 pandas-3.0.5 patsy-1.0.3 pillow-12.3.0 pluggy-1.6.0 prompt_toolkit-3.0.53 psycopg-3.3.6 psycopg-binary-3.3.6 psycopg2-binary-2.9.13 pydantic-2.13.5 pydantic_core-2.46.5 pyparsing-3.3.2 pytest-9.1.1 python-dateutil-2.9.0.post0 python-dotenv-1.2.3 redis-8.1.0 requests-2.34.2 scipy-1.18.1 seaborn-0.13.2 six-1.17.0 starlette-1.6.0 statsmodels-0.15.0 typing-inspection-0.4.4 typing_extensions-4.16.0 tzdata-2026.3 tzlocal-5.4.4 urllib3-2.7.0 uvicorn-0.52.4 vine-5.1.0 wcwidth-0.8.3 wrapt-2.4.0
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:34.9480418Z Requirement already satisfied: psycopg2-binary in /opt/hostedtoolcache/Python/3.14.9/x64/lib/python3.14/site-packages (2.9.13)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:34.9485243Z Requirement already satisfied: requests in /opt/hostedtoolcache/Python/3.14.9/x64/lib/python3.14/site-packages (2.34.2)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:34.9505461Z Requirement already satisfied: charset_normalizer<4,>=2 in /opt/hostedtoolcache/Python/3.14.9/x64/lib/python3.14/site-packages (from requests) (3.5.1)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:34.9510737Z Requirement already satisfied: idna<4,>=2.5 in /opt/hostedtoolcache/Python/3.14.9/x64/lib/python3.14/site-packages (from requests) (3.19)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:34.9516416Z Requirement already satisfied: urllib3<3,>=1.26 in /opt/hostedtoolcache/Python/3.14.9/x64/lib/python3.14/site-packages (from requests) (2.7.0)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:34.9521908Z Requirement already satisfied: certifi>=2023.5.7 in /opt/hostedtoolcache/Python/3.14.9/x64/lib/python3.14/site-packages (from requests) (2026.7.22)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.0986327Z ##[group]Run python -c "
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.0986644Z ^[[36;1mpython -c "^[[0m
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.0986875Z ^[[36;1mimport time, psycopg2^[[0m
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.0987120Z ^[[36;1mfor i in range(15):^[[0m
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.0987345Z ^[[36;1m    try:^[[0m
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.0987847Z ^[[36;1m        conn = psycopg2.connect(host='localhost', database='biblioteca', user='postgres', password='ci_fake_password')^[[0m
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.0988427Z ^[[36;1m        conn.close()^[[0m
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.0988688Z ^[[36;1m        print('Banco pronto!')^[[0m
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.0988952Z ^[[36;1m        break^[[0m
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.0989179Z ^[[36;1m    except Exception as e:^[[0m
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.0989464Z ^[[36;1m        print('Aguardando banco...', e)^[[0m
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.0989755Z ^[[36;1m        time.sleep(2)^[[0m
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.0989983Z ^[[36;1m"^[[0m
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.0990381Z ^[[36;1mPGPASSWORD="$DB_PASSWORD" psql -h localhost -U "$DB_USER" -d "$DB_NAME" -f biblioteca_schema.sql^[[0m
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.1012271Z shell: /usr/bin/bash -e {0}
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.1012532Z env:
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.1012716Z   DB_HOST: localhost
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.1012934Z   DB_PORT: 5432
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.1013133Z   DB_USER: postgres
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.1013360Z   DB_PASSWORD: ci_fake_password
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.1013602Z   DB_NAME: biblioteca
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.1013813Z   REDIS_HOST: localhost
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.1014019Z   REDIS_PORT: 6379
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.1014291Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.9/x64
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.1014721Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.9/x64/lib/pkgconfig
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.1015136Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.1015529Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.1015945Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.1016321Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.9/x64/lib
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.1016636Z ##[endgroup]
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.1608498Z Banco pronto!
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.2899266Z CREATE TABLE
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.2950244Z CREATE TABLE
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3001387Z CREATE TABLE
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3064190Z CREATE TABLE
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3176043Z CREATE TABLE
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3249725Z CREATE TABLE
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3275660Z CREATE INDEX
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3383444Z CREATE TABLE
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3403557Z CREATE INDEX
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3422983Z CREATE INDEX
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3440740Z CREATE INDEX
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3458113Z CREATE INDEX
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3517685Z ##[group]Run python main.py &
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3518001Z ^[[36;1mpython main.py &^[[0m
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3518237Z ^[[36;1mfor i in {1..15}; do^[[0m
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3518528Z ^[[36;1m  curl -sf http://127.0.0.1:8001/ && break^[[0m
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3518829Z ^[[36;1m  sleep 1^[[0m
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3519019Z ^[[36;1mdone^[[0m
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3540526Z shell: /usr/bin/bash -e {0}
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3540778Z env:
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3540962Z   DB_HOST: localhost
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3541180Z   DB_PORT: 5432
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3541642Z   DB_USER: postgres
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3541864Z   DB_PASSWORD: ci_fake_password
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3542099Z   DB_NAME: biblioteca
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3542305Z   REDIS_HOST: localhost
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3542507Z   REDIS_PORT: 6379
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3542770Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.9/x64
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3543410Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.9/x64/lib/pkgconfig
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3543864Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3544233Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3544595Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3544964Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.9/x64/lib
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.3545277Z ##[endgroup]
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.7564134Z Resultado da consulta: {'livro_id': 1, 'total': 0, 'disponiveis': 0, 'em_estoque': False}
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:50.4831651Z ##[group]Run pytest -m integracao
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:50.4832205Z ^[[36;1mpytest -m integracao^[[0m
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:50.4854003Z shell: /usr/bin/bash -e {0}
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:50.4854256Z env:
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:50.4854440Z   DB_HOST: localhost
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:50.4854653Z   DB_PORT: 5432
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:50.4854851Z   DB_USER: postgres
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:50.4855076Z   DB_PASSWORD: ci_fake_password
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:50.4855320Z   DB_NAME: biblioteca
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:50.4855530Z   REDIS_HOST: localhost
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:50.4855732Z   REDIS_PORT: 6379
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:50.4856001Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.9/x64
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:50.4856426Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.9/x64/lib/pkgconfig
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:50.4856858Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:50.4857229Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:50.4857594Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:50.4858006Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.9/x64/lib
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:50.4858319Z ##[endgroup]
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.4184485Z ============================= test session starts ==============================
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.4185470Z platform linux -- Python 3.14.9, pytest-9.1.1, pluggy-1.6.0
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.4186540Z rootdir: /home/runner/work/emprestimos-biblioteca/emprestimos-biblioteca/arquitetura
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.4187508Z configfile: pytest.ini
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.4188032Z plugins: anyio-4.14.2
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.4188625Z collected 10 items / 8 deselected / 2 selected
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.4189176Z 
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.4590398Z teste/teste_integracao_prazo_remoto.py ..                                [100%]
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.4590976Z 
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.4591205Z =============================== warnings summary ===============================
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.4592378Z ../../../../../../opt/hostedtoolcache/Python/3.14.9/x64/lib/python3.14/site-packages/_pytest/config/__init__.py:1624
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.4594441Z   /opt/hostedtoolcache/Python/3.14.9/x64/lib/python3.14/site-packages/_pytest/config/__init__.py:1624: PytestConfigWarning: No files were found in testpaths; consider removing or adjusting your testpaths configuration. Searching recursively from the current directory instead.
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.4596398Z     self.args, self.args_source = self._decide_args(
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.4596770Z 
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.4597106Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.4597826Z ================== 2 passed, 8 deselected, 1 warning in 0.33s ==================
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.5459921Z ##[group]Run python testar_cache_fluxo.py
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.5460270Z ^[[36;1mpython testar_cache_fluxo.py^[[0m
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.5480761Z shell: /usr/bin/bash -e {0}
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.5481000Z env:
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.5481189Z   DB_HOST: localhost
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.5481696Z   DB_PORT: 5432
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.5481890Z   DB_USER: postgres
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.5482101Z   DB_PASSWORD: ci_fake_password
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.5482331Z   DB_NAME: biblioteca
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.5482526Z   REDIS_HOST: localhost
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.5482724Z   REDIS_PORT: 6379
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.5482986Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.9/x64
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.5483407Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.9/x64/lib/pkgconfig
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.5484043Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.5484405Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.5484831Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.9/x64
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.5485209Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.9/x64/lib
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.5485525Z ##[endgroup]
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.7774985Z --- INICIANDO TESTE MANUAL DE CACHE E INVALIDAÇÃO ---
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.7775967Z 
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.7776656Z [1] Realizando 1ª consulta (Deve ir ao Banco):
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.7777308Z Resultado: {'livro_id': 1, 'total': 0, 'disponiveis': 0, 'em_estoque': False}
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.7777886Z Tempo decorrido: 0.0017s
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.7778121Z 
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.7778452Z [2] Realizando 2ª consulta seguida (Deve vir do Cache Redis):
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.7779114Z Resultado: {'livro_id': 1, 'total': 0, 'disponiveis': 0, 'em_estoque': False}
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.7779717Z Tempo decorrido: 0.0002s
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.7779942Z 
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.7780084Z [3] Invalidando o cache do livro...
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.7780478Z Cache invalidado com sucesso!
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.7780702Z 
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.7781165Z [4] Realizando consulta após invalidação (Deve ir ao Banco novamente):
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.7782151Z Resultado: {'livro_id': 1, 'total': 0, 'disponiveis': 0, 'em_estoque': False}
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.7782712Z Tempo decorrido: 0.0050s
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.7783001Z 
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.7783215Z --- TESTE CONCLUÍDO COM SUCESSO ---
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.8332254Z Post job cleanup.
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.9578231Z (node:3279) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.9579162Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:51.9790734Z Post job cleanup.
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.0761569Z [command]/usr/bin/git version
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.0812443Z git version 2.56.0
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.0859730Z Temporarily overriding HOME='/home/runner/work/_temp/e056521e-6bf8-472e-a1dd-7115e0e4abec' before making global git config changes
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.0860831Z Adding repository directory to the temporary git global config as a safe directory
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.0866835Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/emprestimos-biblioteca/emprestimos-biblioteca
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.0914948Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.0956476Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.1244422Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.1292228Z http.https://github.com/.extraheader
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.1301927Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.1345689Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.1635293Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.1690003Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2107353Z Print service container logs: c6e85bdcf90a412f9727932ee9de5650_postgres15alpine_2cdc47
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2112571Z ##[command]/usr/bin/docker logs --details bbab0acd96af071140a273445c9ca82f58bde148228b2b725834472f0050e52e
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2272382Z  The files belonging to this database system will be owned by user "postgres".
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2273514Z  This user must also own the server process.
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2274372Z  
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2274840Z  The database cluster will be initialized with locale "en_US.utf8".
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2275491Z  The default database encoding has accordingly been set to "UTF8".
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2275947Z  The default text search configuration will be set to "english".
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2276295Z  
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2276491Z  Data page checksums are disabled.
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2276740Z  
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2277048Z  fixing permissions on existing directory /var/lib/postgresql/data ... ok
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2277539Z  creating subdirectories ... ok
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2277880Z  selecting dynamic shared memory implementation ... posix
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2278256Z  selecting default max_connections ... 100
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2278566Z  selecting default shared_buffers ... 128MB
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2278864Z  selecting default time zone ... UTC
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2279149Z  creating configuration files ... ok
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2279427Z  running bootstrap script ... ok
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2279725Z  performing post-bootstrap initialization ... ok
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2280048Z  syncing data to disk ... ok
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2280268Z  
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2281792Z  sh: locale: not found
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2282379Z  2026-11-03 22:27:40.751 UTC [35] WARNING:  no usable system locales were found
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2283021Z  initdb: warning: enabling "trust" authentication for local connections
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2283766Z  initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2284701Z  2026-11-03 22:27:41.832 UTC [1] LOG:  starting PostgreSQL 15.19 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2285380Z  2026-11-03 22:27:41.832 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2285861Z  2026-11-03 22:27:41.832 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2286391Z  2026-11-03 22:27:41.833 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2286972Z  2026-11-03 22:27:41.836 UTC [57] LOG:  database system was shut down at 2026-11-03 22:27:41 UTC
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2287503Z  2026-11-03 22:27:41.843 UTC [1] LOG:  database system is ready to accept connections
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2287947Z  2026-11-03 22:27:50.342 UTC [68] FATAL:  role "root" does not exist
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2288842Z  2026-11-03 22:28:00.384 UTC [75] FATAL:  role "root" does not exist
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2289538Z  2026-11-03 22:28:10.433 UTC [82] FATAL:  role "root" does not exist
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2290424Z  2026-11-03 22:28:20.475 UTC [91] FATAL:  role "root" does not exist
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2290909Z  2026-11-03 22:28:30.516 UTC [98] FATAL:  role "root" does not exist
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2291301Z  2026-11-03 22:28:40.559 UTC [108] FATAL:  role "root" does not exist
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2292002Z  2026-11-03 22:28:50.602 UTC [116] FATAL:  role "root" does not exist
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2292330Z  
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2292558Z  Success. You can now start the database server using:
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2293110Z  
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2293422Z      pg_ctl -D /var/lib/postgresql/data -l logfile start
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2293724Z  
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2294431Z  waiting for server to start....2026-11-03 22:27:41.525 UTC [41] LOG:  starting PostgreSQL 15.19 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2295501Z  2026-11-03 22:27:41.526 UTC [41] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2296078Z  2026-11-03 22:27:41.529 UTC [44] LOG:  database system was shut down at 2026-11-03 22:27:41 UTC
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2296588Z  2026-11-03 22:27:41.535 UTC [41] LOG:  database system is ready to accept connections
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2296952Z   done
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2297125Z  server started
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2297321Z  CREATE DATABASE
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2297503Z  
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2297829Z  
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2298140Z  /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2298533Z  
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2298886Z  waiting for server to shut down...2026-11-03 22:27:41.702 UTC [41] LOG:  received fast shutdown request
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2299444Z  .2026-11-03 22:27:41.703 UTC [41] LOG:  aborting any active transactions
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2300032Z  2026-11-03 22:27:41.706 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2300580Z  2026-11-03 22:27:41.709 UTC [42] LOG:  shutting down
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2300970Z  2026-11-03 22:27:41.710 UTC [42] LOG:  checkpoint starting: shutdown immediate
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2302238Z  2026-11-03 22:27:41.729 UTC [42] LOG:  checkpoint complete: wrote 922 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.016 s, sync=0.002 s, total=0.021 s; sync files=301, longest=0.001 s, average=0.001 s; distance=4249 kB, estimate=4249 kB
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2303244Z  2026-11-03 22:27:41.740 UTC [41] LOG:  database system is shut down
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2303580Z   done
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2303774Z  server stopped
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2303965Z  
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2304222Z  PostgreSQL init process complete; ready for start up.
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2304534Z  
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2310290Z Stop and remove container: c6e85bdcf90a412f9727932ee9de5650_postgres15alpine_2cdc47
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.2316140Z ##[command]/usr/bin/docker rm --force bbab0acd96af071140a273445c9ca82f58bde148228b2b725834472f0050e52e
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.6900397Z bbab0acd96af071140a273445c9ca82f58bde148228b2b725834472f0050e52e
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.6927556Z Print service container logs: e3ae8b8f46684434b0545ac9ea57d5e9_redis7alpine_2a5d30
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.6928760Z ##[command]/usr/bin/docker logs --details 2f69994a4b67484d345e281e5c0ee367b31164a3381cc065b0e174498c43929e
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.7079733Z  1:C 03 Nov 2026 22:27:42.123 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.7081948Z  1:C 03 Nov 2026 22:27:42.123 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.7082527Z  1:C 03 Nov 2026 22:27:42.123 * Redis version=7.4.12, bits=64, commit=00000000, modified=0, pid=1, just started
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.7083382Z  1:C 03 Nov 2026 22:27:42.123 # Warning: no config file specified, using the default config. In order to specify a config file use redis-server /path/to/redis.conf
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.7084108Z  1:M 03 Nov 2026 22:27:42.123 * monotonic clock: POSIX clock_gettime
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.7084502Z  1:M 03 Nov 2026 22:27:42.124 * Running mode=standalone, port=6379.
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.7084855Z  1:M 03 Nov 2026 22:27:42.124 * Server initialized
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.7085204Z  1:M 03 Nov 2026 22:27:42.124 * Ready to accept connections tcp
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.7094487Z Stop and remove container: e3ae8b8f46684434b0545ac9ea57d5e9_redis7alpine_2a5d30
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.7095280Z ##[command]/usr/bin/docker rm --force 2f69994a4b67484d345e281e5c0ee367b31164a3381cc065b0e174498c43929e
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.8280007Z 2f69994a4b67484d345e281e5c0ee367b31164a3381cc065b0e174498c43929e
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.8322123Z Remove container network: github_network_b946b252b1364bea970f236f93ecfd6b
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.8328552Z ##[command]/usr/bin/docker network rm github_network_b946b252b1364bea970f236f93ecfd6b
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.9279462Z github_network_b946b252b1364bea970f236f93ecfd6b
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.9361822Z Cleaning up orphan processes
+Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:52.9775365Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

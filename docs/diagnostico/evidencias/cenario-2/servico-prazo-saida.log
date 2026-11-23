@@ -1,0 +1,4 @@
+INFO:     127.0.0.1:50231 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50232 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50233 - "POST /calcular-prazo HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50234 - "POST /calcular-prazo HTTP/1.1" 200 OK
