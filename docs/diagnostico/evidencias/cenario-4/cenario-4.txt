@@ -1,0 +1,2374 @@
+﻿**********************
+Início da transcrição do Windows PowerShell
+Hora de início: 20261125095055
+Nome de Usuário: DESKTOP-G6SH7L9\julia
+Executar como Usuário: DESKTOP-G6SH7L9\julia
+Nome da Configuração: 
+Computador: DESKTOP-G6SH7L9 (Microsoft Windows NT 10.0.26300.0)
+Aplicativo Host: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+ID do Processo: 7164
+PSVersion: 5.1.26100.10068
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10068
+BuildVersion: 10.0.26100.10068
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcrição iniciada, o arquivo de saída é C:\Git\emprestimos-biblioteca\docs\diagnostico\evidencias\cenario-4\cenario-4.txt
+PS C:\Git\emprestimos-biblioteca> Start-Transcript -Append -Path C:\Git\emprestimos-biblioteca\docs\diagnostico\evidencias\cenario-4\cenario-4.txt
+Transcrição iniciada, o arquivo de saída é C:\Git\emprestimos-biblioteca\docs\diagnostico\evidencias\cenario-4\cenario-4.txt
+PS C:\Git\emprestimos-biblioteca> # Bloco 1 - Preparação
+PS C:\Git\emprestimos-biblioteca> # Estado inicial (guardado em $statusInicial)
+PS C:\Git\emprestimos-biblioteca> Get-Date | Out-Host
+
+quarta-feira, 25 de novembro de 2026 09:51:16
+
+
+PS C:\Git\emprestimos-biblioteca> git branch --show-current 2>&1 | Out-Host
+docs/diagnostico
+PS C:\Git\emprestimos-biblioteca> git rev-parse HEAD 2>&1 | Out-Host
+3cc6b971376b6f276c805a06315b5207dc1e43dc
+PS C:\Git\emprestimos-biblioteca> $statusInicial = git status --short 2>&1
+PS C:\Git\emprestimos-biblioteca> $statusInicial | Out-Host
+ M arquitetura/aplicacao/__pycache__/devolver_exemplar.cpython-314.pyc
+ M arquitetura/aplicacao/__pycache__/expirar_reservas_pendentes.cpython-314.pyc
+ M docs/diagnostico/evidencias/cenario-3/cenario-3-diagnostico.md
+?? docs/diagnostico/evidencias/cenario-4/
+PS C:\Git\emprestimos-biblioteca> # Limpa registro de worktree sem pasta e confere o commit
+PS C:\Git\emprestimos-biblioteca> git worktree prune 2>&1 | Out-Host
+PS C:\Git\emprestimos-biblioteca> git worktree list 2>&1 | Out-Host
+C:/Git/emprestimos-biblioteca 3cc6b97 [docs/diagnostico]
+PS C:\Git\emprestimos-biblioteca> git log -1 --format="%H %ad %s" --date=iso faab52a 2>&1 | Out-Host
+faab52a93aedd6db3e467420698592b458f4e3a1 2026-08-13 10:27:07 -0300 Atualiza README com progresso da Etapa 3/4
+PS C:\Git\emprestimos-biblioteca> # Decisão: worktree fora do repo, porque a pasta de trabalho tem mudanças pendentes
+PS C:\Git\emprestimos-biblioteca> "DECISÃO: worktree em C:\Git\wt-faab52a (fora do repo); checkout direto alteraria a pasta de trabalho com mudanças pendentes" | Out-Host
+DECISÃO: worktree em C:\Git\wt-faab52a (fora do repo); checkout direto alteraria a pasta de trabalho com mudanças pendentes
+PS C:\Git\emprestimos-biblioteca> Test-Path C:\Git\wt-faab52a | Out-Host
+False
+PS C:\Git\emprestimos-biblioteca> git worktree add --detach C:\Git\wt-faab52a faab52a 2>&1 | ForEach-Object { "$_" } | Out-Host
+Preparing worktree (detached HEAD faab52a)
+HEAD is now at faab52a Atualiza README com progresso da Etapa 3/4
+PS C:\Git\emprestimos-biblioteca> git worktree list 2>&1 | Out-Host
+C:/Git/emprestimos-biblioteca 3cc6b97 [docs/diagnostico]
+C:/Git/wt-faab52a             faab52a (detached HEAD)
+PS C:\Git\emprestimos-biblioteca> git -C C:\Git\wt-faab52a rev-parse HEAD 2>&1 | Out-Host
+faab52a93aedd6db3e467420698592b458f4e3a1
+PS C:\Git\emprestimos-biblioteca> # Bloco 2 - Commit faab52a e README desse commit
+PS C:\Git\emprestimos-biblioteca> git log -1 --format="%H%n%an%n%ad%n%s%n%b" --date=iso faab52a 2>&1 | Out-Host
+faab52a93aedd6db3e467420698592b458f4e3a1
+Julia Gasparin
+2026-08-13 10:27:07 -0300
+Atualiza README com progresso da Etapa 3/4
+
+PS C:\Git\emprestimos-biblioteca> git diff-tree --no-commit-id --name-status -r faab52a 2>&1 | Out-Host
+M	README.md
+A	arquitetura/aplicacao/__pycache__/__init__.cpython-314.pyc
+A	arquitetura/aplicacao/__pycache__/criar_emprestimo.cpython-314.pyc
+M	arquitetura/aplicacao/criar_emprestimo.py
+A	arquitetura/dominio/__pycache__/__init__.cpython-314.pyc
+A	arquitetura/dominio/__pycache__/emprestimo.cpython-314.pyc
+A	arquitetura/dominio/__pycache__/exemplar.cpython-314.pyc
+A	arquitetura/dominio/__pycache__/livro.cpython-314.pyc
+A	arquitetura/dominio/__pycache__/politica_prazo.cpython-314.pyc
+A	arquitetura/dominio/__pycache__/repositorios.cpython-314.pyc
+A	arquitetura/dominio/__pycache__/reserva.cpython-314.pyc
+A	arquitetura/dominio/__pycache__/usuario.cpython-314.pyc
+A	arquitetura/dominio/politica_prazo.py
+M	arquitetura/dominio/repositorios.py
+M	arquitetura/infraestrutura/repositorios_postgres.py
+A	arquitetura/teste/__pycache__/__init__.cpython-314.pyc
+A	arquitetura/teste/__pycache__/test_criar_emprestimo.cpython-314-pytest-9.1.1.pyc
+M	arquitetura/teste/test_criar_emprestimo.py
+PS C:\Git\emprestimos-biblioteca> git log -3 --format="%h %ad %s" --date=short faab52a 2>&1 | Out-Host
+faab52a 2026-08-13 Atualiza README com progresso da Etapa 3/4
+66a2f60 2026-08-12 Etapa 3: Clean Architecture DDD em Python
+223dfc5 2026-08-12 refactor: reestrutura projeto para Clean Architecture com testes unitarios
+PS C:\Git\emprestimos-biblioteca> # README: títulos e trechos literais sobre teste (linhas com número)
+PS C:\Git\emprestimos-biblioteca> $r = Get-Content C:\Git\wt-faab52a\README.md -Encoding UTF8
+PS C:\Git\emprestimos-biblioteca> "linhas: $($r.Count)" | Out-Host
+linhas: 191
+PS C:\Git\emprestimos-biblioteca> Select-String -Path C:\Git\wt-faab52a\README.md -Pattern '^#' -Encoding UTF8 | ForEach-Object { "$($_.LineNumber): $($_.Line)" } | Out-Host
+1: # Sistema de Empréstimo de Biblioteca
+6: ## Modelo de dados
+52: ## Regras garantidas pelo schema
+59: ## Decisões principais
+73: ## Limitação conhecida (schema)
+83: ## Testado localmente
+91: ## Como executar o schema
+99: # Etapa 3 — Arquitetura e DDD (Python)
+105: ## Estrutura
+127: ## Invariante central
+136: ## Rodando os testes
+151: # Etapa 4 — Design Patterns (Strategy)
+153: ## Problema
+159: ## Solução: Strategy
+177: ## Dependência gerada
+187: ## Testado localmente
+PS C:\Git\emprestimos-biblioteca> "--- Etapa 3, rodando os testes ---" | Out-Host
+--- Etapa 3, rodando os testes ---
+PS C:\Git\emprestimos-biblioteca> 136..146 | ForEach-Object { "${_}: $($r[$_-1])" } | Out-Host
+136: ## Rodando os testes
+137:
+138: ```bash
+139:  cd arquitetura
+140:  pip install pytest
+141: +python -m pytest teste/ -v
+142: ```
+143:
+144: 7 testes cobrem: criação sem reserva, criação com reserva coerente, reserva de outro
+145: usuário, reserva de outro livro, reserva cancelada, reserva já atendida, e exemplar já
+146: emprestado. Validado localmente — todos passando.
+PS C:\Git\emprestimos-biblioteca> "--- Etapa 4, testado localmente ---" | Out-Host
+--- Etapa 4, testado localmente ---
+PS C:\Git\emprestimos-biblioteca> 187..191 | ForEach-Object { "${_}: $($r[$_-1])" } | Out-Host
+187: ## Testado localmente
+188:
+189: 9 testes (os 7 da Etapa 3 + 2 novos: prazo encurta com fila, prazo padrão sem
+190: fila). Todos passando — confirma que a troca de estratégia não quebrou a
+191: invariante reserva/usuário/livro validada na Etapa 3.
+PS C:\Git\emprestimos-biblioteca> "--- linhas 120 e 141, entre colchetes ---" | Out-Host
+--- linhas 120 e 141, entre colchetes ---
+PS C:\Git\emprestimos-biblioteca> "[$($r[119])]" | Out-Host
+[└── +└── teste/]
+PS C:\Git\emprestimos-biblioteca> "[$($r[140])]" | Out-Host
+[+python -m pytest teste/ -v]
+PS C:\Git\emprestimos-biblioteca> # Bloco 3 - Configuração do pytest, dependências e coleta (sem executar testes)
+PS C:\Git\emprestimos-biblioteca> $env:PYTHONDONTWRITEBYTECODE = "1"
+PS C:\Git\emprestimos-biblioteca> Set-Location C:\Git\wt-faab52a\arquitetura
+PS C:\Git\wt-faab52a\arquitetura> (Get-Location).Path | Out-Host
+C:\Git\wt-faab52a\arquitetura
+PS C:\Git\wt-faab52a\arquitetura> # Config de pytest neste commit (vazio = não existe)
+PS C:\Git\wt-faab52a\arquitetura> Get-ChildItem C:\Git\wt-faab52a -Recurse -Include pytest.ini,conftest.py,pyproject.toml,setup.cfg,tox.ini,requirements*.txt -File | Where-Object { $_.FullName -notmatch '__pycache__' } | Select-Object FullName | Out-Host
+PS C:\Git\wt-faab52a\arquitetura> # Imports do teste (depende de banco ou serviço?)
+PS C:\Git\wt-faab52a\arquitetura> Select-String -Path teste\test_criar_emprestimo.py -Pattern '^\s*(import|from)\s|psycopg|redis|environ|getenv' -Encoding UTF8 | ForEach-Object { "$($_.LineNumber): $($_.Line)" } | Out-Host
+3: from datetime import datetime
+5: import pytest
+7: from dominio.exemplar import Exemplar, StatusExemplar
+8: from dominio.reserva import Reserva, StatusReserva
+9: from dominio.repositorios import (
+14: from aplicacao.criar_emprestimo import CriarEmprestimo, ExemplarIndisponivelError
+15: from dominio.politica_prazo import PrazoPadrao
+PS C:\Git\wt-faab52a\arquitetura> python -m pytest --version 2>&1 | Out-Host
+pytest 9.1.1
+PS C:\Git\wt-faab52a\arquitetura> python -m pytest teste/ --collect-only -q 2>&1 | ForEach-Object { "$_" } | Out-Host
+teste/test_criar_emprestimo.py::test_criar_emprestimo_sem_reserva_funciona
+teste/test_criar_emprestimo.py::test_criar_emprestimo_com_reserva_coerente_funciona
+teste/test_criar_emprestimo.py::test_criar_emprestimo_com_reserva_de_outro_usuario_falha
+teste/test_criar_emprestimo.py::test_criar_emprestimo_com_reserva_de_outro_livro_falha
+teste/test_criar_emprestimo.py::test_criar_emprestimo_com_reserva_cancelada_falha
+teste/test_criar_emprestimo.py::test_criar_emprestimo_com_reserva_ja_atendida_falha
+teste/test_criar_emprestimo.py::test_criar_emprestimo_exemplar_ja_emprestado_falha
+
+7 tests collected in 0.04s
+PS C:\Git\wt-faab52a\arquitetura> # Bloco 4 - pytest completo, histórico e limpeza do worktree
+PS C:\Git\wt-faab52a\arquitetura> $env:PYTHONDONTWRITEBYTECODE = "1"
+PS C:\Git\wt-faab52a\arquitetura> Set-Location C:\Git\wt-faab52a\arquitetura
+PS C:\Git\wt-faab52a\arquitetura> (Get-Location).Path | Out-Host
+C:\Git\wt-faab52a\arquitetura
+PS C:\Git\wt-faab52a\arquitetura> # Execução completa (comando do README sem o '+')
+PS C:\Git\wt-faab52a\arquitetura> python -m pytest teste/ -v 2>&1 | ForEach-Object { "$_" } | Out-Host
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\julia\AppData\Local\Programs\Python\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Git\wt-faab52a\arquitetura
+plugins: anyio-4.14.2
+collecting ... collected 7 items
+
+teste/test_criar_emprestimo.py::test_criar_emprestimo_sem_reserva_funciona PASSED [ 14%]
+teste/test_criar_emprestimo.py::test_criar_emprestimo_com_reserva_coerente_funciona PASSED [ 28%]
+teste/test_criar_emprestimo.py::test_criar_emprestimo_com_reserva_de_outro_usuario_falha PASSED [ 42%]
+teste/test_criar_emprestimo.py::test_criar_emprestimo_com_reserva_de_outro_livro_falha PASSED [ 57%]
+teste/test_criar_emprestimo.py::test_criar_emprestimo_com_reserva_cancelada_falha PASSED [ 71%]
+teste/test_criar_emprestimo.py::test_criar_emprestimo_com_reserva_ja_atendida_falha PASSED [ 85%]
+teste/test_criar_emprestimo.py::test_criar_emprestimo_exemplar_ja_emprestado_falha PASSED [100%]
+
+============================== 7 passed in 0.07s ==============================
+PS C:\Git\wt-faab52a\arquitetura> # Funções de teste no disco e arquivos de teste do commit
+PS C:\Git\wt-faab52a\arquitetura> Select-String -Path teste\test_criar_emprestimo.py -Pattern '^\s*def test_' -Encoding UTF8 | ForEach-Object { "$($_.LineNumber): $($_.Line)" } | Out-Host
+74: def test_criar_emprestimo_sem_reserva_funciona():
+84: def test_criar_emprestimo_com_reserva_coerente_funciona():
+96: def test_criar_emprestimo_com_reserva_de_outro_usuario_falha():
+105: def test_criar_emprestimo_com_reserva_de_outro_livro_falha():
+114: def test_criar_emprestimo_com_reserva_cancelada_falha():
+129: def test_criar_emprestimo_com_reserva_ja_atendida_falha():
+144: def test_criar_emprestimo_exemplar_ja_emprestado_falha():
+PS C:\Git\wt-faab52a\arquitetura> git -C C:\Git\wt-faab52a ls-files "*test*" 2>&1 | Where-Object { $_ -notmatch '__pycache__' } | Out-Host
+arquitetura/teste/__init__.py
+arquitetura/teste/test_criar_emprestimo.py
+PS C:\Git\wt-faab52a\arquitetura> # Histórico preso ao commit: blame das linhas do README e log do arquivo de teste
+PS C:\Git\wt-faab52a\arquitetura> git -C C:\Git\wt-faab52a blame --date=short -L 141,141 faab52a -- README.md 2>&1 | Out-Host
+faab52a9 (Julia Gasparin 2026-08-13 141) +python -m pytest teste/ -v
+PS C:\Git\wt-faab52a\arquitetura> git -C C:\Git\wt-faab52a blame --date=short -L 144,146 faab52a -- README.md 2>&1 | Out-Host
+66a2f60a (Julia Gasparin 2026-08-12 144) 7 testes cobrem: cria├º├úo sem reserva, cria├º├úo com reserva coerente, reserva de outro
+66a2f60a (Julia Gasparin 2026-08-12 145) usu├írio, reserva de outro livro, reserva cancelada, reserva j├í atendida, e exemplar j├í
+66a2f60a (Julia Gasparin 2026-08-12 146) emprestado. Validado localmente ÔÇö todos passando.
+PS C:\Git\wt-faab52a\arquitetura> git -C C:\Git\wt-faab52a blame --date=short -L 189,191 faab52a -- README.md 2>&1 | Out-Host
+faab52a9 (Julia Gasparin 2026-08-13 189) 9 testes (os 7 da Etapa 3 + 2 novos: prazo encurta com fila, prazo padr├úo sem
+faab52a9 (Julia Gasparin 2026-08-13 190) fila). Todos passando ÔÇö confirma que a troca de estrat├®gia n├úo quebrou a
+faab52a9 (Julia Gasparin 2026-08-13 191) invariante reserva/usu├írio/livro validada na Etapa 3.
+PS C:\Git\wt-faab52a\arquitetura> git log --format="%h %ad %s" --date=short faab52a -- arquitetura/teste/test_criar_emprestimo.py 2>&1 | Out-Host
+PS C:\Git\wt-faab52a\arquitetura> git log -S"9 testes" --format="%h %ad %s" --date=short faab52a -- README.md 2>&1 | Out-Host
+PS C:\Git\wt-faab52a\arquitetura> # Worktree limpo antes de remover (sem mexer em arquivo rastreado)
+PS C:\Git\wt-faab52a\arquitetura> git -C C:\Git\wt-faab52a status --short 2>&1 | Where-Object { $_ -notmatch '__pycache__' } | Out-Host
+PS C:\Git\wt-faab52a\arquitetura> # Volta ao repo, remove o worktree e compara o status com o do Bloco 1
+PS C:\Git\wt-faab52a\arquitetura> Set-Location C:\Git\emprestimos-biblioteca
+PS C:\Git\emprestimos-biblioteca> git worktree remove --force C:\Git\wt-faab52a 2>&1 | Out-Host
+PS C:\Git\emprestimos-biblioteca> git worktree prune 2>&1 | Out-Host
+PS C:\Git\emprestimos-biblioteca> git worktree list 2>&1 | Out-Host
+C:/Git/emprestimos-biblioteca 3cc6b97 [docs/diagnostico]
+PS C:\Git\emprestimos-biblioteca> $statusFinal = git status --short 2>&1
+PS C:\Git\emprestimos-biblioteca> Compare-Object $statusInicial $statusFinal | Out-Host
+PS C:\Git\emprestimos-biblioteca> "status igual ao inicial: $((-not (Compare-Object $statusInicial $statusFinal)))" | Out-Host
+status igual ao inicial: True
+PS C:\Git\emprestimos-biblioteca> # Bloco 5 - Complemento da Parte A (caminhos corrigidos)
+PS C:\Git\emprestimos-biblioteca> [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+PS C:\Git\emprestimos-biblioteca> (Get-Location).Path | Out-Host
+C:\Git\emprestimos-biblioteca
+PS C:\Git\emprestimos-biblioteca> # 5a: histórico preso ao faab52a, caminhos a partir da raiz do repo
+PS C:\Git\emprestimos-biblioteca> git log faab52a --format="%h %ad %s" --date=short -- arquitetura/teste/test_criar_emprestimo.py 2>&1 | Out-Host
+faab52a 2026-08-13 Atualiza README com progresso da Etapa 3/4
+223dfc5 2026-08-12 refactor: reestrutura projeto para Clean Architecture com testes unitarios
+PS C:\Git\emprestimos-biblioteca> git log -S"9 testes" faab52a --format="%h %ad %s" --date=short -- README.md 2>&1 | Out-Host
+faab52a 2026-08-13 Atualiza README com progresso da Etapa 3/4
+PS C:\Git\emprestimos-biblioteca> git diff --stat faab52a~1 faab52a -- arquitetura/teste/test_criar_emprestimo.py 2>&1 | Out-Host
+ arquitetura/teste/test_criar_emprestimo.py | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+PS C:\Git\emprestimos-biblioteca> # 5b: README do faab52a, seção "Testado localmente" da linha 83
+PS C:\Git\emprestimos-biblioteca> $r = git show faab52a:README.md 2>&1
+PS C:\Git\emprestimos-biblioteca> 83..90 | ForEach-Object { "${_}: $($r[$_-1])" } | Out-Host
+83: ## Testado localmente
+84:
+85: Todas as constraints acima foram validadas com dados reais via `psql` (PostgreSQL 18.4):
+86: reserva duplicada bloqueada, empréstimo de exemplar já emprestado bloqueado, devolução
+87: anterior ao empréstimo bloqueada. O cenário da limitação conhecida (reserva de um
+88: usuário usada em empréstimo de outro) foi reproduzido e confirmado — o INSERT passa
+89: sem erro, como esperado dado que o banco não garante essa regra sozinho.
+90:
+PS C:\Git\emprestimos-biblioteca> # Bloco 6 - SHA da main e seções "Testado localmente" (só leitura)
+PS C:\Git\emprestimos-biblioteca> # Atualiza as referências do remoto (não mexe na pasta de trabalho)
+PS C:\Git\emprestimos-biblioteca> git fetch origin 2>&1 | Out-Host
+PS C:\Git\emprestimos-biblioteca> # SHA da main local
+PS C:\Git\emprestimos-biblioteca> git rev-parse main 2>&1 | Out-Host
+c3f2d4d62cc0b0446f22ec54bbf76eb8653b590a
+PS C:\Git\emprestimos-biblioteca> # SHA da origin/main (é o que o clone vai receber)
+PS C:\Git\emprestimos-biblioteca> git rev-parse origin/main 2>&1 | Out-Host
+c3f2d4d62cc0b0446f22ec54bbf76eb8653b590a
+PS C:\Git\emprestimos-biblioteca> # Commits só em cada lado (0 0 = iguais)
+PS C:\Git\emprestimos-biblioteca> git rev-list --left-right --count main...origin/main 2>&1 | Out-Host
+0	0
+PS C:\Git\emprestimos-biblioteca> # README da origin/main guardado em $m
+PS C:\Git\emprestimos-biblioteca> $m = git show origin/main:README.md 2>&1
+PS C:\Git\emprestimos-biblioteca> "linhas: $($m.Count)" | Out-Host
+linhas: 510
+PS C:\Git\emprestimos-biblioteca> # Títulos com número de linha (comentários de bash dentro dos blocos também aparecem)
+PS C:\Git\emprestimos-biblioteca> 0..($m.Count-1) | Where-Object { $m[$_] -match '^#{1,2} ' } | ForEach-Object { "$($_+1): $($m[$_])" } | Out-Host
+1: # Sistema de Empréstimo de Biblioteca
+12: ## Índice
+25: ## Estrutura do Repositório
+37: ## Como Rodar (Geral)
+43: # Microsserviço de prazo
+46: # API principal (na raiz do repositório)
+49: # Frontend
+53: # Etapa 2 — Modelo de Dados
+142: # Etapa 3 — Arquitetura e DDD (Python)
+209: # Etapa 4 — Design Patterns (Strategy)
+240: # Etapa 5 — TypeScript
+264: # Etapa 6 — Microsserviços
+292: # terminal 1
+294: # terminal 2 (raiz do projeto)
+304: # Etapa 7 — Processamento Assíncrono e Cache
+359: # Parte 1: worker + agendador (Celery Beat)
+362: # Parte 2: fluxo completo do cache
+414: # Etapa 8 — React (Fatia 1: Disponibilidade)
+439: # Etapa 9 — CI/CD e Testes Automatizados
+484: # testes puros, sem infraestrutura
+487: # testes de integração — exige Postgres, Redis e servico-prazo no ar
+490: # módulo TypeScript
+493: # frontend — type-check + build
+PS C:\Git\emprestimos-biblioteca> # Seções "Testado localmente" com a etapa de cada uma (ignora # dentro de blocos de código)
+PS C:\Git\emprestimos-biblioteca> & {
+  $etapa = ""; $dentro = $false; $cerca = $false
+  for ($i = 0; $i -lt $m.Count; $i++) {
+    $l = $m[$i]
+    if ($l -match '^\x60{3}') { $cerca = -not $cerca }
+    if (-not $cerca -and $l -match '^#{1,2} ') {
+      $dentro = $false
+      if ($l -match '^# ') { $etapa = $l }
+      if ($l -match '^## Testado localmente') { "=== $etapa ==="; $dentro = $true }
+    }
+    if ($dentro) { "$($i+1): $l" }
+  }
+} | Out-Host
+PS C:\Git\emprestimos-biblioteca> # Bloco 7 - O que o repositório oferece para reproduzir (só nomes, sem abrir .env)
+PS C:\Git\emprestimos-biblioteca> # Arquivos da origin/main fora de __pycache__ e da pasta de diagnóstico
+PS C:\Git\emprestimos-biblioteca> git ls-tree -r --name-only origin/main 2>&1 | Where-Object { $_ -notmatch '__pycache__|^docs/diagnostico' } | Out-Host
+.env
+.env.exemple
+.github/workflows/ci.yaml
+.gitignore
+README.md
+api/main.py
+arquitetura/aplicacao/__init__.py
+arquitetura/aplicacao/consultar_disponibilidade.py
+arquitetura/aplicacao/criar_emprestimo.py
+arquitetura/aplicacao/devolver_exemplar.py
+arquitetura/aplicacao/expirar_reservas_pendentes.py
+arquitetura/celery_app.py
+arquitetura/diagnostico_erro.py
+arquitetura/dominio/__init__.py
+arquitetura/dominio/emprestimo.py
+arquitetura/dominio/exemplar.py
+arquitetura/dominio/livro.py
+arquitetura/dominio/politica_prazo.py
+arquitetura/dominio/repositorios.py
+arquitetura/dominio/reserva.py
+arquitetura/dominio/usuario.py
+arquitetura/infraestrutura/__init__.py
+arquitetura/infraestrutura/cache_keys.py
+arquitetura/infraestrutura/politica_prazo_remota.py
+arquitetura/infraestrutura/repositorio_exemplares_cache.py
+arquitetura/infraestrutura/repositorios_postgres.py
+arquitetura/infraestrutura/tasks.py
+arquitetura/main.py
+arquitetura/pytest.ini
+arquitetura/testar_cache_fluxo.py
+arquitetura/teste/__init__.py
+arquitetura/teste/test_criar_emprestimo.py
+arquitetura/teste/testar_expiracao_manual.py
+arquitetura/teste/teste_integracao_prazo_remoto.py
+biblioteca_schema.sql
+frontend/.gitignore
+frontend/.oxlintrc.json
+frontend/README.md
+frontend/index.html
+frontend/package-lock.json
+frontend/package.json
+frontend/public/favicon.svg
+frontend/public/icons.svg
+frontend/src/App.css
+frontend/src/App.tsx
+frontend/src/assets/hero.png
+frontend/src/assets/react.svg
+frontend/src/assets/vite.svg
+frontend/src/index.css
+frontend/src/main.tsx
+frontend/tsconfig.app.json
+frontend/tsconfig.json
+frontend/tsconfig.node.json
+frontend/vite.config.ts
+politica-prazo-ts/.gitignore
+politica-prazo-ts/package-lock.json
+politica-prazo-ts/package.json
+politica-prazo-ts/src/dominio/politica-prazo.ts
+politica-prazo-ts/testes/politica-prazo.test.ts
+politica-prazo-ts/tsconfig.json
+requirements.txt
+servico-prazo/main.py
+servico-prazo/requirements.txt
+PS C:\Git\emprestimos-biblioteca> # Linhas do README com comando, serviço, versão ou porta (número da linha)
+PS C:\Git\emprestimos-biblioteca> 0..($m.Count-1) | Where-Object { $m[$_] -match 'docker|pip |pytest|psql|uvicorn|\.env|python|requirements|compose|seed|curl|localhost|porta|Postgres|Redis' } | ForEach-Object { "$($_+1): $($m[$_])" } | Out-Host
+4: portfólio: parte de um schema relacional em PostgreSQL e evolui, etapa por etapa,
+10: **Stack:** PostgreSQL · Python · TypeScript · FastAPI · Celery · Redis · React · Vite · Pytest · Vitest
+17: - [Etapa 3 — Arquitetura e DDD (Python)](#etapa-3--arquitetura-e-ddd-python)
+39: **Pré-requisitos:** PostgreSQL e Redis disponíveis (local ou em contêiner) e um
+40: arquivo `.env` na raiz com as variáveis de ambiente.
+44: cd servico-prazo && uvicorn main:app --reload --port 8001
+47: uvicorn api.main:app --reload --port 8000
+123: usuário e do mesmo livro — PostgreSQL não permite `CHECK` entre tabelas. Essa
+132: Constraints validadas com dados reais via `psql` — reserva
+137: psql -U seu_usuario -d seu_banco -f biblioteca_schema.sql
+142: # Etapa 3 — Arquitetura e DDD (Python)
+152: Camada de aplicação em Python sobre o schema acima, seguindo Clean Architecture: o
+154: dependências externas (Postgres) ficam isoladas numa camada própria.
+176: │   ├── repositorios_postgres.py      # Implementação real dos contratos, com SQL
+203: 7 testes (`pytest teste/ -v`) cobrindo criação com/sem
+248: `PoliticaPrazo`/`PrazoPadrao` portados para `politica-prazo-ts/` (mesmo repositório),
+260: - Módulo ainda não integrado ao restante do sistema Python.
+293: cd servico-prazo && uvicorn main:app --reload --port 8001
+295: uvicorn api.main:app --reload --port 8000
+299: `http://localhost:8001/calcular-prazo`. O comportamento de fallback está coberto por
+306: ### Parte 1 — Jobs em segundo plano (Celery + Redis)
+315: Celery como fila/worker, Redis como broker, Celery Beat como agendador.
+321: processamento assíncrono via fila/worker, não só agendamento. Celery + Redis cobre os
+329: confirmado via `psql`.
+331: ### Parte 2 — Cache de disponibilidade (Redis, Cache-Aside)
+341: implementa a mesma interface `RepositorioExemplar` do repositório Postgres e decide
+342: internamente: cache hit retorna do Redis; cache miss consulta o Postgres e grava no
+343: Redis com `SETEX` (TTL 60s). O caso de uso `ConsultarDisponibilidade` não muda — a
+354: `testar_cache_fluxo.py`: 1ª consulta ~2.05s (Postgres) → 2ª consulta ~0.0012s
+355: (Redis) → empréstimo dispara invalidação (chave removida) → consulta seguinte volta
+363: python testar_cache_fluxo.py
+369:   `DevolverExemplar` recebiam e usavam o `redis_client` diretamente para invalidar a
+373:   caso de uso dependia diretamente do cliente Redis.
+375:   `RepositorioExemplar`. Só `RepositorioExemplarCache` conhece o Redis; os casos de
+377: - **Resultado:** quem decide *como* invalidar (deletar a chave no Redis) é o mesmo
+383: `UnicodeDecodeError` do `psycopg2` na comunicação do worker Celery com o Postgres —
+385: Mesma categoria de problema da Etapa 1 (barra invertida no `\i` do psql): ambiente
+396:   banco e a escrita posterior (`SETEX`) no Redis.
+398:   (`reproduzir_race_cache.py`) — Thread A lê no Postgres (cache miss) e sofre atraso
+399:   antes de gravar no Redis; no meio do intervalo, Thread B altera o estoque e invalida
+400:   o cache; ao retomar, Thread A grava o dado já obsoleto de volta no Redis.
+408:   Postgres ao mesmo tempo.
+409: - **Solução real (direção):** lock de preenchimento (`SET NX` do Redis) ou
+421: - **Gestão de Segredos:** Credenciais de banco de dados e Redis carregadas via variáveis de ambiente (`.env`, `python-dotenv`), evitando segredos no código.
+445: Os testes (`pytest` no backend, Vitest no módulo TS) existiam apenas localmente —
+453: outros três (`needs:`), padrão fail-fast — não faz sentido subir Postgres/Redis se
+458: | Testes Unitários (Python) | Regras de negócio e casos de uso via `pytest`, isolados de infraestrutura real (marker `unitario`) |
+461: | Testes de Integração e Cache | Postgres e Redis reais via `services:`, comunicação real com o `servico-prazo`, fluxo de cache-aside (`testar_cache_fluxo.py`) — só roda se os 3 jobs acima passarem |
+464: repositório mistura Python, TypeScript e dois módulos Node distintos
+469: **Por que Postgres e Redis reais no CI, e não só testes puros de domínio:** a
+476: exigindo que os 4 jobs passem antes de qualquer merge. Diferença de comportamento
+485: pytest -m unitario
+487: # testes de integração — exige Postgres, Redis e servico-prazo no ar
+488: pytest -m integracao
+PS C:\Git\emprestimos-biblioteca> # Bloco 8 - Seções "Testado localmente" da main (leitura literal)
+PS C:\Git\emprestimos-biblioteca> # Linhas com "estado localmente" em qualquer nível de título (o Bloco 6 só olhou # e ##)
+PS C:\Git\emprestimos-biblioteca> 0..($m.Count-1) | Where-Object { $m[$_] -match 'estado localmente' } | ForEach-Object { "$($_+1): $($m[$_])" } | Out-Host
+130: ### Testado localmente
+201: ### Testado localmente
+232: ### Testado localmente
+251: ### Testado localmente
+283: ### Testado localmente
+325: #### Testado localmente
+352: #### Testado localmente
+434: ### Testado localmente
+481: ### Testado localmente
+PS C:\Git\emprestimos-biblioteca> # Etapa 4 completa (linhas 209 a 239)
+PS C:\Git\emprestimos-biblioteca> 209..239 | ForEach-Object { "${_}: $($m[$_-1])" } | Out-Host
+209: # Etapa 4 — Design Patterns (Strategy)
+210:
+211: ### Problema
+212:
+213: `CriarEmprestimo` calculava o prazo com um `int` fixo. Qualquer regra
+214: nova viraria `if/else` acumulado dentro do caso de uso, misturando lógica de negócio
+215: com orquestração.
+216:
+217: ### Solução
+218:
+219: `dominio/politica_prazo.py` define a interface `PoliticaPrazo` com duas
+220: implementações — `PrazoPadrao` (14 dias fixos) e `PrazoComFilaDeReserva` (7 dias
+221: quando existe reserva pendente de outro usuário para o mesmo livro). `CriarEmprestimo`
+222: recebe a estratégia por injeção de dependência e não sabe qual está em uso.
+223:
+224: **Por que "fila de reserva" e não "tipo de usuário":** o domínio não tem conceito de
+225: categoria de usuário hoje — aplicar Strategy em cima de um campo inexistente seria
+226: especulação. A fila de reserva já é regra real, modelada desde a Etapa 2.
+227:
+228: **Dependência gerada:** exigiu um método novo no contrato do repositório —
+229: `RepositorioReserva.existe_reserva_pendente_para_livro` — implementado em SQL na
+230: infraestrutura e como fake em memória nos testes.
+231:
+232: ### Testado localmente
+233:
+234: 9 testes (os 7 da Etapa 3 + prazo encurta com fila / prazo
+235: padrão sem fila). Todos passando — a troca de estratégia não quebrou a invariante da
+236: Etapa 3.
+237:
+238: ---
+239:
+PS C:\Git\emprestimos-biblioteca> # Etapa 7 completa (linhas 304 a 413)
+PS C:\Git\emprestimos-biblioteca> 304..413 | ForEach-Object { "${_}: $($m[$_-1])" } | Out-Host
+304: # Etapa 7 — Processamento Assíncrono e Cache
+305:
+306: ### Parte 1 — Jobs em segundo plano (Celery + Redis)
+307:
+308: #### Problema
+309:
+310: Reservas `AGUARDANDO_RETIRADA` vencidas precisam mudar de status
+311: automaticamente, sem depender de consulta manual.
+312:
+313: #### Solução
+314:
+315: Celery como fila/worker, Redis como broker, Celery Beat como agendador.
+316: O caso de uso (`aplicacao/expirar_reservas_pendentes.py`) permanece puro — não sabe
+317: que existe fila; `infraestrutura/tasks.py` instancia o repositório real e o executa;
+318: `celery_app.py` agenda via `crontab(minute=0)`, varredura a cada hora.
+319:
+320: **Por que Celery e não algo mais simples (ex. `APScheduler`):** o roadmap pede
+321: processamento assíncrono via fila/worker, não só agendamento. Celery + Redis cobre os
+322: dois casos com a mesma infraestrutura que a Parte 2 (cache) já precisaria, evitando
+323: duas dependências novas para dois problemas relacionados.
+324:
+325: #### Testado localmente
+326:
+327: Worker com `--pool=solo` (Windows), task disparada via
+328: `.delay()`; reserva de teste mudou de `AGUARDANDO_RETIRADA` para `EXPIRADA`,
+329: confirmado via `psql`.
+330:
+331: ### Parte 2 — Cache de disponibilidade (Redis, Cache-Aside)
+332:
+333: #### Problema
+334:
+335: A consulta de disponibilidade por livro é chamada com alta frequência
+336: e muda pouco.
+337:
+338: #### Solução
+339:
+340: **Decorator de cache sobre o repositório.** `RepositorioExemplarCache`
+341: implementa a mesma interface `RepositorioExemplar` do repositório Postgres e decide
+342: internamente: cache hit retorna do Redis; cache miss consulta o Postgres e grava no
+343: Redis com `SETEX` (TTL 60s). O caso de uso `ConsultarDisponibilidade` não muda — a
+344: troca "com cache"/"sem cache" acontece só no bootstrap (`main.py`).
+345:
+346: **TTL curto + invalidação explícita são complementares, não redundantes:** a
+347: invalidação (chamada logo após persistir empréstimo/devolução) garante que o cache
+348: reflita a realidade no instante exato da mudança. O TTL de 60s é a rede de segurança
+349: para os casos em que a invalidação falha ou é contornada — sem ele, um cache não
+350: invalidado ficaria desatualizado indefinidamente.
+351:
+352: #### Testado localmente
+353:
+354: `testar_cache_fluxo.py`: 1ª consulta ~2.05s (Postgres) → 2ª consulta ~0.0012s
+355: (Redis) → empréstimo dispara invalidação (chave removida) → consulta seguinte volta
+356: a ser miss, confirmando dado atualizado em vez de cache velho.
+357:
+358: ```bash
+359: # Parte 1: worker + agendador (Celery Beat)
+360: celery -A celery_app worker --beat --loglevel=info --pool=solo
+361:
+362: # Parte 2: fluxo completo do cache
+363: python testar_cache_fluxo.py
+364: ```
+365:
+366: ### 🔄 Revisão pós-Etapa 7: vazamento de infraestrutura no caso de uso
+367:
+368: - **O problema:** na primeira versão do cache, os casos de uso `CriarEmprestimo` e
+369:   `DevolverExemplar` recebiam e usavam o `redis_client` diretamente para invalidar a
+370:   chave. Isso quebrava a regra de dependência da Clean Architecture: a camada de
+371:   aplicação passava a conhecer um detalhe de infraestrutura.
+372: - **Como foi detectado:** durante a revisão da camada de aplicação, ao notar que o
+373:   caso de uso dependia diretamente do cliente Redis.
+374: - **A correção:** `invalidar_disponibilidade(livro_id)` foi adicionado à interface
+375:   `RepositorioExemplar`. Só `RepositorioExemplarCache` conhece o Redis; os casos de
+376:   uso chamam o método do contrato, sem saber se existe cache por trás.
+377: - **Resultado:** quem decide *como* invalidar (deletar a chave no Redis) é o mesmo
+378:   decorator que decide como servir leitura. Caso de uso e cache ficam desacoplados
+379:   nos dois sentidos.
+380:
+381: ### Ajustes de ambiente (Windows)
+382:
+383: `UnicodeDecodeError` do `psycopg2` na comunicação do worker Celery com o Postgres —
+384: variáveis de ambiente do terminal em CP1252. Resolvido migrando para `psycopg` (v3).
+385: Mesma categoria de problema da Etapa 1 (barra invertida no `\i` do psql): ambiente
+386: Windows exige atenção redobrada a encoding em qualquer ponto de integração com
+387: texto/credenciais.
+388:
+389: ### ⚠️ Limitações Conhecidas (Concorrência e Cache)
+390:
+391: Duas limitações inerentes à concorrência de threads/requisições sob a arquitetura
+392: atual:
+393:
+394: #### 1. Race de Invalidação (*Stale Cache Write*)
+395: - **O que acontece:** corrida temporal entre a leitura de dados desatualizados do
+396:   banco e a escrita posterior (`SETEX`) no Redis.
+397: - **Como foi reproduzida:** script de reprodução com múltiplas threads
+398:   (`reproduzir_race_cache.py`) — Thread A lê no Postgres (cache miss) e sofre atraso
+399:   antes de gravar no Redis; no meio do intervalo, Thread B altera o estoque e invalida
+400:   o cache; ao retomar, Thread A grava o dado já obsoleto de volta no Redis.
+401: - **Mitigação pelo TTL:** dano limitado a no máximo 60s de inconsistência.
+402: - **Solução real (direção):** versionamento otimista/timestamp de gravação, ou
+403:   transações atômicas via lock distribuído (ex: Redlock).
+404:
+405: #### 2. Cache Stampede (*Thundering Herd*)
+406: - **O que acontece:** ao expirar o TTL de um livro popular, dezenas de requisições
+407:   simultâneas sofrem cache miss em conjunto e disparam a mesma query pesada ao
+408:   Postgres ao mesmo tempo.
+409: - **Solução real (direção):** lock de preenchimento (`SET NX` do Redis) ou
+410:   antecipação probabilística de expiração (*XFetch*).
+411:
+412: ---
+413:
+PS C:\Git\emprestimos-biblioteca> # Bloco 9 - Critérios, regra de lacunas e afirmações (pré-execução, nada executado)
+PS C:\Git\emprestimos-biblioteca> # Registro na transcrição (SHA da main: c3f2d4d6, Bloco 6)
+PS C:\Git\emprestimos-biblioteca> @'
+CRITÉRIOS: reproduzida = mesmo resultado literal; parcial = mesmo resultado só com desbloqueio; não reproduzida = resultado diferente ou impossível.
+REGRA DE LACUNAS: se travar, registro, aplico o desbloqueio mínimo, rotulo como "fora do repositório" e classifico como parcial ou não reproduzida. Comando de bash rodado no PowerShell: rodo o literal, registro o erro e só depois mostro a versão adaptada.
+
+AFIRMAÇÕES (README da origin/main)
+Etapa 4 (linhas 232-236)
+ 1. São 9 testes (os 7 da Etapa 3 + prazo encurta com fila + prazo padrão sem fila).
+ 2. Todos passam.
+ 3. A troca de estratégia não quebrou a invariante da Etapa 3.
+Etapa 7, Parte 1 (linhas 325-329)
+ 4. O worker sobe com --pool=solo no Windows.
+ 5. A task foi disparada via .delay().
+ 6. A reserva de teste mudou de AGUARDANDO_RETIRADA para EXPIRADA, confirmado via psql.
+Etapa 7, Parte 2 (linhas 352-356)
+ 7. 1ª consulta ~2,05 s (Postgres).
+ 8. 2ª consulta ~0,0012 s (Redis).
+ 9. O empréstimo dispara invalidação (chave removida).
+10. A consulta seguinte volta a ser miss, com dado atualizado.
+
+O QUE FALTA PARA REPRODUZIR (só com o repositório)
+1-3: o comando está na Etapa 3 (linha 203: pytest teste/ -v), sem dizer o diretório; arquitetura/pytest.ini existe e não foi lido; falta saber se algum teste exige Postgres ou Redis. A 3 é interpretação: só os testes da Etapa 3 passando a sustentam.
+4: comando na linha 360 (celery -A celery_app worker --beat --loglevel=info --pool=solo), sem dizer o diretório; falta Redis como broker, .env e as versões do celery. O README só diz "PostgreSQL e Redis, local ou contêiner", sem docker-compose.
+5: o README não diz qual task nem como disparar o .delay(). Existem infraestrutura/tasks.py e teste/testar_expiracao_manual.py, mas o README não cita esse script.
+6: faltam o schema (psql -f biblioteca_schema.sql, linha 137), usuário e senha do banco, seed da reserva vencida (não há script de seed documentado), o comando psql de conferência (o README não traz) e o critério que torna a reserva "vencida".
+7-8: os tempos têm "~" e dependem da máquina; falta saber de onde vem o 2,05 s. Precisam de Postgres, Redis, schema e dados de livro e exemplar. Critério: comparar ordem de grandeza, não valor literal.
+9-10: mesmos pré-requisitos; só o script mostra se a chave some e se a consulta seguinte é miss. O README apenas descreve.
+GERAL: .env versionado (valores não podem aparecer na transcrição); sem docker-compose; sem seed.
+'@ | Out-Host
+CRITÉRIOS: reproduzida = mesmo resultado literal; parcial = mesmo resultado só com desbloqueio; não reproduzida = resultado diferente ou impossível.
+REGRA DE LACUNAS: se travar, registro, aplico o desbloqueio mínimo, rotulo como "fora do repositório" e classifico como parcial ou não reproduzida. Comando de bash rodado no PowerShell: rodo o literal, registro o erro e só depois mostro a versão adaptada.
+
+AFIRMAÇÕES (README da origin/main)
+Etapa 4 (linhas 232-236)
+ 1. São 9 testes (os 7 da Etapa 3 + prazo encurta com fila + prazo padrão sem fila).
+ 2. Todos passam.
+ 3. A troca de estratégia não quebrou a invariante da Etapa 3.
+Etapa 7, Parte 1 (linhas 325-329)
+ 4. O worker sobe com --pool=solo no Windows.
+ 5. A task foi disparada via .delay().
+ 6. A reserva de teste mudou de AGUARDANDO_RETIRADA para EXPIRADA, confirmado via psql.
+Etapa 7, Parte 2 (linhas 352-356)
+ 7. 1ª consulta ~2,05 s (Postgres).
+ 8. 2ª consulta ~0,0012 s (Redis).
+ 9. O empréstimo dispara invalidação (chave removida).
+10. A consulta seguinte volta a ser miss, com dado atualizado.
+
+O QUE FALTA PARA REPRODUZIR (só com o repositório)
+1-3: o comando está na Etapa 3 (linha 203: pytest teste/ -v), sem dizer o diretório; arquitetura/pytest.ini existe e não foi lido; falta saber se algum teste exige Postgres ou Redis. A 3 é interpretação: só os testes da Etapa 3 passando a sustentam.
+4: comando na linha 360 (celery -A celery_app worker --beat --loglevel=info --pool=solo), sem dizer o diretório; falta Redis como broker, .env e as versões do celery. O README só diz "PostgreSQL e Redis, local ou contêiner", sem docker-compose.
+5: o README não diz qual task nem como disparar o .delay(). Existem infraestrutura/tasks.py e teste/testar_expiracao_manual.py, mas o README não cita esse script.
+6: faltam o schema (psql -f biblioteca_schema.sql, linha 137), usuário e senha do banco, seed da reserva vencida (não há script de seed documentado), o comando psql de conferência (o README não traz) e o critério que torna a reserva "vencida".
+7-8: os tempos têm "~" e dependem da máquina; falta saber de onde vem o 2,05 s. Precisam de Postgres, Redis, schema e dados de livro e exemplar. Critério: comparar ordem de grandeza, não valor literal.
+9-10: mesmos pré-requisitos; só o script mostra se a chave some e se a consulta seguinte é miss. O README apenas descreve.
+GERAL: .env versionado (valores não podem aparecer na transcrição); sem docker-compose; sem seed.
+PS C:\Git\emprestimos-biblioteca> # Bloco 10 - Leituras que fecham as lacunas "a conferir" (só leitura)
+PS C:\Git\emprestimos-biblioteca> # pytest.ini da main (markers, python_files, testpaths)
+PS C:\Git\emprestimos-biblioteca> git show origin/main:arquitetura/pytest.ini 2>&1 | Out-Host
+[pytest]
+python_files = test_*.py testar_*.py teste_integracao_*.py
+python_functions = test_* testar_*
+testpaths = arquitetura/teste
+markers =
+    unitario: testes puros que rodam em memória sem infraestrutura
+    integracao: testes que dependem de banco de dados, Redis ou serviços externos
+PS C:\Git\emprestimos-biblioteca> # requirements.txt da raiz e do servico-prazo (versões)
+PS C:\Git\emprestimos-biblioteca> git show origin/main:requirements.txt 2>&1 | Out-Host
+amqp==5.3.1
+annotated-doc==0.0.5
+annotated-types==0.8.0
+anyio==4.14.2
+billiard==4.2.4
+celery==5.6.3
+certifi==2026.7.22
+charset-normalizer==3.5.1
+click==8.5.0
+click-didyoumean==0.3.1
+click-plugins==1.1.1.2
+click-repl==0.3.0
+colorama==0.4.6
+contourpy==1.3.3
+cycler==0.12.1
+fastapi==0.141.1
+fonttools==4.63.0
+formulaic==1.2.2
+h11==0.16.0
+idna==3.19
+iniconfig==2.3.0
+interface_meta==2.0.1
+kiwisolver==1.5.1
+kombu==5.6.2
+matplotlib==3.11.1
+narwhals==2.25.0
+numpy==2.5.2
+packaging==26.3
+pandas==3.0.5
+patsy==1.0.3
+pillow==12.3.0
+pluggy==1.6.0
+prompt_toolkit==3.0.53
+psycopg==3.3.6
+psycopg-binary==3.3.6
+psycopg2-binary==2.9.13
+pydantic==2.13.5
+pydantic_core==2.46.5
+Pygments==2.20.0
+pyparsing==3.3.2
+pytest==9.1.1
+python-dateutil==2.9.0.post0
+python-dotenv==1.2.3
+redis==8.1.0
+requests==2.34.2
+scipy==1.18.1
+seaborn==0.13.2
+six==1.17.0
+starlette==1.6.0
+statsmodels==0.15.0
+typing-inspection==0.4.4
+typing_extensions==4.16.0
+tzdata==2026.3
+tzlocal==5.4.4
+urllib3==2.7.0
+uvicorn==0.52.4
+vine==5.1.0
+wcwidth==0.8.3
+wrapt==2.4.0
+PS C:\Git\emprestimos-biblioteca> git show origin/main:servico-prazo/requirements.txt 2>&1 | Out-Host
+fastapi
+uvicorn
+PS C:\Git\emprestimos-biblioteca> # .env.exemple só com os nomes das variáveis (valores omitidos)
+PS C:\Git\emprestimos-biblioteca> git show origin/main:.env.exemple 2>&1 | ForEach-Object { $_ -replace '=.*', '=<omitido>' } | Out-Host
+DB_NAME=<omitido>
+DB_USER=<omitido>
+DB_PASSWORD=<omitido>
+DB_HOST=<omitido>
+DB_PORT=<omitido>
+REDIS_HOST=<omitido>
+REDIS_PORT=<omitido>
+PS C:\Git\emprestimos-biblioteca> # testar_cache_fluxo.py: atraso artificial, seed e medição de tempo
+PS C:\Git\emprestimos-biblioteca> git show origin/main:arquitetura/testar_cache_fluxo.py 2>&1 | Select-String -Pattern 'sleep|INSERT|time\.|perf_counter|print\(' | ForEach-Object { "$($_.LineNumber): $($_.Line)" } | Out-Host
+12:     print("--- INICIANDO TESTE MANUAL DE CACHE E INVALIDAÇÃO ---")
+46:     print("\n[1] Realizando 1ª consulta (Deve ir ao Banco):")
+47:     inicio = time.time()
+49:     fim = time.time()
+50:     print(f"Resultado: {res1}")
+51:     print(f"Tempo decorrido: {fim - inicio:.4f}s")
+53:     print("\n[2] Realizando 2ª consulta seguida (Deve vir do Cache Redis):")
+54:     inicio = time.time()
+56:     fim = time.time()
+57:     print(f"Resultado: {res2}")
+58:     print(f"Tempo decorrido: {fim - inicio:.4f}s")
+60:     print("\n[3] Invalidando o cache do livro...")
+62:     print("Cache invalidado com sucesso!")
+64:     print("\n[4] Realizando consulta após invalidação (Deve ir ao Banco novamente):")
+65:     inicio = time.time()
+67:     fim = time.time()
+68:     print(f"Resultado: {res3}")
+69:     print(f"Tempo decorrido: {fim - inicio:.4f}s")
+72:     print("\n--- TESTE CONCLUÍDO COM SUCESSO ---")
+PS C:\Git\emprestimos-biblioteca> # Funções de teste e imports de PrazoComFilaDeReserva no teste da main (conta o que o pytest vai coletar)
+PS C:\Git\emprestimos-biblioteca> git show origin/main:arquitetura/teste/test_criar_emprestimo.py 2>&1 | Select-String -Pattern '^\s*def test_|PrazoComFilaDeReserva' | ForEach-Object { "$($_.LineNumber): $($_.Line)" } | Out-Host
+93: def test_criar_emprestimo_sem_reserva_funciona():
+103: def test_criar_emprestimo_com_reserva_coerente_funciona():
+115: def test_criar_emprestimo_com_reserva_de_outro_usuario_falha():
+124: def test_criar_emprestimo_com_reserva_de_outro_livro_falha():
+133: def test_criar_emprestimo_com_reserva_cancelada_falha():
+148: def test_criar_emprestimo_com_reserva_ja_atendida_falha():
+163: def test_criar_emprestimo_exemplar_ja_emprestado_falha():
+PS C:\Git\emprestimos-biblioteca> # Bloco 11 - Leituras finais da Parte B (só leitura)
+PS C:\Git\emprestimos-biblioteca> # Onde existem PrazoComFilaDeReserva e testes de prazo na main (nome do arquivo e linha)
+PS C:\Git\emprestimos-biblioteca> git grep -n -E "PrazoComFilaDeReserva|prazo.*fila|fila.*prazo" origin/main -- arquitetura 2>&1 | Where-Object { $_ -notmatch '__pycache__' } | Out-Host
+origin/main:arquitetura/dominio/politica_prazo.py:25:class PrazoComFilaDeReserva(PoliticaPrazo):
+origin/main:arquitetura/infraestrutura/politica_prazo_remota.py:8:class PrazoComFilaDeReservaRemota(PoliticaPrazo):
+origin/main:arquitetura/infraestrutura/politica_prazo_remota.py:9:    """Mesma regra de PrazoComFilaDeReserva, mas delegada ao servico-prazo via HTTP."""
+origin/main:arquitetura/teste/teste_integracao_prazo_remoto.py:10:from infraestrutura.politica_prazo_remota import PrazoComFilaDeReservaRemota
+origin/main:arquitetura/teste/teste_integracao_prazo_remoto.py:11:from dominio.politica_prazo import PrazoComFilaDeReserva
+origin/main:arquitetura/teste/teste_integracao_prazo_remoto.py:28:    fallback = PrazoComFilaDeReserva(repo_reserva=repo_com_reserva)
+origin/main:arquitetura/teste/teste_integracao_prazo_remoto.py:30:    politica_remota = PrazoComFilaDeReservaRemota(
+origin/main:arquitetura/teste/teste_integracao_prazo_remoto.py:42:    fallback_sem = PrazoComFilaDeReserva(repo_reserva=repo_sem_reserva)
+origin/main:arquitetura/teste/teste_integracao_prazo_remoto.py:44:    politica_remota_sem = PrazoComFilaDeReservaRemota(
+origin/main:arquitetura/teste/teste_integracao_prazo_remoto.py:62:    fallback = PrazoComFilaDeReserva(repo_reserva=repo_com_reserva)
+origin/main:arquitetura/teste/teste_integracao_prazo_remoto.py:68:    politica_remota = PrazoComFilaDeReservaRemota(
+PS C:\Git\emprestimos-biblioteca> # testar_cache_fluxo.py, linhas 1 a 72
+PS C:\Git\emprestimos-biblioteca> $f = git show origin/main:arquitetura/testar_cache_fluxo.py 2>&1
+PS C:\Git\emprestimos-biblioteca> 1..72 | ForEach-Object { "${_}: $($f[$_-1])" } | Out-Host
+1: import os
+2: import time
+3: import redis
+4: import psycopg
+5:
+6: from infraestrutura.repositorios_postgres import RepositorioExemplarPostgres
+7: from infraestrutura.repositorio_exemplares_cache import RepositorioExemplarCache
+8: from aplicacao.consultar_disponibilidade import ConsultarDisponibilidade
+9:
+10:
+11: def rodar_teste():
+12:     print("--- INICIANDO TESTE MANUAL DE CACHE E INVALIDAÇÃO ---")
+13:
+14:     db_host = os.getenv("DB_HOST", "localhost")
+15:     db_port = os.getenv("DB_PORT", "5432")
+16:     db_user = os.getenv("DB_USER", "postgres")
+17:     db_name = os.getenv("DB_NAME", "biblioteca")
+18:
+19:     db_password = os.getenv("DB_PASSWORD") or os.getenv("DB_PASS")
+20:     if not db_password:
+21:         raise ValueError("Erro de Configuração: A variável de ambiente DB_PASSWORD é obrigatória para este teste.")
+22:
+23:     conn_string = f"host={db_host} port={db_port} user={db_user} password={db_password} dbname={db_name}"
+24:     conexao_pg = psycopg.connect(conn_string)
+25:
+26:     redis_host = os.getenv("REDIS_HOST", "localhost")
+27:     redis_port = int(os.getenv("REDIS_PORT", 6379))
+28:
+29:     redis_client = redis.Redis(
+30:         host=redis_host,
+31:         port=redis_port,
+32:         db=0,
+33:         decode_responses=True
+34:     )
+35:
+36:     repo_postgres = RepositorioExemplarPostgres(conexao=conexao_pg)
+37:     repo_cache = RepositorioExemplarCache(
+38:         repositorio_real=repo_postgres,
+39:         redis_client=redis_client,
+40:         ttl=60
+41:     )
+42:
+43:     consultar = ConsultarDisponibilidade(repo_exemplar=repo_cache)
+44:     livro_id_teste = 1
+45:
+46:     print("\n[1] Realizando 1ª consulta (Deve ir ao Banco):")
+47:     inicio = time.time()
+48:     res1 = consultar.executar(livro_id_teste)
+49:     fim = time.time()
+50:     print(f"Resultado: {res1}")
+51:     print(f"Tempo decorrido: {fim - inicio:.4f}s")
+52:
+53:     print("\n[2] Realizando 2ª consulta seguida (Deve vir do Cache Redis):")
+54:     inicio = time.time()
+55:     res2 = consultar.executar(livro_id_teste)
+56:     fim = time.time()
+57:     print(f"Resultado: {res2}")
+58:     print(f"Tempo decorrido: {fim - inicio:.4f}s")
+59:
+60:     print("\n[3] Invalidando o cache do livro...")
+61:     repo_cache.invalidar_disponibilidade(livro_id_teste)
+62:     print("Cache invalidado com sucesso!")
+63:
+64:     print("\n[4] Realizando consulta após invalidação (Deve ir ao Banco novamente):")
+65:     inicio = time.time()
+66:     res3 = consultar.executar(livro_id_teste)
+67:     fim = time.time()
+68:     print(f"Resultado: {res3}")
+69:     print(f"Tempo decorrido: {fim - inicio:.4f}s")
+70:
+71:     conexao_pg.close()
+72:     print("\n--- TESTE CONCLUÍDO COM SUCESSO ---")
+PS C:\Git\emprestimos-biblioteca> # celery_app.py completo
+PS C:\Git\emprestimos-biblioteca> git show origin/main:arquitetura/celery_app.py 2>&1 | Out-Host
+import os
+from celery import Celery
+from celery.schedules import crontab
+
+# Lê as configurações do Redis via variáveis de ambiente com fallbacks locais
+redis_host = os.getenv("REDIS_HOST", "localhost")
+redis_port = os.getenv("REDIS_PORT", "6379")
+
+app = Celery(
+    "biblioteca_worker",
+    broker=f"redis://{redis_host}:{redis_port}/0",
+    backend=f"redis://{redis_host}:{redis_port}/0",
+)
+
+app.conf.update(
+    timezone="America/Sao_Paulo",
+    enable_utc=True,
+)
+
+app.conf.imports = ["infraestrutura.tasks"]
+
+app.conf.beat_schedule = {
+    "expirar-reservas-a-cada-hora": {
+        "task": "tarefas.expirar_reservas",
+        "schedule": crontab(minute=0),
+    },
+}
+PS C:\Git\emprestimos-biblioteca> # tasks.py completo
+PS C:\Git\emprestimos-biblioteca> git show origin/main:arquitetura/infraestrutura/tasks.py 2>&1 | Out-Host
+import os
+import psycopg2
+from datetime import timedelta
+
+from celery_app import app
+from aplicacao.expirar_reservas_pendentes import expirar_reservas_pendentes
+from infraestrutura.repositorios_postgres import RepositorioReservaPostgres
+
+
+@app.task(name="tarefas.expirar_reservas")
+def task_expirar_reservas():
+    print("Iniciando varredura de reservas pendentes expiradas...")
+
+    # Exige obrigatoriamente a senha pelas variáveis de ambiente (sem fallback inseguro)
+    senha = os.getenv("DB_PASSWORD") or os.getenv("DB_PASS") or os.getenv("POSTGRES_PASSWORD")
+    if not senha:
+        raise ValueError("Erro de Configuração: A variável de ambiente DB_PASSWORD (ou equivalente) é obrigatória.")
+
+    # Corrige eventuais caracteres desalinhados trazidos pelo terminal do Windows
+    if isinstance(senha, str):
+        try:
+            senha = senha.encode('latin1').decode('utf-8')
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            pass
+
+    # Captura os parâmetros de conexão via variáveis de ambiente com fallbacks locais
+    db_host = os.getenv("DB_HOST", "localhost")
+    db_name = os.getenv("DB_NAME", "emprestimo")
+    db_user = os.getenv("DB_USER", "postgres")
+    db_port = os.getenv("DB_PORT", "5432")
+
+    conexao = psycopg2.connect(
+        dbname=db_name,
+        user=db_user,
+        password=senha,
+        host=db_host,
+        port=db_port
+    )
+    try:
+        repositorio = RepositorioReservaPostgres(conexao)
+        ids_expirados = expirar_reservas_pendentes(repositorio, janela=timedelta(hours=48))
+        print(f"Varredura concluída. Reservas expiradas: {ids_expirados}")
+        return ids_expirados
+    finally:
+        conexao.close()
+PS C:\Git\emprestimos-biblioteca> # Bloco 12 - Leituras dos itens 5 e 6 (só leitura)
+PS C:\Git\emprestimos-biblioteca> # Caso de uso de expiração completo
+PS C:\Git\emprestimos-biblioteca> git show origin/main:arquitetura/aplicacao/expirar_reservas_pendentes.py 2>&1 | Out-Host
+# aplicacao/expirar_reservas_pendentes.py
+
+from datetime import datetime, timedelta
+from typing import Protocol
+
+from dominio.reserva import Reserva
+
+
+class RepositorioReservas(Protocol):
+    def buscar_aguardando_retirada(self) -> list[Reserva]:
+        ...
+
+    def marcar_como_expirada(self, reserva_id: int) -> None:
+        ...
+
+
+def expirar_reservas_pendentes(
+    repositorio: RepositorioReservas,
+    janela: timedelta = timedelta(hours=48),
+    agora: datetime | None = None,
+) -> list[int]:
+    agora = agora or datetime.now()
+    reservas_ids_expiradas: list[int] = []
+
+    for reserva in repositorio.buscar_aguardando_retirada():
+        if reserva.esta_expirada(janela, agora):
+            repositorio.marcar_como_expirada(reserva.id)
+            reservas_ids_expiradas.append(reserva.id)
+
+    return reservas_ids_expiradas
+PS C:\Git\emprestimos-biblioteca> # SQL de expiração no repositório Postgres (status, janela, UPDATE)
+PS C:\Git\emprestimos-biblioteca> git show origin/main:arquitetura/infraestrutura/repositorios_postgres.py 2>&1 | Select-String -Pattern 'expir|AGUARDANDO|EXPIRADA|interval|UPDATE reservas' -Context 0,3 | Out-Host
+
+>                       AND status IN ('PENDENTE',
+'AGUARDANDO_RETIRADA')
+                  )
+                  """,
+                  (livro_id, excluir_usuario_id),
+>     def buscar_aguardando_retirada(self) -> list[Reserva]:
+          with self._conexao.cursor() as cur:
+              cur.execute(
+                  """
+>                 FROM reservas WHERE status = 'AGUARDANDO_RETIRADA'
+                  """
+              )
+              linhas = cur.fetchall()
+>     def marcar_como_expirada(self, reserva_id: int) -> None:
+          with self._conexao.cursor() as cur:
+              cur.execute(
+                  """
+>                 UPDATE reservas
+>                 SET status = 'EXPIRADA'
+                  WHERE id = %s
+                  """,
+                  (reserva_id,),
+
+
+PS C:\Git\emprestimos-biblioteca> # testar_expiracao_manual.py completo (senha e valores mascarados)
+PS C:\Git\emprestimos-biblioteca> git show origin/main:arquitetura/teste/testar_expiracao_manual.py 2>&1 | ForEach-Object { $_ -replace '(?i)(password|senha|passwd)\s*=\s*.*', '$1=<omitido>' } | Out-Host
+import os
+from datetime import datetime, timedelta
+import psycopg2
+from infraestrutura.repositorios_postgres import RepositorioReservaPostgres
+from aplicacao.expirar_reservas_pendentes import expirar_reservas_pendentes
+
+db_user = os.getenv("DB_USER", "postgres")
+db_password=<omitido>
+if not db_password:
+    raise ValueError("Erro de Configuração: A variável de ambiente DB_PASSWORD é obrigatória.")
+
+db_host = os.getenv("DB_HOST", "localhost")
+db_port = os.getenv("DB_PORT", "5432")
+db_name = os.getenv("DB_NAME", "emprestimo")
+
+DATABASE_URL = os.getenv("DATABASE_URL") or f"postgresql://{db_user}:{db_password}@{db_host}:{db_port}/{db_name}"
+
+def testar_fluxo_expiracao():
+    print("🔌 Conectando ao banco de dados...")
+    conexao = psycopg2.connect(DATABASE_URL)
+
+    try:
+        repositorio = RepositorioReservaPostgres(conexao)
+        aguardando = repositorio.buscar_aguardando_retirada()
+        print(f"📦 Reservas atualmente 'AGUARDANDO_RETIRADA': {len(aguardando)}")
+
+        for r in aguardando:
+            print(f"   - Reserva ID: {r.id} | Notificado em: {r.notificado_em}")
+
+        print("\n⏳ Executando o caso de uso 'expirar_reservas_pendentes'...")
+        ids_expiradas = expirar_reservas_pendentes(
+            repositorio=repositorio,
+            janela=timedelta(hours=48),
+            agora=datetime.now()
+        )
+        print(f"✨ Resultado: {len(ids_expiradas)} reserva(s) foram expiradas nesta execução: {ids_expiradas}")
+
+    finally:
+        conexao.close()
+        print("🔌 Conexão fechada.")
+
+if __name__ == "__main__":
+    testar_fluxo_expiracao()
+PS C:\Git\emprestimos-biblioteca> # Bloco 13 - Conclusão pré-execução (nada executado)
+PS C:\Git\emprestimos-biblioteca> # Registro na transcrição
+PS C:\Git\emprestimos-biblioteca> @'
+CONCLUSÃO PRÉ-EXECUÇÃO (expectativa a partir da leitura; não é resultado)
+Itens 1 e 2 (9 testes, todos passam): expectativa de NÃO reproduzida. A leitura mostra 7 funções de teste em test_criar_emprestimo.py, sem os 2 de prazo. A contagem real só a execução mostra: o pytest.ini também coleta testar_*.py e teste_integracao_*.py, e esses precisam de Postgres, Redis e servico-prazo.
+Item 3 (a troca de estratégia não quebrou a invariante): é interpretação. Nenhum dos 7 testes cita PrazoComFilaDeReserva, então o resultado do pytest não mostra a troca de estratégia.
+Item 4 (worker com --pool=solo): expectativa de PARCIAL. O comando existe no README, mas não diz o diretório e exige Redis, .env e Python.
+Item 5 (.delay()): expectativa de NÃO reproduzida pelo README. O README não diz como disparar, e o script do repositório (testar_expiracao_manual.py) chama o caso de uso direto, sem .delay(). Desbloqueio fora do repositório: disparar a task por linha de comando.
+Item 6 (AGUARDANDO_RETIRADA para EXPIRADA via psql): expectativa de PARCIAL. Faltam seed da reserva vencida e comando psql de conferência, ambos fora do repositório.
+Itens 7 e 8 (2,05 s e 0,0012 s): expectativa de PARCIAL. O script mede o tempo, mas não tem atraso e o repositório não explica o 2,05 s; só a ordem de grandeza (2ª consulta bem mais rápida) pode ser reproduzida.
+Item 9 (empréstimo dispara invalidação): expectativa de PARCIAL. O script chama invalidar_disponibilidade direto, não faz empréstimo.
+Item 10 (consulta seguinte volta a ser miss com dado atualizado): expectativa de PARCIAL. O script só imprime os resultados, sem assert.
+Geral: o README não manda docker-compose; Postgres e Redis são necessários e não há seed. O .env está versionado e virá no clone.
+'@ | Out-Host
+CONCLUSÃO PRÉ-EXECUÇÃO (expectativa a partir da leitura; não é resultado)
+Itens 1 e 2 (9 testes, todos passam): expectativa de NÃO reproduzida. A leitura mostra 7 funções de teste em test_criar_emprestimo.py, sem os 2 de prazo. A contagem real só a execução mostra: o pytest.ini também coleta testar_*.py e teste_integracao_*.py, e esses precisam de Postgres, Redis e servico-prazo.
+Item 3 (a troca de estratégia não quebrou a invariante): é interpretação. Nenhum dos 7 testes cita PrazoComFilaDeReserva, então o resultado do pytest não mostra a troca de estratégia.
+Item 4 (worker com --pool=solo): expectativa de PARCIAL. O comando existe no README, mas não diz o diretório e exige Redis, .env e Python.
+Item 5 (.delay()): expectativa de NÃO reproduzida pelo README. O README não diz como disparar, e o script do repositório (testar_expiracao_manual.py) chama o caso de uso direto, sem .delay(). Desbloqueio fora do repositório: disparar a task por linha de comando.
+Item 6 (AGUARDANDO_RETIRADA para EXPIRADA via psql): expectativa de PARCIAL. Faltam seed da reserva vencida e comando psql de conferência, ambos fora do repositório.
+Itens 7 e 8 (2,05 s e 0,0012 s): expectativa de PARCIAL. O script mede o tempo, mas não tem atraso e o repositório não explica o 2,05 s; só a ordem de grandeza (2ª consulta bem mais rápida) pode ser reproduzida.
+Item 9 (empréstimo dispara invalidação): expectativa de PARCIAL. O script chama invalidar_disponibilidade direto, não faz empréstimo.
+Item 10 (consulta seguinte volta a ser miss com dado atualizado): expectativa de PARCIAL. O script só imprime os resultados, sem assert.
+Geral: o README não manda docker-compose; Postgres e Redis são necessários e não há seed. O .env está versionado e virá no clone.
+PS C:\Git\emprestimos-biblioteca> Stop-Transcript
+Transcrição interrompida, o arquivo de saída é C:\Git\emprestimos-biblioteca\docs\diagnostico\evidencias\cenario-4\cenario-4.txt
+**********************
+Início da transcrição do Windows PowerShell
+Hora de início: 20261125160304
+Nome de Usuário: DESKTOP-G6SH7L9\julia
+Executar como Usuário: DESKTOP-G6SH7L9\julia
+Nome da Configuração: 
+Computador: DESKTOP-G6SH7L9 (Microsoft Windows NT 10.0.26300.0)
+Aplicativo Host: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+ID do Processo: 11600
+PSVersion: 5.1.26100.10068
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10068
+BuildVersion: 10.0.26100.10068
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcrição iniciada, o arquivo de saída é C:\Git\emprestimos-biblioteca\docs\diagnostico\evidencias\cenario-4\cenario-4.txt
+PS C:\Git\emprestimos-biblioteca> # Bloco 14 - Reabertura, clone limpo e venv
+PS C:\Git\emprestimos-biblioteca> # URL do origin (guardada em $url)
+PS C:\Git\emprestimos-biblioteca> $url = git remote get-url origin
+PS C:\Git\emprestimos-biblioteca> $url | Out-Host
+https://github.com/juliagasparin/emprestimos-biblioteca.git
+PS C:\Git\emprestimos-biblioteca> # Pasta do clone ainda não existe (False = livre)
+PS C:\Git\emprestimos-biblioteca> Test-Path C:\Git\clone-limpo-c4 | Out-Host
+False
+PS C:\Git\emprestimos-biblioteca> # Clone novo, fora do repo
+PS C:\Git\emprestimos-biblioteca> git clone $url C:\Git\clone-limpo-c4 2>&1 | ForEach-Object { "$_" } | Out-Host
+Cloning into 'C:\Git\clone-limpo-c4'...
+PS C:\Git\emprestimos-biblioteca> # Checkout do SHA anotado no Bloco 6
+PS C:\Git\emprestimos-biblioteca> Set-Location C:\Git\clone-limpo-c4
+PS C:\Git\clone-limpo-c4> git checkout c3f2d4d62cc0b0446f22ec54bbf76eb8653b590a 2>&1 | ForEach-Object { "$_" } | Out-Host
+Note: switching to 'c3f2d4d62cc0b0446f22ec54bbf76eb8653b590a'.
+System.Management.Automation.RemoteException
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+System.Management.Automation.RemoteException
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+System.Management.Automation.RemoteException
+  git switch -c <new-branch-name>
+System.Management.Automation.RemoteException
+Or undo this operation with:
+System.Management.Automation.RemoteException
+  git switch -
+System.Management.Automation.RemoteException
+Turn off this advice by setting config variable advice.detachedHead to false
+System.Management.Automation.RemoteException
+HEAD is now at c3f2d4d Merge pull request #4 from juliagasparin/docs/diagnostico
+PS C:\Git\clone-limpo-c4> # HEAD confere com o SHA (c3f2d4d6...)
+PS C:\Git\clone-limpo-c4> git rev-parse HEAD | Out-Host
+c3f2d4d62cc0b0446f22ec54bbf76eb8653b590a
+PS C:\Git\clone-limpo-c4> # Clone sem alterações
+PS C:\Git\clone-limpo-c4> git status --short | Out-Host
+PS C:\Git\clone-limpo-c4> # .env veio versionado (só existência, sem abrir)
+PS C:\Git\clone-limpo-c4> Test-Path .env | Out-Host
+True
+PS C:\Git\clone-limpo-c4> # Versão do Python (o README não diz qual)
+PS C:\Git\clone-limpo-c4> python --version 2>&1 | Out-Host
+Python 3.14.7
+PS C:\Git\clone-limpo-c4> # Venv novo dentro do clone
+PS C:\Git\clone-limpo-c4> python -m venv .venv 2>&1 | Out-Host
+PS C:\Git\clone-limpo-c4> # Venv criado (True = ok)
+PS C:\Git\clone-limpo-c4> Test-Path .venv\Scripts\python.exe | Out-Host
+True
+PS C:\Git\clone-limpo-c4> # Bloco 15 - README do clone, venv vazio, dependências e coleta
+PS C:\Git\clone-limpo-c4> # Pasta do clone e encoding
+PS C:\Git\clone-limpo-c4> Set-Location C:\Git\clone-limpo-c4
+PS C:\Git\clone-limpo-c4> [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+PS C:\Git\clone-limpo-c4> # Sem .pyc novo no clone (o repo versiona __pycache__)
+PS C:\Git\clone-limpo-c4> $env:PYTHONDONTWRITEBYTECODE = "1"
+PS C:\Git\clone-limpo-c4> (Get-Location).Path | Out-Host
+C:\Git\clone-limpo-c4
+PS C:\Git\clone-limpo-c4> # README do clone: Como Rodar (Geral), linhas 37 a 52
+PS C:\Git\clone-limpo-c4> $r = Get-Content README.md -Encoding UTF8
+PS C:\Git\clone-limpo-c4> 37..52 | ForEach-Object { "${_}: $($r[$_-1])" } | Out-Host
+37: ## Como Rodar (Geral)
+38:
+39: **Pré-requisitos:** PostgreSQL e Redis disponíveis (local ou em contêiner) e um
+40: arquivo `.env` na raiz com as variáveis de ambiente.
+41:
+42: ```bash
+43: # Microsserviço de prazo
+44: cd servico-prazo && uvicorn main:app --reload --port 8001
+45:
+46: # API principal (na raiz do repositório)
+47: uvicorn api.main:app --reload --port 8000
+48:
+49: # Frontend
+50: cd frontend && npm install && npm run dev
+51: ```
+52:
+PS C:\Git\clone-limpo-c4> # README do clone: comando de teste da Etapa 3, linhas 195 a 208
+PS C:\Git\clone-limpo-c4> 195..208 | ForEach-Object { "${_}: $($r[$_-1])" } | Out-Host
+195: A limitação da Etapa 2 é resolvida no construtor de `Emprestimo`
+196: (`dominio/emprestimo.py`): se a reserva não pertencer ao mesmo `usuario_id` e
+197: `livro_id` do empréstimo, ou não estiver `PENDENTE`/`AGUARDANDO_RETIRADA`, a criação
+198: do objeto falha com `ValueError` — o empréstimo inconsistente nunca chega a ser
+199: persistido.
+200:
+201: ### Testado localmente
+202:
+203: 7 testes (`pytest teste/ -v`) cobrindo criação com/sem
+204: reserva, reserva de outro usuário, outro livro, cancelada, já atendida, e exemplar
+205: já emprestado. Todos passando.
+206:
+207: ---
+208:
+PS C:\Git\clone-limpo-c4> # Pytest no venv vazio, na pasta arquitetura (esperado: erro, sem pytest instalado)
+PS C:\Git\clone-limpo-c4> Set-Location arquitetura
+PS C:\Git\clone-limpo-c4\arquitetura> ..\.venv\Scripts\python.exe -m pytest teste/ -v 2>&1 | ForEach-Object { "$_" } | Out-Host
+C:\Git\clone-limpo-c4\.venv\Scripts\python.exe: No module named pytest
+PS C:\Git\clone-limpo-c4\arquitetura> # Desbloqueio fora do README: instala o requirements.txt da raiz no venv
+PS C:\Git\clone-limpo-c4\arquitetura> Set-Location ..
+PS C:\Git\clone-limpo-c4> .\.venv\Scripts\python.exe -m pip install -r requirements.txt 2>&1 | ForEach-Object { "$_" } | Out-Host
+Collecting amqp==5.3.1 (from -r requirements.txt (line 1))
+  Using cached amqp-5.3.1-py3-none-any.whl.metadata (8.9 kB)
+Collecting annotated-doc==0.0.5 (from -r requirements.txt (line 2))
+  Using cached annotated_doc-0.0.5-py3-none-any.whl.metadata (6.5 kB)
+Collecting annotated-types==0.8.0 (from -r requirements.txt (line 3))
+  Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting anyio==4.14.2 (from -r requirements.txt (line 4))
+  Using cached anyio-4.14.2-py3-none-any.whl.metadata (4.6 kB)
+Collecting billiard==4.2.4 (from -r requirements.txt (line 5))
+  Using cached billiard-4.2.4-py3-none-any.whl.metadata (4.8 kB)
+Collecting celery==5.6.3 (from -r requirements.txt (line 6))
+  Using cached celery-5.6.3-py3-none-any.whl.metadata (23 kB)
+Collecting certifi==2026.7.22 (from -r requirements.txt (line 7))
+  Using cached certifi-2026.7.22-py3-none-any.whl.metadata (2.5 kB)
+Collecting charset-normalizer==3.5.1 (from -r requirements.txt (line 8))
+  Using cached charset_normalizer-3.5.1-cp314-cp314-win_amd64.whl.metadata (46 kB)
+Collecting click==8.5.0 (from -r requirements.txt (line 9))
+  Using cached click-8.5.0-py3-none-any.whl.metadata (2.6 kB)
+Collecting click-didyoumean==0.3.1 (from -r requirements.txt (line 10))
+  Using cached click_didyoumean-0.3.1-py3-none-any.whl.metadata (3.9 kB)
+Collecting click-plugins==1.1.1.2 (from -r requirements.txt (line 11))
+  Using cached click_plugins-1.1.1.2-py2.py3-none-any.whl.metadata (6.5 kB)
+Collecting click-repl==0.3.0 (from -r requirements.txt (line 12))
+  Using cached click_repl-0.3.0-py3-none-any.whl.metadata (3.6 kB)
+Collecting colorama==0.4.6 (from -r requirements.txt (line 13))
+  Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Collecting contourpy==1.3.3 (from -r requirements.txt (line 14))
+  Using cached contourpy-1.3.3-cp314-cp314-win_amd64.whl.metadata (5.5 kB)
+Collecting cycler==0.12.1 (from -r requirements.txt (line 15))
+  Using cached cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fastapi==0.141.1 (from -r requirements.txt (line 16))
+  Using cached fastapi-0.141.1-py3-none-any.whl.metadata (27 kB)
+Collecting fonttools==4.63.0 (from -r requirements.txt (line 17))
+  Using cached fonttools-4.63.0-cp314-cp314-win_amd64.whl.metadata (121 kB)
+Collecting formulaic==1.2.2 (from -r requirements.txt (line 18))
+  Using cached formulaic-1.2.2-py3-none-any.whl.metadata (7.0 kB)
+Collecting h11==0.16.0 (from -r requirements.txt (line 19))
+  Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting idna==3.19 (from -r requirements.txt (line 20))
+  Using cached idna-3.19-py3-none-any.whl.metadata (9.2 kB)
+Collecting iniconfig==2.3.0 (from -r requirements.txt (line 21))
+  Using cached iniconfig-2.3.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting interface_meta==2.0.1 (from -r requirements.txt (line 22))
+  Using cached interface_meta-2.0.1-py3-none-any.whl.metadata (6.4 kB)
+Collecting kiwisolver==1.5.1 (from -r requirements.txt (line 23))
+  Using cached kiwisolver-1.5.1-cp314-cp314-win_amd64.whl.metadata (5.2 kB)
+Collecting kombu==5.6.2 (from -r requirements.txt (line 24))
+  Using cached kombu-5.6.2-py3-none-any.whl.metadata (3.5 kB)
+Collecting matplotlib==3.11.1 (from -r requirements.txt (line 25))
+  Using cached matplotlib-3.11.1-cp314-cp314-win_amd64.whl.metadata (80 kB)
+Collecting narwhals==2.25.0 (from -r requirements.txt (line 26))
+  Using cached narwhals-2.25.0-py3-none-any.whl.metadata (15 kB)
+Collecting numpy==2.5.2 (from -r requirements.txt (line 27))
+  Using cached numpy-2.5.2-cp314-cp314-win_amd64.whl.metadata (6.6 kB)
+Collecting packaging==26.3 (from -r requirements.txt (line 28))
+  Using cached packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+Collecting pandas==3.0.5 (from -r requirements.txt (line 29))
+  Using cached pandas-3.0.5-cp314-cp314-win_amd64.whl.metadata (19 kB)
+Collecting patsy==1.0.3 (from -r requirements.txt (line 30))
+  Using cached patsy-1.0.3-py2.py3-none-any.whl.metadata (3.7 kB)
+Collecting pillow==12.3.0 (from -r requirements.txt (line 31))
+  Using cached pillow-12.3.0-cp314-cp314-win_amd64.whl.metadata (9.3 kB)
+Collecting pluggy==1.6.0 (from -r requirements.txt (line 32))
+  Using cached pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+Collecting prompt_toolkit==3.0.53 (from -r requirements.txt (line 33))
+  Using cached prompt_toolkit-3.0.53-py3-none-any.whl.metadata (6.4 kB)
+Collecting psycopg==3.3.6 (from -r requirements.txt (line 34))
+  Using cached psycopg-3.3.6-py3-none-any.whl.metadata (4.4 kB)
+Collecting psycopg-binary==3.3.6 (from -r requirements.txt (line 35))
+  Using cached psycopg_binary-3.3.6-cp314-cp314-win_amd64.whl.metadata (2.8 kB)
+Collecting psycopg2-binary==2.9.13 (from -r requirements.txt (line 36))
+  Using cached psycopg2_binary-2.9.13-cp314-cp314-win_amd64.whl.metadata (5.1 kB)
+Collecting pydantic==2.13.5 (from -r requirements.txt (line 37))
+  Using cached pydantic-2.13.5-py3-none-any.whl.metadata (110 kB)
+Collecting pydantic_core==2.46.5 (from -r requirements.txt (line 38))
+  Using cached pydantic_core-2.46.5-cp314-cp314-win_amd64.whl.metadata (6.7 kB)
+Collecting Pygments==2.20.0 (from -r requirements.txt (line 39))
+  Using cached pygments-2.20.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting pyparsing==3.3.2 (from -r requirements.txt (line 40))
+  Using cached pyparsing-3.3.2-py3-none-any.whl.metadata (5.8 kB)
+Collecting pytest==9.1.1 (from -r requirements.txt (line 41))
+  Using cached pytest-9.1.1-py3-none-any.whl.metadata (7.6 kB)
+Collecting python-dateutil==2.9.0.post0 (from -r requirements.txt (line 42))
+  Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+Collecting python-dotenv==1.2.3 (from -r requirements.txt (line 43))
+  Using cached python_dotenv-1.2.3-py3-none-any.whl.metadata (29 kB)
+Collecting redis==8.1.0 (from -r requirements.txt (line 44))
+  Using cached redis-8.1.0-py3-none-any.whl.metadata (16 kB)
+Collecting requests==2.34.2 (from -r requirements.txt (line 45))
+  Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting scipy==1.18.1 (from -r requirements.txt (line 46))
+  Using cached scipy-1.18.1-cp314-cp314-win_amd64.whl.metadata (61 kB)
+Collecting seaborn==0.13.2 (from -r requirements.txt (line 47))
+  Using cached seaborn-0.13.2-py3-none-any.whl.metadata (5.4 kB)
+Collecting six==1.17.0 (from -r requirements.txt (line 48))
+  Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting starlette==1.6.0 (from -r requirements.txt (line 49))
+  Using cached starlette-1.6.0-py3-none-any.whl.metadata (6.4 kB)
+Collecting statsmodels==0.15.0 (from -r requirements.txt (line 50))
+  Using cached statsmodels-0.15.0-cp314-cp314-win_amd64.whl.metadata (9.6 kB)
+Collecting typing-inspection==0.4.4 (from -r requirements.txt (line 51))
+  Using cached typing_inspection-0.4.4-py3-none-any.whl.metadata (2.6 kB)
+Collecting typing_extensions==4.16.0 (from -r requirements.txt (line 52))
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting tzdata==2026.3 (from -r requirements.txt (line 53))
+  Using cached tzdata-2026.3-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting tzlocal==5.4.4 (from -r requirements.txt (line 54))
+  Using cached tzlocal-5.4.4-py3-none-any.whl.metadata (7.7 kB)
+Collecting urllib3==2.7.0 (from -r requirements.txt (line 55))
+  Using cached urllib3-2.7.0-py3-none-any.whl.metadata (6.9 kB)
+Collecting uvicorn==0.52.4 (from -r requirements.txt (line 56))
+  Using cached uvicorn-0.52.4-py3-none-any.whl.metadata (6.6 kB)
+Collecting vine==5.1.0 (from -r requirements.txt (line 57))
+  Using cached vine-5.1.0-py3-none-any.whl.metadata (2.7 kB)
+Collecting wcwidth==0.8.3 (from -r requirements.txt (line 58))
+  Using cached wcwidth-0.8.3-py3-none-any.whl.metadata (43 kB)
+Collecting wrapt==2.4.0 (from -r requirements.txt (line 59))
+  Using cached wrapt-2.4.0-cp314-cp314-win_amd64.whl.metadata (7.6 kB)
+Using cached amqp-5.3.1-py3-none-any.whl (50 kB)
+Using cached vine-5.1.0-py3-none-any.whl (9.6 kB)
+Using cached annotated_doc-0.0.5-py3-none-any.whl (5.3 kB)
+Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Using cached anyio-4.14.2-py3-none-any.whl (125 kB)
+Using cached billiard-4.2.4-py3-none-any.whl (87 kB)
+Using cached celery-5.6.3-py3-none-any.whl (451 kB)
+Using cached click-8.5.0-py3-none-any.whl (125 kB)
+Using cached certifi-2026.7.22-py3-none-any.whl (136 kB)
+Using cached charset_normalizer-3.5.1-cp314-cp314-win_amd64.whl (204 kB)
+Using cached click_didyoumean-0.3.1-py3-none-any.whl (3.6 kB)
+Using cached click_plugins-1.1.1.2-py2.py3-none-any.whl (11 kB)
+Using cached click_repl-0.3.0-py3-none-any.whl (10 kB)
+Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Using cached contourpy-1.3.3-cp314-cp314-win_amd64.whl (232 kB)
+Using cached cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Using cached fastapi-0.141.1-py3-none-any.whl (131 kB)
+Using cached fonttools-4.63.0-cp314-cp314-win_amd64.whl (2.3 MB)
+Using cached formulaic-1.2.2-py3-none-any.whl (118 kB)
+Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+Using cached idna-3.19-py3-none-any.whl (68 kB)
+Using cached iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+Using cached interface_meta-2.0.1-py3-none-any.whl (15 kB)
+Using cached kiwisolver-1.5.1-cp314-cp314-win_amd64.whl (72 kB)
+Using cached kombu-5.6.2-py3-none-any.whl (214 kB)
+Using cached matplotlib-3.11.1-cp314-cp314-win_amd64.whl (9.5 MB)
+Using cached narwhals-2.25.0-py3-none-any.whl (467 kB)
+Using cached numpy-2.5.2-cp314-cp314-win_amd64.whl (12.6 MB)
+Using cached packaging-26.3-py3-none-any.whl (129 kB)
+Using cached pandas-3.0.5-cp314-cp314-win_amd64.whl (10.0 MB)
+Using cached patsy-1.0.3-py2.py3-none-any.whl (233 kB)
+Using cached pillow-12.3.0-cp314-cp314-win_amd64.whl (7.2 MB)
+Using cached pluggy-1.6.0-py3-none-any.whl (20 kB)
+Using cached prompt_toolkit-3.0.53-py3-none-any.whl (392 kB)
+Using cached psycopg-3.3.6-py3-none-any.whl (215 kB)
+Using cached psycopg_binary-3.3.6-cp314-cp314-win_amd64.whl (3.8 MB)
+Using cached psycopg2_binary-2.9.13-cp314-cp314-win_amd64.whl (2.9 MB)
+Using cached pydantic-2.13.5-py3-none-any.whl (472 kB)
+Using cached pydantic_core-2.46.5-cp314-cp314-win_amd64.whl (2.0 MB)
+Using cached pygments-2.20.0-py3-none-any.whl (1.2 MB)
+Using cached pyparsing-3.3.2-py3-none-any.whl (122 kB)
+Using cached pytest-9.1.1-py3-none-any.whl (386 kB)
+Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+Using cached python_dotenv-1.2.3-py3-none-any.whl (22 kB)
+Using cached redis-8.1.0-py3-none-any.whl (560 kB)
+Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+Using cached urllib3-2.7.0-py3-none-any.whl (131 kB)
+Using cached scipy-1.18.1-cp314-cp314-win_amd64.whl (37.4 MB)
+Using cached seaborn-0.13.2-py3-none-any.whl (294 kB)
+Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+Using cached starlette-1.6.0-py3-none-any.whl (75 kB)
+Using cached statsmodels-0.15.0-cp314-cp314-win_amd64.whl (11.3 MB)
+Using cached typing_inspection-0.4.4-py3-none-any.whl (14 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached tzdata-2026.3-py2.py3-none-any.whl (348 kB)
+Using cached tzlocal-5.4.4-py3-none-any.whl (18 kB)
+Using cached uvicorn-0.52.4-py3-none-any.whl (79 kB)
+Using cached wcwidth-0.8.3-py3-none-any.whl (331 kB)
+Using cached wrapt-2.4.0-cp314-cp314-win_amd64.whl (96 kB)
+Installing collected packages: wrapt, wcwidth, vine, urllib3, tzdata, typing_extensions, six, redis, python-dotenv, pyparsing, Pygments, psycopg2-binary, psycopg-binary, pluggy, pillow, packaging, numpy, narwhals, kiwisolver, interface_meta, iniconfig, idna, h11, fonttools, cycler, colorama, click, charset-normalizer, certifi, billiard, annotated-types, annotated-doc, uvicorn, tzlocal, typing-inspection, scipy, requests, python-dateutil, pytest, pydantic_core, psycopg, prompt_toolkit, patsy, contourpy, click-plugins, click-didyoumean, anyio, amqp, starlette, pydantic, pandas, matplotlib, kombu, click-repl, seaborn, formulaic, fastapi, celery, statsmodels
+
+Successfully installed Pygments-2.20.0 amqp-5.3.1 annotated-doc-0.0.5 annotated-types-0.8.0 anyio-4.14.2 billiard-4.2.4 celery-5.6.3 certifi-2026.7.22 charset-normalizer-3.5.1 click-8.5.0 click-didyoumean-0.3.1 click-plugins-1.1.1.2 click-repl-0.3.0 colorama-0.4.6 contourpy-1.3.3 cycler-0.12.1 fastapi-0.141.1 fonttools-4.63.0 formulaic-1.2.2 h11-0.16.0 idna-3.19 iniconfig-2.3.0 interface_meta-2.0.1 kiwisolver-1.5.1 kombu-5.6.2 matplotlib-3.11.1 narwhals-2.25.0 numpy-2.5.2 packaging-26.3 pandas-3.0.5 patsy-1.0.3 pillow-12.3.0 pluggy-1.6.0 prompt_toolkit-3.0.53 psycopg-3.3.6 psycopg-binary-3.3.6 psycopg2-binary-2.9.13 pydantic-2.13.5 pydantic_core-2.46.5 pyparsing-3.3.2 pytest-9.1.1 python-dateutil-2.9.0.post0 python-dotenv-1.2.3 redis-8.1.0 requests-2.34.2 scipy-1.18.1 seaborn-0.13.2 six-1.17.0 starlette-1.6.0 statsmodels-0.15.0 typing-inspection-0.4.4 typing_extensions-4.16.0 tzdata-2026.3 tzlocal-5.4.4 urllib3-2.7.0 uvicorn-0.52.4 vine-5.1.0 wcwidth-0.8.3 wrapt-2.4.0
+System.Management.Automation.RemoteException
+[notice] A new release of pip is available: 26.2.1 -> 26.3
+[notice] To update, run: C:\Git\clone-limpo-c4\.venv\Scripts\python.exe -m pip install --upgrade pip
+PS C:\Git\clone-limpo-c4> # Versões instaladas (comparar com o requirements.txt)
+PS C:\Git\clone-limpo-c4> .\.venv\Scripts\python.exe -m pip list 2>&1 | Select-String -Pattern '^(pytest|celery|redis|psycopg|python-dotenv)\s' | Out-Host
+
+celery             5.6.3
+psycopg            3.3.6
+pytest             9.1.1
+python-dotenv      1.2.3
+redis              8.1.0
+
+
+PS C:\Git\clone-limpo-c4> # Coleta de testes sem executar (quantos o pytest.ini da main coleta)
+PS C:\Git\clone-limpo-c4> Set-Location arquitetura
+PS C:\Git\clone-limpo-c4\arquitetura> ..\.venv\Scripts\python.exe -m pytest teste/ --collect-only -q 2>&1 | ForEach-Object { "$_" } | Out-Host
+teste/test_criar_emprestimo.py::test_criar_emprestimo_sem_reserva_funciona
+teste/test_criar_emprestimo.py::test_criar_emprestimo_com_reserva_coerente_funciona
+teste/test_criar_emprestimo.py::test_criar_emprestimo_com_reserva_de_outro_usuario_falha
+teste/test_criar_emprestimo.py::test_criar_emprestimo_com_reserva_de_outro_livro_falha
+teste/test_criar_emprestimo.py::test_criar_emprestimo_com_reserva_cancelada_falha
+teste/test_criar_emprestimo.py::test_criar_emprestimo_com_reserva_ja_atendida_falha
+teste/test_criar_emprestimo.py::test_criar_emprestimo_exemplar_ja_emprestado_falha
+teste/teste_integracao_prazo_remoto.py::testar_integracao_caminho_feliz
+teste/teste_integracao_prazo_remoto.py::testar_integracao_fallback_indisponivel
+
+=================================== ERRORS ====================================
+______________ ERROR collecting teste/testar_expiracao_manual.py ______________
+teste\testar_expiracao_manual.py:10: in <module>
+    raise ValueError("Erro de Configura��o: A vari�vel de ambiente DB_PASSWORD � obrigat�ria.")
+E   ValueError: Erro de Configura��o: A vari�vel de ambiente DB_PASSWORD � obrigat�ria.
+=========================== short test summary info ===========================
+ERROR teste/testar_expiracao_manual.py - ValueError: Erro de Configura��o: A ...
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+9 tests collected, 1 error in 1.06s
+PS C:\Git\clone-limpo-c4\arquitetura> # Bloco 16 - pytest literal do README e versão adaptada
+PS C:\Git\clone-limpo-c4\arquitetura> # Pasta do pytest e encoding
+PS C:\Git\clone-limpo-c4\arquitetura> Set-Location C:\Git\clone-limpo-c4\arquitetura
+PS C:\Git\clone-limpo-c4\arquitetura> [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+PS C:\Git\clone-limpo-c4\arquitetura> $env:PYTHONDONTWRITEBYTECODE = "1"
+PS C:\Git\clone-limpo-c4\arquitetura> (Get-Location).Path | Out-Host
+C:\Git\clone-limpo-c4\arquitetura
+PS C:\Git\clone-limpo-c4\arquitetura> # DB_PASSWORD não definida nesta sessão (False = ausente, valor não é mostrado)
+PS C:\Git\clone-limpo-c4\arquitetura> Test-Path Env:DB_PASSWORD | Out-Host
+False
+PS C:\Git\clone-limpo-c4\arquitetura> # Comando literal do README, sem alterar nada
+PS C:\Git\clone-limpo-c4\arquitetura> ..\.venv\Scripts\python.exe -m pytest teste/ -v 2>&1 | ForEach-Object { "$_" } | Out-Host
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- C:\Git\clone-limpo-c4\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Git\clone-limpo-c4\arquitetura
+configfile: pytest.ini
+plugins: anyio-4.14.2
+collecting ... collected 9 items / 1 error
+
+=================================== ERRORS ====================================
+______________ ERROR collecting teste/testar_expiracao_manual.py ______________
+teste\testar_expiracao_manual.py:10: in <module>
+    raise ValueError("Erro de Configura��o: A vari�vel de ambiente DB_PASSWORD � obrigat�ria.")
+E   ValueError: Erro de Configura��o: A vari�vel de ambiente DB_PASSWORD � obrigat�ria.
+=========================== short test summary info ===========================
+ERROR teste/testar_expiracao_manual.py - ValueError: Erro de Configura��o: A ...
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+============================== 1 error in 0.52s ===============================
+PS C:\Git\clone-limpo-c4\arquitetura> # Markers nos arquivos de teste (nome do arquivo e linha)
+PS C:\Git\clone-limpo-c4\arquitetura> Select-String -Path teste\*.py -Pattern 'pytest\.mark|pytestmark' | ForEach-Object { "$($_.Filename):$($_.LineNumber): $($_.Line)" } | Out-Host
+teste_integracao_prazo_remoto.py:22: @pytest.mark.integracao
+teste_integracao_prazo_remoto.py:56: @pytest.mark.integracao
+test_criar_emprestimo.py:92: @pytest.mark.unitario
+test_criar_emprestimo.py:102: @pytest.mark.unitario
+test_criar_emprestimo.py:114: @pytest.mark.unitario
+test_criar_emprestimo.py:123: @pytest.mark.unitario
+test_criar_emprestimo.py:132: @pytest.mark.unitario
+test_criar_emprestimo.py:147: @pytest.mark.unitario
+test_criar_emprestimo.py:162: @pytest.mark.unitario
+PS C:\Git\clone-limpo-c4\arquitetura> # Versão adaptada: ignora só o script que exige DB_PASSWORD (desbloqueio fora do README)
+PS C:\Git\clone-limpo-c4\arquitetura> ..\.venv\Scripts\python.exe -m pytest teste/ -v --ignore=teste/testar_expiracao_manual.py 2>&1 | ForEach-Object { "$_" } | Out-Host
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- C:\Git\clone-limpo-c4\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Git\clone-limpo-c4\arquitetura
+configfile: pytest.ini
+plugins: anyio-4.14.2
+collecting ... collected 9 items
+
+teste/test_criar_emprestimo.py::test_criar_emprestimo_sem_reserva_funciona PASSED [ 11%]
+teste/test_criar_emprestimo.py::test_criar_emprestimo_com_reserva_coerente_funciona PASSED [ 22%]
+teste/test_criar_emprestimo.py::test_criar_emprestimo_com_reserva_de_outro_usuario_falha PASSED [ 33%]
+teste/test_criar_emprestimo.py::test_criar_emprestimo_com_reserva_de_outro_livro_falha PASSED [ 44%]
+teste/test_criar_emprestimo.py::test_criar_emprestimo_com_reserva_cancelada_falha PASSED [ 55%]
+teste/test_criar_emprestimo.py::test_criar_emprestimo_com_reserva_ja_atendida_falha PASSED [ 66%]
+teste/test_criar_emprestimo.py::test_criar_emprestimo_exemplar_ja_emprestado_falha PASSED [ 77%]
+teste/teste_integracao_prazo_remoto.py::testar_integracao_caminho_feliz PASSED [ 88%]
+teste/teste_integracao_prazo_remoto.py::testar_integracao_fallback_indisponivel PASSED [100%]
+
+============================== 9 passed in 4.25s ==============================
+PS C:\Git\clone-limpo-c4\arquitetura> # Bloco 17 - Porta 8001 e leitura dos testes de integração (só leitura)
+PS C:\Git\clone-limpo-c4\arquitetura> # Pasta do clone e encoding
+PS C:\Git\clone-limpo-c4\arquitetura> Set-Location C:\Git\clone-limpo-c4\arquitetura
+PS C:\Git\clone-limpo-c4\arquitetura> [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+PS C:\Git\clone-limpo-c4\arquitetura> (Get-Location).Path | Out-Host
+C:\Git\clone-limpo-c4\arquitetura
+PS C:\Git\clone-limpo-c4\arquitetura> # Porta 8001 ouvindo agora (sem saída = ninguém ouvindo)
+PS C:\Git\clone-limpo-c4\arquitetura> $p = Get-NetTCPConnection -LocalPort 8001 -State Listen -ErrorAction SilentlyContinue
+PS C:\Git\clone-limpo-c4\arquitetura> if ($p) { $p | Select-Object LocalAddress, LocalPort, State, OwningProcess | Out-Host } else { "porta 8001: ninguém ouvindo" | Out-Host }
+porta 8001: ninguém ouvindo
+PS C:\Git\clone-limpo-c4\arquitetura> # Teste de integração completo, com número de linha
+PS C:\Git\clone-limpo-c4\arquitetura> $t = Get-Content teste\teste_integracao_prazo_remoto.py -Encoding UTF8
+PS C:\Git\clone-limpo-c4\arquitetura> 1..$t.Count | ForEach-Object { "${_}: $($t[$_-1])" } | Out-Host
+1: # teste_integracao_prazo_remoto.py
+2: import sys
+3: import os
+4: import pytest
+5: from unittest.mock import patch
+6:
+7: sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+8:
+9: import requests
+10: from infraestrutura.politica_prazo_remota import PrazoComFilaDeReservaRemota
+11: from dominio.politica_prazo import PrazoComFilaDeReserva
+12:
+13:
+14: # Mock / Dublê do repositório de reserva para execução dos testes
+15: class RepositorioReservaFakeParaTeste:
+16:     def __init__(self, tem_reserva: bool):
+17:         self._tem_reserva = tem_reserva
+18:
+19:     def existe_reserva_pendente_para_livro(self, livro_id: int, excluir_usuario_id: int) -> bool:
+20:         return self._tem_reserva
+21:
+22: @pytest.mark.integracao
+23: def testar_integracao_caminho_feliz():
+24:     print("\n--- Teste 1: Caminho Feliz (Microsserviço Online) ---")
+25:
+26:     # Cenário 1: Com reserva pendente (deve retornar 7 via microsserviço)
+27:     repo_com_reserva = RepositorioReservaFakeParaTeste(tem_reserva=True)
+28:     fallback = PrazoComFilaDeReserva(repo_reserva=repo_com_reserva)
+29:
+30:     politica_remota = PrazoComFilaDeReservaRemota(
+31:         repo_reserva=repo_com_reserva,
+32:         cliente_http=requests,
+33:         fallback=fallback
+34:     )
+35:
+36:     dias = politica_remota.calcular_dias(usuario_id=1, livro_id=10)
+37:     print(f"Resultado com reserva (esperado 7): {dias}")
+38:     assert dias == 7, f"Esperado 7, mas veio {dias}"
+39:
+40:     # Cenário 2: Sem reserva pendente (deve retornar 14 via microsserviço)
+41:     repo_sem_reserva = RepositorioReservaFakeParaTeste(tem_reserva=False)
+42:     fallback_sem = PrazoComFilaDeReserva(repo_reserva=repo_sem_reserva)
+43:
+44:     politica_remota_sem = PrazoComFilaDeReservaRemota(
+45:         repo_reserva=repo_sem_reserva,
+46:         cliente_http=requests,
+47:         fallback=fallback_sem
+48:     )
+49:
+50:     dias_sem = politica_remota_sem.calcular_dias(usuario_id=1, livro_id=10)
+51:     print(f"Resultado sem reserva (esperado 14): {dias_sem}")
+52:     assert dias_sem == 14, f"Esperado 14, mas veio {dias_sem}"
+53:
+54:     print("Sucesso! O sistema principal conversou com o microsserviço corretamente.")
+55:
+56: @pytest.mark.integracao
+57: def testar_integracao_fallback_indisponivel():
+58:     print("\n--- Teste 2: Fallback (Microsserviço Indisponível) ---")
+59:
+60:     # Instancia o repositório e o fallback local
+61:     repo_com_reserva = RepositorioReservaFakeParaTeste(tem_reserva=True)
+62:     fallback = PrazoComFilaDeReserva(repo_reserva=repo_com_reserva)
+63:
+64:     # 1. Calculamos o valor que o fallback local retornaria diretamente
+65:     resultado_esperado_local = fallback.calcular_dias(usuario_id=1, livro_id=10)
+66:
+67:     # Instancia a política remota
+68:     politica_remota = PrazoComFilaDeReservaRemota(
+69:         repo_reserva=repo_com_reserva,
+70:         cliente_http=requests,
+71:         fallback=fallback
+72:     )
+73:
+74:     # 2. Espionamos a instância do fallback para garantir que seu método seja invocado
+75:     with patch.object(fallback, 'calcular_dias', wraps=fallback.calcular_dias) as espiao_fallback:
+76:
+77:         # 3. Simulamos a falha de conexão HTTP (ConnectionError/Timeout)
+78:         with patch("requests.post", side_effect=requests.exceptions.ConnectionError("Serviço indisponível")):
+79:
+80:             # 4. Executamos a chamada da política remota com o serviço indisponível
+81:             dias_retornados = politica_remota.calcular_dias(usuario_id=1, livro_id=10)
+82:
+83:             # --- ASSERT 1: O valor retornado bate com a regra de negócio esperada (7) ---
+84:             assert dias_retornados == 7, f"Esperado 7, mas veio {dias_retornados}"
+85:
+86:             # --- ASSERT 2 (Duplo): O valor é exatamente o mesmo retornado pela política local ---
+87:             assert dias_retornados == resultado_esperado_local, (
+88:                 f"Resultado ({dias_retornados}) difere do fallback local ({resultado_esperado_local})"
+89:             )
+90:
+91:             # --- VERIFICAÇÃO RIGOROSA: Confirma que o fallback foi de fato executado ---
+92:             espiao_fallback.assert_called_once_with(1, 10)
+93:             print("Confirmado: O método calcular_dias do fallback foi realmente executado.")
+94:
+95:     print("Sucesso! O fallback foi totalmente provado por execução de código.")
+96:
+97:
+98: if __name__ == "__main__":
+99:     testar_integracao_caminho_feliz()
+100:     testar_integracao_fallback_indisponivel()
+PS C:\Git\clone-limpo-c4\arquitetura> # Política remota completa (URL, timeout e fallback)
+PS C:\Git\clone-limpo-c4\arquitetura> $s = Get-Content infraestrutura\politica_prazo_remota.py -Encoding UTF8
+PS C:\Git\clone-limpo-c4\arquitetura> 1..$s.Count | ForEach-Object { "${_}: $($s[$_-1])" } | Out-Host
+1: import pytest
+2: import os
+3:
+4: from dominio.repositorios import RepositorioReserva
+5: from dominio.politica_prazo import PoliticaPrazo
+6:
+7:
+8: class PrazoComFilaDeReservaRemota(PoliticaPrazo):
+9:     """Mesma regra de PrazoComFilaDeReserva, mas delegada ao servico-prazo via HTTP."""
+10:
+11:     def __init__(
+12:         self,
+13:         repo_reserva: RepositorioReserva,
+14:         cliente_http,
+15:         fallback: PoliticaPrazo,
+16:     ):
+17:         self._repo_reserva = repo_reserva
+18:         self._cliente_http = cliente_http
+19:         self._fallback = fallback
+20:
+21:     def calcular_dias(self, usuario_id: int, livro_id: int) -> int:
+22:         tem_reserva_pendente = self._repo_reserva.existe_reserva_pendente_para_livro(
+23:             livro_id, excluir_usuario_id=usuario_id
+24:         )
+25:         url_servico = os.getenv("SERVICO_PRAZO_URL", "http://127.0.0.1:8001/calcular-prazo")
+26:         try:
+27:             resposta = self._cliente_http.post(
+28:                 url_servico,
+29:                 json={"tem_reserva_pendente": tem_reserva_pendente},
+30:                 timeout=2,
+31:             )
+32:             resposta.raise_for_status()
+33:             return resposta.json() # Pega o número inteiro puro direto
+34:         except (Exception,) as erro:
+35:             return self._fallback.calcular_dias(usuario_id, livro_id)
+PS C:\Git\clone-limpo-c4\arquitetura> # Bloco 18 - Serviços e .env (só verificação)
+PS C:\Git\clone-limpo-c4\arquitetura> # Pasta do clone e encoding
+PS C:\Git\clone-limpo-c4\arquitetura> Set-Location C:\Git\clone-limpo-c4\arquitetura
+PS C:\Git\clone-limpo-c4\arquitetura> [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+PS C:\Git\clone-limpo-c4\arquitetura> $env:PYTHONDONTWRITEBYTECODE = "1"
+PS C:\Git\clone-limpo-c4\arquitetura> (Get-Location).Path | Out-Host
+C:\Git\clone-limpo-c4\arquitetura
+PS C:\Git\clone-limpo-c4\arquitetura> # Carrega o .env na sessão sem imprimir valores (só os nomes)
+PS C:\Git\clone-limpo-c4\arquitetura> Get-Content ..\.env -Encoding UTF8 | Where-Object { $_ -match '^\s*[A-Za-z_][A-Za-z0-9_]*\s*=' } | ForEach-Object {
+  $n, $v = $_ -split '=', 2
+  Set-Item -Path "Env:$($n.Trim())" -Value $v.Trim().Trim('"').Trim("'")
+  "variável carregada: $($n.Trim())"
+} | Out-Host
+variável carregada: DB_NAME
+variável carregada: DB_USER
+variável carregada: DB_PASSWORD
+variável carregada: DB_HOST
+variável carregada: DB_PORT
+variável carregada: REDIS_HOST
+variável carregada: REDIS_PORT
+PS C:\Git\clone-limpo-c4\arquitetura> # Valores que não são segredo
+PS C:\Git\clone-limpo-c4\arquitetura> "DB_HOST=$env:DB_HOST DB_PORT=$env:DB_PORT DB_NAME=$env:DB_NAME DB_USER=$env:DB_USER REDIS_HOST=$env:REDIS_HOST REDIS_PORT=$env:REDIS_PORT" | Out-Host
+DB_HOST=localhost DB_PORT=5432 DB_NAME=emprestimo DB_USER=postgres REDIS_HOST=localhost REDIS_PORT=6379
+PS C:\Git\clone-limpo-c4\arquitetura> # Portas ouvindo (5432 Postgres, 6379 Redis)
+PS C:\Git\clone-limpo-c4\arquitetura> Get-NetTCPConnection -LocalPort 5432,6379 -State Listen -ErrorAction SilentlyContinue | Select-Object LocalAddress, LocalPort, OwningProcess | Out-Host
+
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+::                5432          4424
+127.0.0.1         6379          3924
+0.0.0.0           5432          4424
+
+
+PS C:\Git\clone-limpo-c4\arquitetura> # Ferramentas de linha de comando disponíveis
+PS C:\Git\clone-limpo-c4\arquitetura> Get-Command psql, redis-cli -ErrorAction SilentlyContinue | Select-Object Name, Source | Out-Host
+PS C:\Git\clone-limpo-c4\arquitetura> # Postgres: conexão e reservas por status (senha só no ambiente, não aparece)
+PS C:\Git\clone-limpo-c4\arquitetura> $env:PGPASSWORD = $env:DB_PASSWORD
+PS C:\Git\clone-limpo-c4\arquitetura> psql -h $env:DB_HOST -p $env:DB_PORT -U $env:DB_USER -d $env:DB_NAME -c "select status, count(*) from reservas group by status;" 2>&1 | ForEach-Object { "$_" } | Out-Host
+psql : O termo 'psql' não é reconhecido como nome de cmdlet, função, arquivo de script ou programa operável. Verifique 
+a grafia do nome ou, se um caminho tiver sido incluído, veja se o caminho está correto e tente novamente.
+No linha:1 caractere:1
++ psql -h $env:DB_HOST -p $env:DB_PORT -U $env:DB_USER -d $env:DB_NAME  ...
++ ~~~~
+    + CategoryInfo          : ObjectNotFound: (psql:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+psql : O termo 'psql' não é reconhecido como nome de cmdlet, função,
+arquivo de script ou programa operável. Verifique a grafia do nome ou,
+se um caminho tiver sido incluído, veja se o caminho está correto e
+tente novamente.
+No linha:1 caractere:1
++ psql -h $env:DB_HOST -p $env:DB_PORT -U $env:DB_USER -d $env:DB_NAME
+ ...
++ ~~~~
+    + CategoryInfo          : ObjectNotFound: (psql:String) [], Comman
+   dNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Git\clone-limpo-c4\arquitetura> # Redis: ping pelo Python do venv
+PS C:\Git\clone-limpo-c4\arquitetura> ..\.venv\Scripts\python.exe -c "import os, redis; print('redis ping:', redis.Redis(host=os.getenv('REDIS_HOST','localhost'), port=int(os.getenv('REDIS_PORT','6379'))).ping())" 2>&1 | ForEach-Object { "$_" } | Out-Host
+redis ping: True
+PS C:\Git\clone-limpo-c4\arquitetura> # Bloco 19 - psql e estado do banco (só leitura)
+PS C:\Git\clone-limpo-c4\arquitetura> # Procura o psql.exe instalado (fora do PATH)
+PS C:\Git\clone-limpo-c4\arquitetura> Get-ChildItem "C:\Program Files\PostgreSQL" -Recurse -Filter psql.exe -ErrorAction SilentlyContinue | Select-Object FullName | Out-Host
+
+FullName
+--------
+C:\Program Files\PostgreSQL\18\bin\psql.exe
+C:\Program Files\PostgreSQL\18\pgAdmin 4\runtime\psql.exe
+
+
+PS C:\Git\clone-limpo-c4\arquitetura> # Tabelas e reservas por status via psycopg do venv (desbloqueio fora do README)
+PS C:\Git\clone-limpo-c4\arquitetura> @'
+import os, psycopg
+try:
+    with psycopg.connect(host=os.environ["DB_HOST"], port=os.environ["DB_PORT"], user=os.environ["DB_USER"], password=os.environ["DB_PASSWORD"], dbname=os.environ["DB_NAME"]) as c:
+        cur = c.cursor()
+        cur.execute("select table_name from information_schema.tables where table_schema='public' order by 1")
+        print("tabelas:", [r[0] for r in cur.fetchall()])
+        cur.execute("select status, count(*) from reservas group by status order by 1")
+        print("reservas por status:", cur.fetchall())
+except Exception as e:
+    print("erro:", type(e).__name__, str(e)[:200])
+'@ | ..\.venv\Scripts\python.exe - 2>&1 | ForEach-Object { "$_" } | Out-Host
+tabelas: ['autores', 'emprestimos', 'exemplares', 'livro_autor', 'livros', 'reservas', 'usuarios']
+reservas por status: [('CANCELADA', 2), ('EXPIRADA', 1), ('PENDENTE', 1)]
+PS C:\Git\clone-limpo-c4\arquitetura> # Bloco 20 - Item 4: worker Celery
+PS C:\Git\clone-limpo-c4\arquitetura> # Pasta do clone e encoding
+PS C:\Git\clone-limpo-c4\arquitetura> Set-Location C:\Git\clone-limpo-c4\arquitetura
+PS C:\Git\clone-limpo-c4\arquitetura> [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+PS C:\Git\clone-limpo-c4\arquitetura> $env:PYTHONDONTWRITEBYTECODE = "1"
+PS C:\Git\clone-limpo-c4\arquitetura> (Get-Location).Path | Out-Host
+C:\Git\clone-limpo-c4\arquitetura
+PS C:\Git\clone-limpo-c4\arquitetura> # celery no PATH (sem saída = comando literal do README não existe nesta sessão)
+PS C:\Git\clone-limpo-c4\arquitetura> Get-Command celery -ErrorAction SilentlyContinue | Select-Object Source | Out-Host
+
+Source
+------
+C:\Users\julia\AppData\Local\Programs\Python\Python314\Scripts\celer...
+
+
+PS C:\Git\clone-limpo-c4\arquitetura> # Worker do README pelo Python do venv (desbloqueio fora do README), logs em arquivos temporários
+PS C:\Git\clone-limpo-c4\arquitetura> $py = (Resolve-Path ..\.venv\Scripts\python.exe).Path
+PS C:\Git\clone-limpo-c4\arquitetura> $o = "$env:TEMP\celery-out.txt"; $e = "$env:TEMP\celery-err.txt"
+PS C:\Git\clone-limpo-c4\arquitetura> $w = Start-Process -FilePath $py -ArgumentList "-m celery -A celery_app worker --beat --loglevel=info --pool=solo" -RedirectStandardOutput $o -RedirectStandardError $e -WindowStyle Hidden -PassThru
+PS C:\Git\clone-limpo-c4\arquitetura> # Deixa o worker rodando 20 segundos
+PS C:\Git\clone-limpo-c4\arquitetura> Start-Sleep -Seconds 20
+PS C:\Git\clone-limpo-c4\arquitetura> # Encerra o worker e os processos filhos
+PS C:\Git\clone-limpo-c4\arquitetura> taskkill /PID $w.Id /T /F 2>&1 | Out-Host
+taskkill : ERRO: o processo "2324" não foi encontrado.
+No linha:1 caractere:1
++ taskkill /PID $w.Id /T /F 2>&1 | Out-Host
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERRO: o process...foi enc
+   ontrado.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+PS C:\Git\clone-limpo-c4\arquitetura> Start-Sleep -Seconds 2
+PS C:\Git\clone-limpo-c4\arquitetura> # Logs do worker (stdout e stderr)
+PS C:\Git\clone-limpo-c4\arquitetura> Get-Content $o -Encoding UTF8 | Out-Host
+PS C:\Git\clone-limpo-c4\arquitetura> Get-Content $e -Encoding UTF8 | Out-Host
+Usage: python -m celery worker [OPTIONS]
+Try 'python -m celery worker --help' for help.
+
+Error: Invalid value for '-B' / '--beat': -B option does not work on Windows.  Please run celery beat as a separate service.
+PS C:\Git\clone-limpo-c4\arquitetura> # Sobrou algum processo do celery? (sem saída = encerrado)
+PS C:\Git\clone-limpo-c4\arquitetura> Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'celery_app' } | Select-Object ProcessId | Out-Host
+PS C:\Git\clone-limpo-c4\arquitetura> # Remove os logs temporários
+PS C:\Git\clone-limpo-c4\arquitetura> Remove-Item $o, $e -ErrorAction SilentlyContinue
+PS C:\Git\clone-limpo-c4\arquitetura> # Bloco 21 - Itens 7 a 10: fluxo do cache
+PS C:\Git\clone-limpo-c4\arquitetura> # Saída do Python em UTF-8
+PS C:\Git\clone-limpo-c4\arquitetura> $env:PYTHONIOENCODING = "utf-8"
+PS C:\Git\clone-limpo-c4\arquitetura> # Script do README, rodado na pasta arquitetura (onde ele está)
+PS C:\Git\clone-limpo-c4\arquitetura> ..\.venv\Scripts\python.exe testar_cache_fluxo.py 2>&1 | ForEach-Object { "$_" } | Out-Host
+--- INICIANDO TESTE MANUAL DE CACHE E INVALIDAÇÃO ---
+
+[1] Realizando 1ª consulta (Deve ir ao Banco):
+Resultado: {'livro_id': 1, 'total': 1, 'disponiveis': 0, 'em_estoque': False}
+Tempo decorrido: 2.0945s
+
+[2] Realizando 2ª consulta seguida (Deve vir do Cache Redis):
+Resultado: {'livro_id': 1, 'total': 1, 'disponiveis': 0, 'em_estoque': False}
+Tempo decorrido: 0.0009s
+
+[3] Invalidando o cache do livro...
+Cache invalidado com sucesso!
+
+[4] Realizando consulta após invalidação (Deve ir ao Banco novamente):
+Resultado: {'livro_id': 1, 'total': 1, 'disponiveis': 0, 'em_estoque': False}
+Tempo decorrido: 0.0023s
+
+--- TESTE CONCLUÍDO COM SUCESSO ---
+PS C:\Git\clone-limpo-c4\arquitetura> # Bloco 22 - Item 4: comando literal e versão sem --beat
+PS C:\Git\clone-limpo-c4\arquitetura> # Pasta do clone e encoding
+PS C:\Git\clone-limpo-c4\arquitetura> Set-Location C:\Git\clone-limpo-c4\arquitetura
+PS C:\Git\clone-limpo-c4\arquitetura> [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+PS C:\Git\clone-limpo-c4\arquitetura> $env:PYTHONDONTWRITEBYTECODE = "1"
+PS C:\Git\clone-limpo-c4\arquitetura> $o = "$env:TEMP\celery-out.txt"; $e = "$env:TEMP\celery-err.txt"
+PS C:\Git\clone-limpo-c4\arquitetura> # Comando literal do README, com o celery do PATH (Python global)
+PS C:\Git\clone-limpo-c4\arquitetura> $w = Start-Process -FilePath (Get-Command celery).Source -ArgumentList "-A celery_app worker --beat --loglevel=info --pool=solo" -RedirectStandardOutput $o -RedirectStandardError $e -WindowStyle Hidden -PassThru
+PS C:\Git\clone-limpo-c4\arquitetura> Start-Sleep -Seconds 15
+PS C:\Git\clone-limpo-c4\arquitetura> # Encerra se ainda estiver rodando (erro aqui = já tinha encerrado)
+PS C:\Git\clone-limpo-c4\arquitetura> taskkill /PID $w.Id /T /F 2>&1 | ForEach-Object { "$_" } | Out-Host
+ERRO: o processo "19728" não foi encontrado.
+PS C:\Git\clone-limpo-c4\arquitetura> # Logs do comando literal
+PS C:\Git\clone-limpo-c4\arquitetura> Get-Content $o -Encoding UTF8 | Out-Host
+PS C:\Git\clone-limpo-c4\arquitetura> Get-Content $e -Encoding UTF8 | Out-Host
+Usage: celery worker [OPTIONS]
+Try 'celery worker --help' for help.
+
+Error: Invalid value for '-B' / '--beat': -B option does not work on Windows.  Please run celery beat as a separate service.
+PS C:\Git\clone-limpo-c4\arquitetura> # Versão sem --beat, pelo venv (desbloqueio fora do README)
+PS C:\Git\clone-limpo-c4\arquitetura> $py = (Resolve-Path ..\.venv\Scripts\python.exe).Path
+PS C:\Git\clone-limpo-c4\arquitetura> $w2 = Start-Process -FilePath $py -ArgumentList "-m celery -A celery_app worker --loglevel=info --pool=solo" -RedirectStandardOutput $o -RedirectStandardError $e -WindowStyle Hidden -PassThru
+PS C:\Git\clone-limpo-c4\arquitetura> Start-Sleep -Seconds 15
+PS C:\Git\clone-limpo-c4\arquitetura> # Encerra o worker e os filhos
+PS C:\Git\clone-limpo-c4\arquitetura> taskkill /PID $w2.Id /T /F 2>&1 | ForEach-Object { "$_" } | Out-Host
+ÊXITO: o processo com PID 7792 (processo filho de PID 7436) foi finalizado.
+ÊXITO: o processo com PID 7208 (processo filho de PID 7436) foi finalizado.
+ÊXITO: o processo com PID 7436 (processo filho de PID 11600) foi finalizado.
+PS C:\Git\clone-limpo-c4\arquitetura> Start-Sleep -Seconds 2
+PS C:\Git\clone-limpo-c4\arquitetura> # Logs da versão sem --beat
+PS C:\Git\clone-limpo-c4\arquitetura> Get-Content $o -Encoding UTF8 | Out-Host
+
+ -------------- celery@DESKTOP-G6SH7L9 v5.6.3 (recovery)
+--- ***** -----
+-- ******* ---- Windows-11-10.0.26300-SP0 2026-11-25 16:34:31
+- *** --- * ---
+- ** ---------- [config]
+- ** ---------- .> app:         biblioteca_worker:0x2d4031cf0e0
+- ** ---------- .> transport:   redis://localhost:6379/0
+- ** ---------- .> results:     redis://localhost:6379/0
+- *** --- * --- .> concurrency: 8 (solo)
+-- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+--- ***** -----
+ -------------- [queues]
+                .> celery           exchange=celery(direct) key=celery
+
+
+[tasks]
+  . tarefas.expirar_reservas
+
+PS C:\Git\clone-limpo-c4\arquitetura> Get-Content $e -Encoding UTF8 | Out-Host
+[2026-11-25 16:34:33,641: INFO/MainProcess] Connected to redis://localhost:6379/0
+[2026-11-25 16:34:37,731: INFO/MainProcess] mingle: searching for neighbors
+[2026-11-25 16:34:44,873: INFO/MainProcess] mingle: all alone
+PS C:\Git\clone-limpo-c4\arquitetura> # Sobrou algum processo do celery? (sem saída = encerrado)
+PS C:\Git\clone-limpo-c4\arquitetura> Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'celery_app' } | Select-Object ProcessId | Out-Host
+PS C:\Git\clone-limpo-c4\arquitetura> # Remove os logs temporários
+PS C:\Git\clone-limpo-c4\arquitetura> # Bloco 23 - Revisão final (só leitura)
+PS C:\Git\clone-limpo-c4\arquitetura> # Sobrou algum processo do celery? (sem saída = nenhum)
+PS C:\Git\clone-limpo-c4\arquitetura> Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'celery_app' } | Select-Object ProcessId | Out-Host
+PS C:\Git\clone-limpo-c4\arquitetura> # Status do repo principal (comparar com o Bloco 1)
+PS C:\Git\clone-limpo-c4\arquitetura> Set-Location C:\Git\emprestimos-biblioteca
+PS C:\Git\emprestimos-biblioteca> git status --short 2>&1 | Out-Host
+ M arquitetura/aplicacao/__pycache__/devolver_exemplar.cpython-314.pyc
+ M arquitetura/aplicacao/__pycache__/expirar_reservas_pendentes.cpython-314.pyc
+ M docs/diagnostico/evidencias/cenario-3/cenario-3-diagnostico.md
+?? docs/diagnostico/evidencias/cenario-4/
+PS C:\Git\emprestimos-biblioteca> # Arquivos de diagnóstico a varrer (transcrições e .md)
+PS C:\Git\emprestimos-biblioteca> $arq = Get-ChildItem C:\Git\emprestimos-biblioteca\docs\diagnostico -Recurse -File -Include *.txt,*.md
+PS C:\Git\emprestimos-biblioteca> "arquivos varridos: $(@($arq).Count)" | Out-Host
+arquivos varridos: 15
+PS C:\Git\emprestimos-biblioteca> # Valor real da senha do .env nos arquivos (só quantidade, valor não aparece)
+PS C:\Git\emprestimos-biblioteca> if ($env:DB_PASSWORD) { "arquivos com o valor da senha: $(@($arq | Select-String -SimpleMatch $env:DB_PASSWORD -List).Count)" } else { "DB_PASSWORD não está na sessão: busca do valor não feita" } | Out-Host
+No linha:1 caractere:197
++ ... DB_PASSWORD não está na sessão: busca do valor não feita" } | Out-Hos ...
++                                                                 ~
+Um elemento pipe vazio não é permitido.
+No linha:1 caractere:197
++ ... DB_PASSWORD não está na sessão: busca do valor não feita" } |
+Out-Hos ...
++                                                                 ~
+Um elemento pipe vazio não é permitido.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsError
+   RecordException
+    + FullyQualifiedErrorId : EmptyPipeElement
+
+PS C:\Git\emprestimos-biblioteca> # Padrões genéricos (só arquivo e número da linha)
+PS C:\Git\emprestimos-biblioteca> $arq | Select-String -Pattern 'password\s*[=:]\s*\S|senha\s*[=:]\s*\S|token|secret|PGPASSWORD' | ForEach-Object { "$($_.Filename):$($_.LineNumber)" } | Out-Host
+cenario-2-parte-1.txt:209
+cenario-2-parte-1.txt:210
+cenario-2-parte-1.txt:261
+cenario-2-parte-1.txt:341
+cenario-2-parte-1.txt:365
+cenario-2-parte-1.txt:391
+cenario-2-parte-1.txt:399
+cenario-2-parte-1.txt:525
+cenario-2-parte-1.txt:535
+cenario-2-parte-1.txt:816
+cenario-2-parte-1.txt:817
+cenario-2-parte-1.txt:1018
+cenario-2-parte-1.txt:1065
+cenario-2-parte-1.txt:1086
+cenario-2-parte-1.txt:1122
+cenario-2-parte-1.txt:1341
+cenario-2-parte-1.txt:1349
+cenario-2-parte-1.txt:1355
+cenario-2-parte-1.txt:1559
+cenario-2-parte-1.txt:1638
+cenario-2-parte-1.txt:1662
+cenario-2-parte-1.txt:1688
+cenario-2-parte-1.txt:1696
+cenario-2-parte-1.txt:2535
+cenario-2-parte-1.txt:2536
+cenario-2-parte-1.txt:2537
+ci-log-job-126247860586.txt:22
+ci-log-job-126247860586.txt:27
+ci-log-job-126247860586.txt:108
+ci-log-job-126247860586.txt:186
+ci-log-job-126247860586.txt:203
+ci-log-job-126247860586.txt:268
+ci-log-job-126247860586.txt:276
+ci-log-job-126247860586.txt:295
+ci-log-job-126247860586.txt:521
+ci-log-job-126247860586.txt:529
+ci-log-job-126247860586.txt:535
+ci-log-job-126247860586.txt:570
+ci-log-job-126247860586.txt:589
+ci-log-job-126247860586.txt:623
+cenario-3-parte-1.txt:26
+cenario-3-parte-1.txt:27
+cenario-3-parte-1.txt:29
+cenario-3-parte-1.txt:37
+cenario-3-parte-1.txt:735
+cenario-3-parte-1.txt:745
+cenario-3-parte-1.txt:825
+cenario-3-parte-2.txt:74
+cenario-3-parte-2.txt:81
+cenario-3-parte-2.txt:94
+cenario-4.txt:717
+cenario-4.txt:787
+cenario-4.txt:791
+cenario-4.txt:886
+cenario-4.txt:893
+cenario-4.txt:906
+cenario-4.txt:986
+cenario-4.txt:1628
+cenario-4.txt:1666
+cenario-4.txt:1815
+cenario-1-completo.txt:33
+cenario-1-completo.txt:34
+cenario-1-completo.txt:37
+cenario-1-completo.txt:120
+cenario-1-completo.txt:332
+cenario-1-completo.txt:333
+cenario-1-completo.txt:459
+cenario-1-detalhamento.md:82
+cenario-1-detalhamento.md:154
+cenario-1-detalhamento.md:204
+cenario-1-fechamento.txt:39
+cenario-1-fechamento.txt:207
+cenario-1-fechamento.txt:535
+cenario-1-fechamento.txt:575
+cenario-1-fechamento.txt:838
+cenario-1-fechamento.txt:842
+cenario-1-fechamento.txt:971
+cenario-1-fechamento.txt:975
+cenario-1-fechamento.txt:983
+cenario-1-fechamento.txt:996
+cenario-1-fechamento.txt:1000
+cenario-1-fechamento.txt:1005
+cenario-1-fechamento.txt:1010
+cenario-1-fechamento.txt:1018
+cenario-1-fechamento.txt:1021
+cenario-1-fechamento.txt:1051
+cenario-1-fechamento.txt:1137
+PS C:\Git\emprestimos-biblioteca> Stop-Transcript
+**********************
+Fim da transcrição do Windows PowerShell
+Hora de término: 20261125164136
+**********************
+**********************
+Início da transcrição do Windows PowerShell
+Hora de início: 20261125164342
+Nome de Usuário: DESKTOP-G6SH7L9\julia
+Executar como Usuário: DESKTOP-G6SH7L9\julia
+Nome da Configuração: 
+Computador: DESKTOP-G6SH7L9 (Microsoft Windows NT 10.0.26300.0)
+Aplicativo Host: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+ID do Processo: 11600
+PSVersion: 5.1.26100.10068
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10068
+BuildVersion: 10.0.26100.10068
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcrição iniciada, o arquivo de saída é C:\Git\emprestimos-biblioteca\docs\diagnostico\evidencias\cenario-4\cenario-4.txt
+PS C:\Git\emprestimos-biblioteca> # Bloco 24
+PS C:\Git\emprestimos-biblioteca> # Arquivos de diagnóstico a varrer
+PS C:\Git\emprestimos-biblioteca> $arq = Get-ChildItem C:\Git\emprestimos-biblioteca\docs\diagnostico -Recurse -File -Include *.txt,*.md
+PS C:\Git\emprestimos-biblioteca> "arquivos varridos: $(@($arq).Count)" | Out-Host
+arquivos varridos: 15
+PS C:\Git\emprestimos-biblioteca> # Valor da senha lido do .env do clone (não é impresso)
+PS C:\Git\emprestimos-biblioteca> $linha = Get-Content C:\Git\clone-limpo-c4\.env -Encoding UTF8 | Where-Object { $_ -match '^\s*DB_PASSWORD\s*=' } | Select-Object -First 1
+PS C:\Git\emprestimos-biblioteca> $senha = ($linha -split '=', 2)[1].Trim().Trim('"').Trim("'")
+PS C:\Git\emprestimos-biblioteca> "senha lida do .env (tamanho): $($senha.Length)" | Out-Host
+senha lida do .env (tamanho): 11
+PS C:\Git\emprestimos-biblioteca> # Arquivos que contêm o valor da senha (só quantidade)
+PS C:\Git\emprestimos-biblioteca> "arquivos com o valor da senha: $(@($arq | Select-String -SimpleMatch $senha -List).Count)" | Out-Host
+arquivos com o valor da senha: 0
+PS C:\Git\emprestimos-biblioteca> # Senha com valor literal atribuído (ignora $env e <omitido>)
+PS C:\Git\emprestimos-biblioteca> $arq | Select-String -Pattern '(?i)(password|senha)\s*=\s*["'']?(?![\$<])[A-Za-z0-9]' | ForEach-Object { "$($_.Filename):$($_.LineNumber)" } | Out-Host
+cenario-2-parte-1.txt:391
+cenario-2-parte-1.txt:525
+cenario-2-parte-1.txt:535
+cenario-2-parte-1.txt:1341
+cenario-2-parte-1.txt:1688
+cenario-2-parte-1.txt:2535
+cenario-2-parte-1.txt:2536
+cenario-2-parte-1.txt:2537
+ci-log-job-126247860586.txt:108
+ci-log-job-126247860586.txt:521
+cenario-3-parte-1.txt:26
+cenario-3-parte-1.txt:735
+cenario-3-parte-1.txt:745
+cenario-3-parte-2.txt:74
+cenario-3-parte-2.txt:81
+cenario-3-parte-2.txt:94
+cenario-4.txt:787
+cenario-4.txt:886
+cenario-4.txt:893
+cenario-4.txt:906
+cenario-4.txt:1666
+cenario-1-completo.txt:120
+cenario-1-fechamento.txt:207
+cenario-1-fechamento.txt:838
+cenario-1-fechamento.txt:971
+cenario-1-fechamento.txt:975
+cenario-1-fechamento.txt:983
+cenario-1-fechamento.txt:996
+cenario-1-fechamento.txt:1000
+cenario-1-fechamento.txt:1005
+cenario-1-fechamento.txt:1010
+cenario-1-fechamento.txt:1018
+cenario-1-fechamento.txt:1051
+PS C:\Git\emprestimos-biblioteca> # URL com usuário:senha@ e prefixos comuns de token
+PS C:\Git\emprestimos-biblioteca> $arq | Select-String -Pattern '://[^/\s:]+:[^@\s]+@|ghp_|github_pat_|AKIA' | ForEach-Object { "$($_.Filename):$($_.LineNumber)" } | Out-Host
+cenario-3-parte-1.txt:800
+cenario-4.txt:994
+cenario-1-fechamento.txt:989
+cenario-1-fechamento.txt:1059
+PS C:\Git\emprestimos-biblioteca> # Fim da transcrição
+PS C:\Git\emprestimos-biblioteca> Stop-Transcript
+**********************
+Fim da transcrição do Windows PowerShell
+Hora de término: 20261125164358
+**********************
+**********************
+Início da transcrição do Windows PowerShell
+Hora de início: 20261127083012
+Nome de Usuário: DESKTOP-G6SH7L9\julia
+Executar como Usuário: DESKTOP-G6SH7L9\julia
+Nome da Configuração: 
+Computador: DESKTOP-G6SH7L9 (Microsoft Windows NT 10.0.26300.0)
+Aplicativo Host: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+ID do Processo: 9268
+PSVersion: 5.1.26100.10068
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10068
+BuildVersion: 10.0.26100.10068
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcrição iniciada, o arquivo de saída é C:\Git\emprestimos-biblioteca\docs\diagnostico\evidencias\cenario-4\cenario-4.txt
+PS C:\Git\emprestimos-biblioteca> # Bloco 25 - Reabertura e leitura de reservas
+PS C:\Git\emprestimos-biblioteca> Set-Location C:\Git\clone-limpo-c4\arquitetura
+PS C:\Git\clone-limpo-c4\arquitetura> [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+PS C:\Git\clone-limpo-c4\arquitetura> $env:PYTHONDONTWRITEBYTECODE = "1"
+PS C:\Git\clone-limpo-c4\arquitetura> $env:PYTHONIOENCODING = "utf-8"
+PS C:\Git\clone-limpo-c4\arquitetura> (Get-Location).Path | Out-Host
+C:\Git\clone-limpo-c4\arquitetura
+PS C:\Git\clone-limpo-c4\arquitetura> # Carrega o .env na sessão sem imprimir valores
+PS C:\Git\clone-limpo-c4\arquitetura> Get-Content ..\.env -Encoding UTF8 | Where-Object { $_ -match '^\s*[A-Za-z_][A-Za-z0-9_]*\s*=' } | ForEach-Object {
+  $n, $v = $_ -split '=', 2
+  Set-Item -Path "Env:$($n.Trim())" -Value $v.Trim().Trim('"').Trim("'")
+}
+PS C:\Git\clone-limpo-c4\arquitetura> # Valores que não são segredo
+PS C:\Git\clone-limpo-c4\arquitetura> "DB_HOST=$env:DB_HOST DB_PORT=$env:DB_PORT DB_NAME=$env:DB_NAME DB_USER=$env:DB_USER" | Out-Host
+DB_HOST=localhost DB_PORT=5432 DB_NAME=emprestimo DB_USER=postgres
+PS C:\Git\clone-limpo-c4\arquitetura> # Senha só no ambiente do psql
+PS C:\Git\clone-limpo-c4\arquitetura> $env:PGPASSWORD = $env:DB_PASSWORD
+PS C:\Git\clone-limpo-c4\arquitetura> # psql completo (fora do PATH)
+PS C:\Git\clone-limpo-c4\arquitetura> $psql = "C:\Program Files\PostgreSQL\18\bin\psql.exe"
+PS C:\Git\clone-limpo-c4\arquitetura> # Colunas e constraints da tabela reservas
+PS C:\Git\clone-limpo-c4\arquitetura> & $psql -h $env:DB_HOST -p $env:DB_PORT -U $env:DB_USER -d $env:DB_NAME -c "\d reservas" 2>&1 | ForEach-Object { "$_" } | Out-Host
+                                           Tabela "public.reservas"
+    Coluna     |            Tipo             | Ordena��o | Pode ser nulo |                 Padr
+---------------+-----------------------------+----------+---------------+--------------------------------------
+ id            | integer                     |          | not null      | nextval('reservas_id_seq'::regclass)
+ livro_id      | integer                     |          | not null      |
+ usuario_id    | integer                     |          | not null      |
+ status        | character varying(20)       |          | not null      | 'PENDENTE'::character varying
+ criado_em     | timestamp without time zone |          | not null      | now()
+ notificado_em | timestamp without time zone |          |               |
+�ndices:
+    "reservas_pkey" PRIMARY KEY, btree (id)
+    "idx_reservas_livro_status" btree (livro_id, status)
+    "uk_reserva_ativa" UNIQUE, btree (usuario_id, livro_id) WHERE status::text = ANY (ARRAY['PENDENTE'::character varying, 'AGUARDANDO_RETIRADA'::character varying]::text[])
+Restri��es de verifica��o:
+    "ck_status_reserva_valido" CHECK (status::text = ANY (ARRAY['PENDENTE'::character varying, 'AGUARDANDO_RETIRADA'::character varying, 'ATENDIDA'::character varying, 'EXPIRADA'::character varying, 'CANCELADA'::character varying]::text[]))
+Restri��es de chave estrangeira:
+    "reservas_livro_id_fkey" FOREIGN KEY (livro_id) REFERENCES livros(id) ON DELETE RESTRICT
+    "reservas_usuario_id_fkey" FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE RESTRICT
+Referenciada por:
+    TABLE "emprestimos" CONSTRAINT "emprestimos_reserva_id_fkey" FOREIGN KEY (reserva_id) REFERENCES reservas(id) ON DELETE RESTRICT
+
+PS C:\Git\clone-limpo-c4\arquitetura> # Linhas atuais de reservas
+PS C:\Git\clone-limpo-c4\arquitetura> & $psql -h $env:DB_HOST -p $env:DB_PORT -U $env:DB_USER -d $env:DB_NAME -c "select * from reservas order by id;" 2>&1 | ForEach-Object { "$_" } | Out-Host
+ id | livro_id | usuario_id |  status   |         criado_em          |       notificado_em
+----+----------+------------+-----------+----------------------------+----------------------------
+  2 |        1 |          1 | CANCELADA | 2026-08-07 15:46:36.001844 |
+  3 |        1 |          3 | PENDENTE  | 2026-08-07 15:49:21.725752 |
+  6 |        1 |          4 | CANCELADA | 2026-08-07 15:52:31.785212 |
+  9 |        1 |          1 | EXPIRADA  | 2026-09-17 10:32:17.650838 | 2026-09-14 10:32:17.650838
+(4 linhas)
+
+PS C:\Git\clone-limpo-c4\arquitetura> # reserva.py completo (regra esta_expirada)
+PS C:\Git\clone-limpo-c4\arquitetura> $rv = Get-Content dominio\reserva.py -Encoding UTF8
+PS C:\Git\clone-limpo-c4\arquitetura> 1..$rv.Count | ForEach-Object { "${_}: $($rv[$_-1])" } | Out-Host
+1: # Guarda o status da fila
+2: # PENDENTE, AGUARDANDO_RETIRADA etc.
+3: # e diz se ainda está ativa.
+4:
+5: from enum import Enum
+6: from datetime import datetime, timedelta
+7:
+8: class StatusReserva(str, Enum):
+9:     PENDENTE = "PENDENTE"
+10:     AGUARDANDO_RETIRADA = "AGUARDANDO_RETIRADA"
+11:     ATENDIDA = "ATENDIDA"
+12:     EXPIRADA = "EXPIRADA"
+13:     CANCELADA = "CANCELADA"
+14:
+15: _STATUS_ATIVOS = {StatusReserva.PENDENTE, StatusReserva.AGUARDANDO_RETIRADA}
+16:
+17: class Reserva:
+18:     def __init__(
+19:         self,
+20:         id: int,
+21:         usuario_id: int,
+22:         livro_id: int,
+23:         criado_em: datetime,
+24:         status: StatusReserva = StatusReserva.PENDENTE,
+25:         notificado_em: datetime | None = None,
+26:     ):
+27:         if usuario_id is None or livro_id is None:
+28:             raise ValueError("Reserva precisa de usuario_id e livro_id.")
+29:
+30:         self.id = id
+31:         self.usuario_id = usuario_id
+32:         self.livro_id = livro_id
+33:         self.criado_em = criado_em
+34:         self.status = status
+35:         self.notificado_em = notificado_em
+36:
+37:     def esta_ativa(self) -> bool:
+38:         return self.status in _STATUS_ATIVOS
+39:
+40:     def __repr__(self):
+41:         return (
+42:             f"Reserva(id={self.id}, usuario_id={self.usuario_id}, "
+43:             f"livro_id={self.livro_id}, status={self.status})"
+44:         )
+45:     def esta_expirada(self, janela: timedelta, agora: datetime) -> bool:
+46:         """Verifica se a reserva está aguardando retirada e ultrapassou o prazo limite."""
+47:         if self.status != StatusReserva.AGUARDANDO_RETIRADA:
+48:             return False
+49:         if self.notificado_em is None:
+50:             return False
+51:         return agora >= self.notificado_em + janela
+PS C:\Git\clone-limpo-c4\arquitetura> # Bloco 26 - Itens 5 e 6: seed, worker, .delay() e conferência
+PS C:\Git\clone-limpo-c4\arquitetura> # Reserva de teste (fora do README): usuário 1, livro 1, notificada há 72h, e guarda o id em $id
+PS C:\Git\clone-limpo-c4\arquitetura> $id = & $psql -h $env:DB_HOST -p $env:DB_PORT -U $env:DB_USER -d $env:DB_NAME -tA -c "insert into reservas (livro_id, usuario_id, status, notificado_em) values (1, 1, 'AGUARDANDO_RETIRADA', now() - interval '72 hours') returning id;" 2>&1 | Where-Object { $_ -match '^\d+$' } | Select-Object -First 1
+PS C:\Git\clone-limpo-c4\arquitetura> "id da reserva de teste: $id" | Out-Host
+id da reserva de teste: 11
+PS C:\Git\clone-limpo-c4\arquitetura> # Estado antes da task
+PS C:\Git\clone-limpo-c4\arquitetura> & $psql -h $env:DB_HOST -p $env:DB_PORT -U $env:DB_USER -d $env:DB_NAME -c "select id, status, notificado_em from reservas where id = $id;" 2>&1 | ForEach-Object { "$_" } | Out-Host
+ id |       status        |       notificado_em
+----+---------------------+----------------------------
+ 11 | AGUARDANDO_RETIRADA | 2026-11-24 08:32:08.499188
+(1 linha)
+
+PS C:\Git\clone-limpo-c4\arquitetura> # Worker sem --beat pelo venv (o --beat não roda no Windows, Bloco 22)
+PS C:\Git\clone-limpo-c4\arquitetura> $py = (Resolve-Path ..\.venv\Scripts\python.exe).Path
+PS C:\Git\clone-limpo-c4\arquitetura> $o = "$env:TEMP\celery-out.txt"; $e = "$env:TEMP\celery-err.txt"
+PS C:\Git\clone-limpo-c4\arquitetura> $w = Start-Process -FilePath $py -ArgumentList "-m celery -A celery_app worker --loglevel=info --pool=solo" -RedirectStandardOutput $o -RedirectStandardError $e -WindowStyle Hidden -PassThru
+PS C:\Git\clone-limpo-c4\arquitetura> # Espera o worker ficar pronto
+PS C:\Git\clone-limpo-c4\arquitetura> Start-Sleep -Seconds 20
+PS C:\Git\clone-limpo-c4\arquitetura> # Dispara a task com .delay() e espera o resultado (fora do README)
+PS C:\Git\clone-limpo-c4\arquitetura> @'
+from infraestrutura.tasks import task_expirar_reservas
+r = task_expirar_reservas.delay()
+print("task enviada:", r.id)
+print("resultado:", r.get(timeout=30))
+print("estado:", r.state)
+'@ | ..\.venv\Scripts\python.exe - 2>&1 | ForEach-Object { "$_" } | Out-Host
+task enviada: e01cc0f9-716e-4a63-a6d6-6f08fd3eb73d
+resultado: [11]
+estado: SUCCESS
+PS C:\Git\clone-limpo-c4\arquitetura> # Estado depois da task, conferido pelo psql
+PS C:\Git\clone-limpo-c4\arquitetura> & $psql -h $env:DB_HOST -p $env:DB_PORT -U $env:DB_USER -d $env:DB_NAME -c "select id, status, notificado_em from reservas where id = $id;" 2>&1 | ForEach-Object { "$_" } | Out-Host
+ id |  status  |       notificado_em
+----+----------+----------------------------
+ 11 | EXPIRADA | 2026-11-24 08:32:08.499188
+(1 linha)
+
+PS C:\Git\clone-limpo-c4\arquitetura> # Encerra o worker e os filhos
+PS C:\Git\clone-limpo-c4\arquitetura> taskkill /PID $w.Id /T /F 2>&1 | ForEach-Object { "$_" } | Out-Host
+ÊXITO: o processo com PID 4532 (processo filho de PID 19996) foi finalizado.
+ÊXITO: o processo com PID 8160 (processo filho de PID 19996) foi finalizado.
+ÊXITO: o processo com PID 19996 (processo filho de PID 9268) foi finalizado.
+PS C:\Git\clone-limpo-c4\arquitetura> Start-Sleep -Seconds 2
+PS C:\Git\clone-limpo-c4\arquitetura> # Logs do worker (task recebida e concluída)
+PS C:\Git\clone-limpo-c4\arquitetura> Get-Content $o -Encoding UTF8 | Out-Host
+
+ -------------- celery@DESKTOP-G6SH7L9 v5.6.3 (recovery)
+--- ***** -----
+-- ******* ---- Windows-11-10.0.26300-SP0 2026-11-27 08:32:11
+- *** --- * ---
+- ** ---------- [config]
+- ** ---------- .> app:         biblioteca_worker:0x1893da6f0e0
+- ** ---------- .> transport:   redis://localhost:6379/0
+- ** ---------- .> results:     redis://localhost:6379/0
+- *** --- * --- .> concurrency: 8 (solo)
+-- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+--- ***** -----
+ -------------- [queues]
+                .> celery           exchange=celery(direct) key=celery
+
+
+[tasks]
+  . tarefas.expirar_reservas
+
+PS C:\Git\clone-limpo-c4\arquitetura> Get-Content $e -Encoding UTF8 | Out-Host
+[2026-11-27 08:32:13,603: INFO/MainProcess] Connected to redis://localhost:6379/0
+[2026-11-27 08:32:15,631: INFO/MainProcess] mingle: searching for neighbors
+[2026-11-27 08:32:22,787: INFO/MainProcess] mingle: all alone
+[2026-11-27 08:32:32,952: INFO/MainProcess] celery@DESKTOP-G6SH7L9 ready.
+[2026-11-27 08:32:36,501: INFO/MainProcess] Task tarefas.expirar_reservas[e01cc0f9-716e-4a63-a6d6-6f08fd3eb73d] received
+[2026-11-27 08:32:36,503: WARNING/MainProcess] Iniciando varredura de reservas pendentes expiradas...
+[2026-11-27 08:32:36,654: WARNING/MainProcess] Varredura concluída. Reservas expiradas: [11]
+[2026-11-27 08:32:38,707: INFO/MainProcess] Task tarefas.expirar_reservas[e01cc0f9-716e-4a63-a6d6-6f08fd3eb73d] succeeded in 2.204158100008499s: [11]
+PS C:\Git\clone-limpo-c4\arquitetura> # Sobrou algum processo do celery? (sem saída = encerrado)
+PS C:\Git\clone-limpo-c4\arquitetura> Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'celery_app' } | Select-Object ProcessId | Out-Host
+PS C:\Git\clone-limpo-c4\arquitetura> Remove-Item $o, $e -ErrorAction SilentlyContinue
+PS C:\Git\clone-limpo-c4\arquitetura> # Limpeza: remove só a reserva de teste e mostra a tabela (comparar com o Bloco 25)
+PS C:\Git\clone-limpo-c4\arquitetura> & $psql -h $env:DB_HOST -p $env:DB_PORT -U $env:DB_USER -d $env:DB_NAME -c "delete from reservas where id = $id;" 2>&1 | ForEach-Object { "$_" } | Out-Host
+DELETE 1
+PS C:\Git\clone-limpo-c4\arquitetura> & $psql -h $env:DB_HOST -p $env:DB_PORT -U $env:DB_USER -d $env:DB_NAME -c "select * from reservas order by id;" 2>&1 | ForEach-Object { "$_" } | Out-Host
+ id | livro_id | usuario_id |  status   |         criado_em          |       notificado_em
+----+----------+------------+-----------+----------------------------+----------------------------
+  2 |        1 |          1 | CANCELADA | 2026-08-07 15:46:36.001844 |
+  3 |        1 |          3 | PENDENTE  | 2026-08-07 15:49:21.725752 |
+  6 |        1 |          4 | CANCELADA | 2026-08-07 15:52:31.785212 |
+  9 |        1 |          1 | EXPIRADA  | 2026-09-17 10:32:17.650838 | 2026-09-14 10:32:17.650838
+(4 linhas)
+
+PS C:\Git\clone-limpo-c4\arquitetura> # Fim da transcrição
+PS C:\Git\clone-limpo-c4\arquitetura> Stop-Transcript
+**********************
+Fim da transcrição do Windows PowerShell
+Hora de término: 20261127083500
+**********************
+**********************
+Início da transcrição do Windows PowerShell
+Hora de início: 20261127084425
+Nome de Usuário: DESKTOP-G6SH7L9\julia
+Executar como Usuário: DESKTOP-G6SH7L9\julia
+Nome da Configuração: 
+Computador: DESKTOP-G6SH7L9 (Microsoft Windows NT 10.0.26300.0)
+Aplicativo Host: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+ID do Processo: 9268
+PSVersion: 5.1.26100.10068
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10068
+BuildVersion: 10.0.26100.10068
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcrição iniciada, o arquivo de saída é C:\Git\emprestimos-biblioteca\docs\diagnostico\evidencias\cenario-4\cenario-4.txt
+PS C:\Git\clone-limpo-c4\arquitetura> # Bloco 27 - histórico das afirmações que falharam
+PS C:\Git\clone-limpo-c4\arquitetura> [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+PS C:\Git\clone-limpo-c4\arquitetura> $c = "C:\Git\clone-limpo-c4"
+PS C:\Git\clone-limpo-c4\arquitetura> # Blame da linha 360 do README (celery --beat --pool=solo)
+PS C:\Git\clone-limpo-c4\arquitetura> git -C $c blame --date=short -L 360,360 c3f2d4d -- README.md 2>&1 | Out-Host
+4d319066 (Julia Gasparin 2026-10-01 360) celery -A celery_app worker --beat --loglevel=info --pool=solo
+PS C:\Git\clone-limpo-c4\arquitetura> # Blame das linhas 234 a 236 do README (9 testes)
+PS C:\Git\clone-limpo-c4\arquitetura> git -C $c blame --date=short -L 234,236 c3f2d4d -- README.md 2>&1 | Out-Host
+4d319066 (Julia Gasparin 2026-10-01 234) 9 testes (os 7 da Etapa 3 + prazo encurta com fila / prazo
+089c5b93 (Julia Gasparin 2026-09-23 235) padrão sem fila). Todos passando — a troca de estratégia não quebrou a invariante da
+089c5b93 (Julia Gasparin 2026-09-23 236) Etapa 3.
+PS C:\Git\clone-limpo-c4\arquitetura> # Primeira vez que --beat, --pool=solo e 9 testes entram no README (do mais novo ao mais antigo)
+PS C:\Git\clone-limpo-c4\arquitetura> git -C $c log "-S--beat" --format="--beat: %h %ad %s" --date=short c3f2d4d -- README.md 2>&1 | Out-Host
+--beat: 089c5b9 2026-09-23 Etapa 7 - Processamento Assíncrono
+PS C:\Git\clone-limpo-c4\arquitetura> git -C $c log "-S--pool=solo" --format="--pool=solo: %h %ad %s" --date=short c3f2d4d -- README.md 2>&1 | Out-Host
+--pool=solo: 089c5b9 2026-09-23 Etapa 7 - Processamento Assíncrono
+PS C:\Git\clone-limpo-c4\arquitetura> git -C $c log -S"9 testes" --format="9 testes: %h %ad %s" --date=short c3f2d4d -- README.md 2>&1 | Out-Host
+9 testes: faab52a 2026-08-13 Atualiza README com progresso da Etapa 3/4
+PS C:\Git\clone-limpo-c4\arquitetura> # Commit em que cada arquivo entrou (A = adicionado)
+PS C:\Git\clone-limpo-c4\arquitetura> git -C $c log --diff-filter=A --format="testar_expiracao_manual.py: %h %ad %s" --date=short c3f2d4d -- arquitetura/teste/testar_expiracao_manual.py 2>&1 | Out-Host
+testar_expiracao_manual.py: 089c5b9 2026-09-23 Etapa 7 - Processamento Assíncrono
+PS C:\Git\clone-limpo-c4\arquitetura> git -C $c log --diff-filter=A --format="pytest.ini: %h %ad %s" --date=short c3f2d4d -- arquitetura/pytest.ini 2>&1 | Out-Host
+pytest.ini: 7f85146 2026-09-28 Alinha versao do python no CI para 3.14
+PS C:\Git\clone-limpo-c4\arquitetura> git -C $c log --diff-filter=A --format="teste_integracao_prazo_remoto.py: %h %ad %s" --date=short c3f2d4d -- arquitetura/teste/teste_integracao_prazo_remoto.py 2>&1 | Out-Host
+teste_integracao_prazo_remoto.py: 4875173 2026-09-15 Etapa 6 - microsserviço de cálculo de prazo
+PS C:\Git\clone-limpo-c4\arquitetura> # Arquivos de diagnóstico a varrer
+PS C:\Git\clone-limpo-c4\arquitetura> $arq = Get-ChildItem C:\Git\emprestimos-biblioteca\docs\diagnostico -Recurse -File -Include *.txt,*.md
+PS C:\Git\clone-limpo-c4\arquitetura> # Valor da senha lido do .env do clone (não é impresso) e quantidade de arquivos que o contêm
+PS C:\Git\clone-limpo-c4\arquitetura> $linha = Get-Content "$c\.env" -Encoding UTF8 | Where-Object { $_ -match '^\s*DB_PASSWORD\s*=' } | Select-Object -First 1
+PS C:\Git\clone-limpo-c4\arquitetura> $senha = ($linha -split '=', 2)[1].Trim().Trim('"').Trim("'")
+PS C:\Git\clone-limpo-c4\arquitetura> "arquivos com o valor da senha: $(@($arq | Select-String -SimpleMatch $senha -List).Count)" | Out-Host
+arquivos com o valor da senha: 0
+PS C:\Git\clone-limpo-c4\arquitetura> # Linhas de URL com usuário:senha@, valor mascarado
+PS C:\Git\clone-limpo-c4\arquitetura> $arq | Select-String -Pattern '://[^/\s:]+:[^@\s]+@|ghp_|github_pat_|AKIA' | ForEach-Object { "$($_.Filename):$($_.LineNumber): " + ($_.Line -replace '://[^/\s:]+:[^@\s]+@', '://<usuario>:<omitido>@') } | Out-Host
+cenario-3-parte-1.txt:800: arquitetura\teste\testar_expiracao_manual.py:16: DATABASE_URL = os.getenv("DATABASE_URL") or f"postgresql://<usuario>:<omitido>@{db_host}:{db_port}/{db_name}"
+cenario-4.txt:994: DATABASE_URL = os.getenv("DATABASE_URL") or f"postgresql://<usuario>:<omitido>@{db_host}:{db_port}/{db_name}"
+cenario-4.txt:1991: PS C:\Git\emprestimos-biblioteca> $arq | Select-String -Pattern '://[^/\s:]+:[^@\s]+@|ghp_|github_pat_|AKIA' | ForEach-Object { "$($_.Filename):$($_.LineNumber)" } | Out-Host
+cenario-1-fechamento.txt:989: C:\Git\emprestimos-biblioteca\arquitetura\teste\testar_expiracao_manual.py:16: DATABASE_URL = os.getenv("DATABASE_URL") or f"postgresql://<usuario>:<omitido>@{db_host}:{db_port}/{db_name}"
+cenario-1-fechamento.txt:1059:   16: DATABASE_URL = os.getenv("DATABASE_URL") or f"postgresql://<usuario>:<omitido>@{db_host}:{db_port}/{db_name}"
+PS C:\Git\clone-limpo-c4\arquitetura> # Linhas com password/senha = valor, valor mascarado e linha cortada em 110 caracteres
+PS C:\Git\clone-limpo-c4\arquitetura> $arq | Select-String -Pattern '(?i)(password|senha)\s*=\s*["'']?(?![\$<])[A-Za-z0-9]' | ForEach-Object { $l = ($_.Line -replace '(?i)((password|senha)\s*=\s*["'']?)\S+', '$1<omitido>'); "$($_.Filename):$($_.LineNumber): " + $l.Substring(0, [Math]::Min(110, $l.Length)) } | Out-Host
+cenario-2-parte-1.txt:391:  145:                   conn = psycopg2.connect(host='localhost', database='biblioteca', user='postgres', pass
+cenario-2-parte-1.txt:525:   15:     db_password = <omitido> or os.getenv("DB_PASS")
+cenario-2-parte-1.txt:535:   25:         password=<omitido>
+cenario-2-parte-1.txt:1341:  521: 2026-11-03T22:28:35.0987847Z ^[[36;1m        conn = psycopg2.connect(host='localhost', database='bibliot
+cenario-2-parte-1.txt:1688: +                  conn = psycopg2.connect(host='localhost', database='biblioteca', user='postgres', password=
+cenario-2-parte-1.txt:2535: PS C:\Git\emprestimos-biblioteca> $env:DB_PASSWORD = "<omitido>
+cenario-2-parte-1.txt:2536: PS C:\Git\emprestimos-biblioteca> "DB_NAME=$env:DB_NAME DB_USER=$env:DB_USER DB_HOST=$env:DB_HOST DB_PORT=$env
+cenario-2-parte-1.txt:2537: DB_NAME=emprestimo DB_USER=postgres DB_HOST=localhost DB_PORT=5432 DB_PASSWORD=<omitido>
+ci-log-job-126247860586.txt:108: Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:27:40.0271193Z ##[command]/usr/bin/docker create --nam
+ci-log-job-126247860586.txt:521: Testes de Integração e Cache	UNKNOWN STEP	2026-11-03T22:28:35.0987847Z ^[[36;1m        conn = psycopg2.connect
+cenario-3-parte-1.txt:26: PS C:\Git\emprestimos-biblioteca> $senha = <omitido> "Senha do postgres" -AsSecureString
+cenario-3-parte-1.txt:735:   15:     db_password = <omitido> or os.getenv("DB_PASS")
+cenario-3-parte-1.txt:745:   25:         password=<omitido>
+cenario-3-parte-2.txt:74:   15:     senha = <omitido> or os.getenv("DB_PASS") or os.getenv("POSTGRES_PASSWORD")
+cenario-3-parte-2.txt:81:   22:             senha = <omitido>
+cenario-3-parte-2.txt:94:   35:         password=<omitido>
+cenario-4.txt:787: 19:     db_password = <omitido> or os.getenv("DB_PASS")
+cenario-4.txt:886:     senha = <omitido> or os.getenv("DB_PASS") or os.getenv("POSTGRES_PASSWORD")
+cenario-4.txt:893:             senha = <omitido>
+cenario-4.txt:906:         password=<omitido>
+cenario-4.txt:1666:     with psycopg.connect(host=os.environ["DB_HOST"], port=os.environ["DB_PORT"], user=os.environ["DB_USER"], p
+cenario-4.txt:2278: PS C:\Git\clone-limpo-c4\arquitetura> # Linhas com password/senha = <omitido> valor mascarado e linha cortada
+cenario-1-completo.txt:120: main.py:42: password=<omitido>
+cenario-1-fechamento.txt:207:   42:         password=<omitido>
+cenario-1-fechamento.txt:838:   19:     db_password = <omitido> or os.getenv("DB_PASS")
+cenario-1-fechamento.txt:971: C:\Git\emprestimos-biblioteca\api\main.py:42: password=<omitido>
+cenario-1-fechamento.txt:975: C:\Git\emprestimos-biblioteca\arquitetura\infraestrutura\tasks.py:15: senha = <omitido> or os.getenv("DB_PASS"
+cenario-1-fechamento.txt:983: C:\Git\emprestimos-biblioteca\arquitetura\teste\testar_expiracao_manual.py:8: db_password = <omitido> or os.ge
+cenario-1-fechamento.txt:996: C:\Git\emprestimos-biblioteca\arquitetura\diagnostico_erro.py:9: db_password = <omitido> or os.getenv("DB_PASS
+cenario-1-fechamento.txt:1000: C:\Git\emprestimos-biblioteca\arquitetura\diagnostico_erro.py:19: password=<omitido>
+cenario-1-fechamento.txt:1005: C:\Git\emprestimos-biblioteca\arquitetura\main.py:15: db_password = <omitido> or os.getenv("DB_PASS")
+cenario-1-fechamento.txt:1010: C:\Git\emprestimos-biblioteca\arquitetura\main.py:25: password=<omitido>
+cenario-1-fechamento.txt:1018: C:\Git\emprestimos-biblioteca\arquitetura\testar_cache_fluxo.py:19: db_password = <omitido> or os.getenv("DB_P
+cenario-1-fechamento.txt:1051:    8: db_password = <omitido> or os.getenv("DB_PASS")
+PS C:\Git\clone-limpo-c4\arquitetura> # Bloco 28 - Conferência das 7 linhas restantes (valor não é impresso)
+PS C:\Git\clone-limpo-c4\arquitetura> $d = "C:\Git\emprestimos-biblioteca\docs\diagnostico"
+PS C:\Git\clone-limpo-c4\arquitetura> # Alvos (arquivo e linha)
+PS C:\Git\clone-limpo-c4\arquitetura> $alvos = @(@("cenario-2-parte-1.txt",391),@("cenario-2-parte-1.txt",1341),@("cenario-2-parte-1.txt",1688),@("cenario-2-parte-1.txt",2535),@("cenario-2-parte-1.txt",2537),@("ci-log-job-126247860586.txt",108),@("ci-log-job-126247860586.txt",521))
+PS C:\Git\clone-limpo-c4\arquitetura> # Valores comuns de teste
+PS C:\Git\clone-limpo-c4\arquitetura> $comuns = 'postgres','test','password','senha','root','admin'
+PS C:\Git\clone-limpo-c4\arquitetura> foreach ($a in $alvos) {
+  $f = Get-ChildItem $d -Recurse -File -Filter $a[0] | Select-Object -First 1
+  $l = (Get-Content $f.FullName -Encoding UTF8)[$a[1]-1]
+  $m = [regex]::Matches($l, '(?i)(password|senha)\s*[=:]\s*["'']?([^\s"'',)]+)')
+  if ($m.Count -eq 0) { "$($a[0]):$($a[1]): sem valor visível" | Out-Host; continue }
+  foreach ($x in $m) { $v = $x.Groups[2].Value; "$($a[0]):$($a[1]): tamanho=$($v.Length) comum=$($comuns -contains $v.ToLower()) igual_ao_env=$($v -eq $senha)" | Out-Host }
+}
+cenario-2-parte-1.txt:391: tamanho=16 comum=False igual_ao_env=False
+cenario-2-parte-1.txt:1341: tamanho=16 comum=False igual_ao_env=False
+cenario-2-parte-1.txt:1688: tamanho=16 comum=False igual_ao_env=False
+cenario-2-parte-1.txt:2535: tamanho=12 comum=False igual_ao_env=False
+cenario-2-parte-1.txt:2537: tamanho=12 comum=False igual_ao_env=False
+ci-log-job-126247860586.txt:108: tamanho=16 comum=False igual_ao_env=False
+ci-log-job-126247860586.txt:521: tamanho=16 comum=False igual_ao_env=False
+PS C:\Git\clone-limpo-c4\arquitetura> Set-Location C:\Git\emprestimos-biblioteca
+PS C:\Git\emprestimos-biblioteca> $d = "$PWD\docs\diagnostico"
+PS C:\Git\emprestimos-biblioteca> # Valor de cada linha alvo, guardado em memória
+PS C:\Git\emprestimos-biblioteca> $vals = @{}
+PS C:\Git\emprestimos-biblioteca> foreach ($a in $alvos) {
+  $f = Get-ChildItem $d -Recurse -File -Filter $a[0] | Select-Object -First 1
+  $l = (Get-Content $f.FullName -Encoding UTF8)[$a[1]-1]
+  $m = [regex]::Match($l, '(?i)(password|senha)\s*[=:]\s*["'']?([^\s"'',)]+)')
+  $vals["$($a[0]):$($a[1])"] = $m.Groups[2].Value
+}
+PS C:\Git\emprestimos-biblioteca> # Quantidade de valores distintos
+PS C:\Git\emprestimos-biblioteca> "valores distintos: $(@($vals.Values | Sort-Object -Unique).Count)" | Out-Host
+valores distintos: 2
+PS C:\Git\emprestimos-biblioteca> # Por valor distinto: tamanho, arquivos de diagnóstico que o contêm e arquivos da origin/main que o contêm
+PS C:\Git\emprestimos-biblioteca> foreach ($v in ($vals.Values | Sort-Object -Unique)) {
+  "tamanho=$($v.Length) arquivos_diagnostico=$(@(Get-ChildItem $d -Recurse -File -Include *.txt,*.md | Select-String -SimpleMatch $v -List).Count)" | Out-Host
+  git grep -l -F -e $v origin/main 2>&1 | ForEach-Object { "  origin/main: $_" } | Out-Host
+}
+tamanho=16 arquivos_diagnostico=2
+  origin/main: origin/main:.github/workflows/ci.yaml
+tamanho=12 arquivos_diagnostico=1
+PS C:\Git\emprestimos-biblioteca> # Os dois arquivos: caminho, se estão rastreados e se já estão na origin/main
+PS C:\Git\emprestimos-biblioteca> foreach ($n in 'cenario-2-parte-1.txt','ci-log-job-126247860586.txt') {
+  $f = Get-ChildItem $d -Recurse -File -Filter $n | Select-Object -First 1
+  $rel = $f.FullName.Substring($PWD.Path.Length + 1) -replace '\\','/'
+  "$rel | rastreado: [$(git ls-files $rel)] | na origin/main: [$(git log origin/main --format=%h -1 -- $rel)]" | Out-Host
+}
+docs/diagnostico/evidencias/cenario-2/cenario-2-parte-1.txt | rastreado: [docs/diagnostico/evidencias/cenario-2/cenario-2-parte-1.txt] | na origin/main: []
+docs/diagnostico/evidencias/cenario-2/ci-log-job-126247860586.txt | rastreado: [docs/diagnostico/evidencias/cenario-2/ci-log-job-126247860586.txt] | na origin/main: []
+PS C:\Git\emprestimos-biblioteca> # Atualiza as referências do remoto
+PS C:\Git\emprestimos-biblioteca> git fetch origin 2>&1 | Out-Host
+PS C:\Git\emprestimos-biblioteca> # Branches remotos que contêm cada arquivo (vazio = não enviado)
+PS C:\Git\emprestimos-biblioteca> foreach ($n in 'docs/diagnostico/evidencias/cenario-2/cenario-2-parte-1.txt','docs/diagnostico/evidencias/cenario-2/ci-log-job-126247860586.txt') {
+  $h = git log --all --format=%h -1 -- $n
+  "$n | commit: $h | remotos: [$(git branch -r --contains $h)]" | Out-Host
+}
+docs/diagnostico/evidencias/cenario-2/cenario-2-parte-1.txt | commit: 3cc6b97 | remotos: [  origin/docs/diagnostico]
+docs/diagnostico/evidencias/cenario-2/ci-log-job-126247860586.txt | commit: 3cc6b97 | remotos: [  origin/docs/diagnostico]
+PS C:\Git\emprestimos-biblioteca> # Commits só em cada lado (0 0 = docs/diagnostico local igual à remota)
+PS C:\Git\emprestimos-biblioteca> git rev-list --left-right --count docs/diagnostico...origin/docs/diagnostico 2>&1 | Out-Host
+0	0
